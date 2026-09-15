@@ -42,6 +42,25 @@
 
 require 'yaml'
 module Jekyll
+  class Site
+    def translation_cache
+      @translation_cache ||= {}
+    end
+  end
+
+  Hooks.register :site, :after_reset do |site|
+    site.translation_cache.clear
+  end
+
+  Hooks.register :site, :after_init do |site|
+    # Rebuild after plugin changes so existing incremental metadata gains
+    # translation dependencies, even for pages that would otherwise be skipped.
+    if site.incremental? && site.regenerator.modified?(__FILE__)
+      site.regenerator.clear
+      site.regenerator.add(__FILE__)
+    end
+  end
+
   class TranslateTag < Liquid::Tag
     def initialize(tag_name, text, tokens)
       super
@@ -53,16 +72,36 @@ module Jekyll
       page = context.registers[:page]
       lang = page['lang'] || site.config['lang'] || 'en'
       
-      translations = YAML.load_file(File.join(site.source, "_i18n/#{lang}.yml"))
+      translations = load_translations(site, page, lang)
       result = @text.split('.').reduce(translations) { |result, key| result&.[](key) }
       
       if result.nil?
-        default_translations = YAML.load_file(File.join(site.source, "_i18n/en.yml"))
+        default_translations = load_translations(site, page, 'en')
         result = @text.split('.').reduce(default_translations) { |result, key| result&.[](key) }
         return result || "Translation key doesn't exist: #{@text}"
       end
       
       result
+    end
+
+    private
+
+    def load_translations(site, page, lang)
+      translation_path = site.in_source_dir("_i18n/#{lang}.yml")
+
+      # Register dependencies even on cache hits, including English fallbacks.
+      if site.incremental? && page['path']
+        page_path = if page['collection']
+          site.in_source_dir(site.config['collections_dir'], page['path'])
+        else
+          site.in_source_dir(page['path'])
+        end
+        site.regenerator.add_dependency(page_path, translation_path)
+      end
+
+      site.translation_cache.fetch(translation_path) do
+        site.translation_cache[translation_path] = YAML.load_file(translation_path)
+      end
     end
   end
 

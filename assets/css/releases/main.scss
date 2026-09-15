@@ -2,15 +2,15 @@
 ---
 
 @use "footer";
-@import "./reset.css";
-@import "./components/hero.css?cache=v2";
-@import "./components/toc.css?cache=v2";
-@import "./components/section.css?cache=v2";
-@import "./components/card.css?cache=v2";
-@import "./components/media_block.css?cache=v2";
-@import "./components/gdquest.css?cache=v2";
-@import "./components/donation_card.css?cache=v2";
-@import "./components/migration_card.css?cache=v2";
+@import url("./reset.css");
+@import url("./components/hero.css?cache=v2");
+@import url("./components/toc.css?cache=v2");
+@import url("./components/section.css?cache=v2");
+@import url("./components/card.css?cache=v2");
+@import url("./components/media_block.css?cache=v2");
+@import url("./components/gdquest.css?cache=v2");
+@import url("./components/donation_card.css?cache=v2");
+@import url("./components/migration_card.css?cache=v2");
 
 /* TODO: Improve color names */
 

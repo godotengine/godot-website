@@ -2,15 +2,102 @@
 permalink: /community/index.html
 title: Community
 layout: default
+
+user_groups:
+  - name: Godot Meetup Argentina
+    city: Buenos Aires
+    flag: 🇦🇷
+    country: Argentina
+    cover-image: /assets/community/banners/buenosaires.jpg
+    links:
+      - type: link
+        url: https://godotmeetuparg.carrd.co/
+  - name: Godot User Group Berlin
+    city: Berlin
+    flag: 🇩🇪
+    country: Germany
+    cover-image: /assets/community/banners/berlin.jpg
+    links:
+      - type: link
+        url: https://godot.berlin/
+      - type: mastodon
+        url: https://mastodon.gamedev.place/@GodotUserGroupBerlin
+      - type: discord
+        url: https://discord.gg/Sm3CgrqqQa
+  
+  - name: Godot Stammtisch Karlsruhe
+    city: Karlsruhe
+    flag: 🇩🇪
+    country: Germany
+    cover-image: /assets/community/banners/karlsruhe.jpg
+    links:
+      - type: link
+        url: https://godot-karlsruhe.de/
+      - type: meetup
+        url: https://www.meetup.com/de-de/godot-stammtisch-karlsruhe/
+      - type: bluesky
+        url: https://bsky.app/profile/godot-karlsruhe.de
+
+  - name: BoGo - Boston Godot Developers Group!
+    city: Boston
+    flag: 🇺🇸
+    country: USA
+    cover-image: /assets/community/banners/boston.jpg
+    links:
+      - type: meetup
+        url: https://www.meetup.com/bostongamedev/events/316282026
+      - type: slack
+        url: https://slack.bostongamedev.com/
+
+  - name: Seattle Godot User Group
+    city: Seattle
+    flag: 🇺🇸
+    country: USA
+    cover-image: /assets/community/banners/seattle.jpg
+    links:
+      - type: discord
+        url: https://discord.gg/W3Wt5rh4qP
+  - name: Godot Japan
+    city: Tokyo
+    flag: 🇯🇵
+    country: Japan
+    cover-image: /assets/community/banners/tokyo.webp
+    links:
+      - type: link
+        url: https://godot-japan.com/
+      - type: discord
+        url: https://discord.gg/DyFvSJZ
+
+  - name: Godot Hefei
+    city: Hefei
+    flag: 🇨🇳
+    country: China
+    cover-image: /assets/community/banners/hefei.jpg
+    links:
+      - type: link
+        url: https://godothub.com/
+      - type: bilibili
+        url: https://space.bilibili.com/535158832
+      - type: QQ
+        url: https://qm.qq.com/q/ZhtxdiEqyu
+  
+  - name: Godot UK
+    city: London
+    flag: 🇬🇧
+    country: United Kingdom
+    cover-image: /assets/community/banners/london.jpg
+    links:
+      - type: discord
+        url: https://discord.gg/Qs3uayCTX
 ---
 
 {% include header.html %}
 <style>
 	.head .socials {
-		text-align: center;
+		text-align: left;
 		a {
 			display: inline-block;
-  		width: 48px;
+  		width: 57px;
 		}
 		svg {
 			max-height: 32px;
@@ -146,7 +233,7 @@ layout: default
 	.highlights .community-block {
 		.card {
 			padding: 18px;
-  		border-radius: 6px;
+  		border-radius: 22px;
 			display: grid;
 			align-content: baseline;
 			h3 {
@@ -159,6 +246,105 @@ layout: default
 				align-content: end;
 			}
 		}
+	}
+
+	/* User Groups Grid & Cards */
+	.user-groups-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+		gap: 20px;
+		margin-top: 16px;
+		margin-bottom: 10px;
+
+		.user-group-card {
+			background-color: var(--card-background-color);
+			border-radius: 14px;
+			overflow: hidden;
+			display: flex;
+			flex-direction: column;
+			box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+			transition: box-shadow 0.2s ease;
+
+			&:hover {
+				box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+			}
+
+			.user-group-banner {
+				position: relative;
+				height: 140px;
+				background: linear-gradient(135deg, #2b3a4a 0%, #478cbf 100%);
+				overflow: hidden;
+
+				img {
+					width: 100%;
+					height: 100%;
+					object-fit: cover;
+					display: block;
+				}
+
+			}
+
+			.user-group-body {
+				padding: 16px;
+
+				.user-group-info {
+					display: flex;
+					flex-direction: column;
+					gap: 4px;
+					overflow: hidden;
+
+					h4 {
+						font-weight: 700;
+						font-size: 16px;
+						margin: 0;
+						white-space: nowrap;
+						overflow: hidden;
+						text-overflow: ellipsis;
+					}
+
+					.group-smaller-text {
+						font-size: 13px;
+						opacity: 0.75;
+						margin: 0;
+						white-space: nowrap;
+						overflow: hidden;
+						text-overflow: ellipsis;
+					}
+
+					.user-group-links {
+						display: flex;
+						align-items: center;
+						gap: 12px;
+						margin-top: 8px;
+
+						.user-group-social {
+							color: #999999;
+							display: flex;
+							align-items: center;
+							justify-content: center;
+							text-decoration: none;
+							transition: color 0.2s ease, opacity 0.2s ease;
+
+							&:hover {
+								color: var(--link-color, #478cbf);
+							}
+
+							svg {
+								width: 17px;
+								height: 17px;
+								fill: currentColor;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	.user-groups-more {
+		margin-left: 10px;
+		margin-top: 0;
+		opacity: 0.7;
+		font-size: 0.9em;
 	}
 </style>
 
@@ -187,6 +373,10 @@ layout: default
 				<a href="https://github.com/godotengine" class="social-link" title="GitHub">
 					<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6.0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6.0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3.0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1.0-6.2-.3-40.4-.3-61.4.0.0-70 15-84.7-29.8.0.0-11.4-29.1-27.8-36.6.0.0-22.9-15.7 1.6-15.4.0.0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5.0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9.0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4.0 33.7-.3 75.4-.3 83.6.0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6.0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9.0-6.2-1.4-2.3-4-3.3-5.6-2z"></path></svg>
 				</a>
+				<a href="https://www.twitch.tv/godotengine_official" class="social-link" title="Twitch">
+					<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M359.4 103.5l-38.6 0 0 109.7 38.6 0 0-109.7zM253.2 103l-38.6 0 0 109.8 38.6 0 0-109.8zM89 0l-96.5 91.4 0 329.2 115.8 0 0 91.4 96.5-91.4 77.3 0 173.8-164.6 0-256-366.9 0zM417.3 237.8l-77.2 73.1-77.2 0-67.6 64 0-64-86.9 0 0-274.3 308.9 0 0 201.2z"/></svg>
+				</a>
+
 			</div>
 		</div>
 	</div>
@@ -209,7 +399,7 @@ layout: default
 			<div class="card">
 				<h3>Contributors Chat</h3>
 				<p>
-					Interested in the development of the Godot Engine itself? Take part in discussions about the future of the engine.
+					Interested in the development of the Godot Engine itself? Participate in discussions about the future of the engine.
 				</p>
 				<div class="action">
 					<a href="https://chat.godotengine.org" class="btn no-margin">Join the Chat</a>
@@ -220,7 +410,21 @@ layout: default
 		<div class="community-block">
 			<div class="card">
 				<h3>Events</h3>
-				<p>Upcoming community and past events.<br><span>Next event:</span> <span>GodotCon</span> <span>April 2026</span></p>
+				{% assign upcoming_events = site.event | where: "date_passed", "false" | sort: 'date' %}
+				{% assign next_event = upcoming_events.first %}
+				<p>
+					Upcoming community and past events.<br>
+					{% if next_event %}
+						{% assign next_event_id = next_event.path | split: "/" | last | split: "." | first %}
+						<div style="font-weight: bold; border-radius: 7px;" class="wrapper">
+							<a href="/events/#{{ next_event_id }}">
+								<span>Next event:</span> <span>{{ next_event.name_short }}</span> <span>{{ next_event.dates_short }}</span>
+							</a>
+						</div>
+					{% else %}
+						<span>No upcoming events scheduled.</span>
+					{% endif %}
+				</p>
 				<div class="action">
 					<a href="/events/" class="btn no-margin">See all events</a>
 				</div>
@@ -228,63 +432,105 @@ layout: default
 		</div>
 	</div>
 
-	<h2>User-supported communities</h2>
 
-	<div class="grid">
-		<div class="community-short-block">
-			<div class="card">
-				<a href="https://godotforums.org">
-					<img src="/assets/community/community-forums.webp" width="350" height="215" alt=""
-						style="background: linear-gradient(90deg, #e3eaf1 2%, #e3eaf1 28%, #e3eaf1 57%, #e3eaf1 90%)"
-						loading="lazy">
-				</a>
-				<div class="base-padding">
-					<h3 class="smaller"><a href="https://godotforums.org">Forums</a></h3>
-					<p>Self-organized forum platform for all Godot Engine developers.</p>
+	<div class="user-groups">
+		<h2>User Groups</h2>
+		<p>Connect with local Godot Engine communities and meet other developers in your area.</p>
+
+		<div class="user-groups-grid">
+
+		{% for group in page.user_groups %}
+			<div class="user-group-card">
+				<div class="user-group-banner">
+					<img src="{{ group.cover-image }}" alt="{{ group.city }}" loading="lazy">
+				</div>
+				<div class="user-group-body">
+					<div class="user-group-info">
+						<h4 title="{{group.name}}">{{ group.name }}</h4>
+						<p class="group-smaller-text">
+							<span class="flag">{{ group.flag }}</span> {{ group.city }}, {{ group.country }}
+						</p>
+						<div class="user-group-links">
+							{% for link in group.links %}
+								<a href="{{ link.url }}" class="user-group-social" title="{{ link.title }}" target="_blank" rel="noopener">
+									{% if link.type == "mastodon" %}
+										<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M433 179.1c0-97.2-63.7-125.7-63.7-125.7-62.5-28.7-228.6-28.4-290.5 0 0 0-63.7 28.5-63.7 125.7 0 115.7-6.6 259.4 105.6 289.1 40.5 10.7 75.3 13 103.3 11.4 50.8-2.8 79.3-18.1 79.3-18.1l-1.7-36.9s-36.3 11.4-77.1 10.1c-40.4-1.4-83-4.4-89.6-54-.6-4.6-.9-9.3-.9-13.9 85.6 20.9 158.7 9.1 178.7 6.7 56.1-6.7 105-41.3 111.2-72.9 9.8-49.8 9-121.5 9-121.5zM357.9 304.3l-46.6 0 0-114.2c0-49.7-64-51.6-64 6.9l0 62.5-46.3 0 0-62.5c0-58.5-64-56.6-64-6.9l0 114.2-46.7 0c0-122.1-5.2-147.9 18.4-175 25.9-28.9 79.8-30.8 103.8 6.1l11.6 19.5 11.6-19.5c24.1-37.1 78.1-34.8 103.8-6.1 23.7 27.3 18.4 53 18.4 175l0 0z"/></svg>
+									{% elsif link.type == "meetup" %}
+										<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M131.1 414.3c1.1 5.7-2.3 11.1-8 12.3-5.4 1.1-10.9-2.3-12-8-1.1-5.4 2.3-11.1 7.7-12.3s11.1 2.3 12.3 8zm143.1 71.4c-6.3 4.6-8 13.4-3.7 20 4.6 6.6 13.4 8.3 20 3.7 6.3-4.6 8-13.4 3.4-20-4.2-6.5-13.1-8.3-19.7-3.7zm-86-462.3a11.8 11.8 0 1 0 -4.9-23 11.8 11.8 0 1 0 4.9 23zM66.5 226.3a22.2 22.2 0 1 0 -24.7 36.9 22.2 22.2 0 1 0 24.7-36.9zm272-170.9a22.1 22.1 0 1 0 -22.4-38 22.1 22.1 0 1 0 22.4 38zm-191.1 58a16.9 16.9 0 1 0 -18.8-28 16.9 16.9 0 1 0 18.8 28zm372.3 156c-7.4 1.7-12.3 9.1-10.6 16.9 1.4 7.4 8.9 12.3 16.3 10.6 7.4-1.4 12.3-8.9 10.6-16.6-1.5-7.4-8.9-12.3-16.3-10.9zm39.7-56.8a10.1 10.1 0 1 0 -19.8 4.3 10.1 10.1 0 1 0 19.8-4.3zm-80.3-73.7a18.8 18.8 0 1 0 20.7 31.3 18.8 18.8 0 1 0 -20.7-31.3zm-6.3 139.4c26.3 43.1 15.1 100-26.3 129.1-17.4 12.3-37.1 17.7-56.9 17.1-12 47.1-69.4 64.6-105.1 32.6-1.1 .9-2.6 1.7-3.7 2.9-39.1 27.1-92.3 17.4-119.4-22.3-9.7-14.3-14.6-30.6-15.1-46.9-65.4-10.9-90-94-41.1-139.7-28.3-46.9 .6-107.4 53.4-114.9 25.1-66.2 107.6-97.6 163.6-54.2 67.4-22.3 136.3 29.4 130.9 101.1 41.1 12.6 52.8 66.9 19.7 95.2zm-70 74.3c-3.1-20.6-40.9-4.6-43.1-27.1-3.1-32 43.7-101.1 40-128-3.4-24-19.4-29.1-33.4-29.4-13.4-.3-16.9 2-21.4 4.6-2.9 1.7-6.6 4.9-11.7-.3-6.3-6-11.1-11.7-19.4-12.9-12.3-2-17.7 2-26.6 9.7-3.4 2.9-12 12.9-20 9.1-3.4-1.7-15.4-7.7-24-11.4-16.3-7.1-40 4.6-48.6 20-12.9 22.9-38 113.1-41.7 125.1-8.6 26.6 10.9 48.6 36.9 47.1 11.1-.6 18.3-4.6 25.4-17.4 4-7.4 41.7-107.7 44.6-112.6 2-3.4 8.9-8 14.6-5.1 5.7 3.1 6.9 9.4 6 15.1-1.1 9.7-28 70.9-28.9 77.7-3.4 22.9 26.9 26.6 38.6 4 3.7-7.1 45.7-92.6 49.4-98.3 4.3-6.3 7.4-8.3 11.7-8 3.1 0 8.3 .9 7.1 10.9-1.4 9.4-35.1 72.3-38.9 87.7-4.6 20.6 6.6 41.4 24.9 50.6 11.4 5.7 62.5 15.7 58.5-11.1zm5.7 92.3a23.3 23.3 0 1 0 26.2 38.4 23.3 23.3 0 1 0 -26.2-38.4z"/></svg>
+									{% elsif link.type == "slack" %}
+										<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M94.1 315.1c0 25.9-21.2 47.1-47.1 47.1S0 341 0 315.1 21.2 268 47.1 268l47.1 0 0 47.1zm23.7 0c0-25.9 21.2-47.1 47.1-47.1S212 289.2 212 315.1l0 117.8c0 25.9-21.2 47.1-47.1 47.1s-47.1-21.2-47.1-47.1l0-117.8zm47.1-189c-25.9 0-47.1-21.2-47.1-47.1S139 32 164.9 32 212 53.2 212 79.1l0 47.1-47.1 0zm0 23.7c25.9 0 47.1 21.2 47.1 47.1S190.8 244 164.9 244L47.1 244C21.2 244 0 222.8 0 196.9s21.2-47.1 47.1-47.1l117.8 0zm189 47.1c0-25.9 21.2-47.1 47.1-47.1S448 171 448 196.9 426.8 244 400.9 244l-47.1 0 0-47.1zm-23.7 0c0 25.9-21.2 47.1-47.1 47.1S236 222.8 236 196.9l0-117.8C236 53.2 257.2 32 283.1 32s47.1 21.2 47.1 47.1l0 117.8zm-47.1 189c25.9 0 47.1 21.2 47.1 47.1S309 480 283.1 480 236 458.8 236 432.9l0-47.1 47.1 0zm0-23.7c-25.9 0-47.1-21.2-47.1-47.1S257.2 268 283.1 268l117.8 0c25.9 0 47.1 21.2 47.1 47.1s-21.2 47.1-47.1 47.1l-117.8 0z"/></svg>
+									{% elsif link.type == "bluesky" %}
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M407.8 294.7c-3.3-.4-6.7-.8-10-1.3 3.4 .4 6.7 .9 10 1.3zM288 227.1C261.9 176.4 190.9 81.9 124.9 35.3 61.6-9.4 37.5-1.7 21.6 5.5 3.3 13.8 0 41.9 0 58.4S9.1 194 15 213.9c19.5 65.7 89.1 87.9 153.2 80.7 3.3-.5 6.6-.9 10-1.4-3.3 .5-6.6 1-10 1.4-93.9 14-177.3 48.2-67.9 169.9 120.3 124.6 164.8-26.7 187.7-103.4 22.9 76.7 49.2 222.5 185.6 103.4 102.4-103.4 28.1-156-65.8-169.9-3.3-.4-6.7-.8-10-1.3 3.4 .4 6.7 .9 10 1.3 64.1 7.1 133.6-15.1 153.2-80.7 5.9-19.9 15-138.9 15-155.5s-3.3-44.7-21.6-52.9c-15.8-7.1-40-14.9-103.2 29.8-66.1 46.6-137.1 141.1-163.2 191.8z"/></svg>
+                  {% elsif link.type == "discord" %}
+										<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M492.5 69.8c-.2-.3-.4-.6-.8-.7-38.1-17.5-78.4-30-119.7-37.1-.4-.1-.8 0-1.1 .1s-.6 .4-.8 .8c-5.5 9.9-10.5 20.2-14.9 30.6-44.6-6.8-89.9-6.8-134.4 0-4.5-10.5-9.5-20.7-15.1-30.6-.2-.3-.5-.6-.8-.8s-.7-.2-1.1-.2c-41.3 7.1-81.6 19.6-119.7 37.1-.3 .1-.6 .4-.8 .7-76.2 113.8-97.1 224.9-86.9 334.5 0 .3 .1 .5 .2 .8s.3 .4 .5 .6c44.4 32.9 94 58 146.8 74.2 .4 .1 .8 .1 1.1 0s.7-.4 .9-.7c11.3-15.4 21.4-31.8 30-48.8 .1-.2 .2-.5 .2-.8s0-.5-.1-.8-.2-.5-.4-.6-.4-.3-.7-.4c-15.8-6.1-31.2-13.4-45.9-21.9-.3-.2-.5-.4-.7-.6s-.3-.6-.3-.9 0-.6 .2-.9 .3-.5 .6-.7c3.1-2.3 6.2-4.7 9.1-7.1 .3-.2 .6-.4 .9-.4s.7 0 1 .1c96.2 43.9 200.4 43.9 295.5 0 .3-.1 .7-.2 1-.2s.7 .2 .9 .4c2.9 2.4 6 4.9 9.1 7.2 .2 .2 .4 .4 .6 .7s.2 .6 .2 .9-.1 .6-.3 .9-.4 .5-.6 .6c-14.7 8.6-30 15.9-45.9 21.8-.2 .1-.5 .2-.7 .4s-.3 .4-.4 .7-.1 .5-.1 .8 .1 .5 .2 .8c8.8 17 18.8 33.3 30 48.8 .2 .3 .6 .6 .9 .7s.8 .1 1.1 0c52.9-16.2 102.6-41.3 147.1-74.2 .2-.2 .4-.4 .5-.6s.2-.5 .2-.8c12.3-126.8-20.5-236.9-86.9-334.5zm-302 267.7c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.4 59.2-52.8 59.2zm195.4 0c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.2 59.2-52.8 59.2z"/></svg>
+                  {% elsif link.type == "QQ" %}
+                    <svg fill="#000000" width="800px" height="800px" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M28.527 20.047c-0.329-1.016-0.683-2.025-1.068-3.020l-1.443-3.595c0.005-0.041 0.020-0.744 0.020-1.115 0-6.14-2.9-12.317-10.036-12.317s-10.036 6.177-10.036 12.323c0 0.365 0.020 1.073 0.020 1.115l-1.443 3.593c-0.385 0.996-0.739 2-1.068 3.016-1.359 4.38-0.921 6.193-0.583 6.235 0.719 0.083 2.803-3.297 2.803-3.297 0 1.959 1.009 4.516 3.192 6.36-0.812 0.249-1.817 0.64-2.459 1.115-0.577 0.427-0.505 0.859-0.4 1.036 0.457 0.771 7.843 0.489 9.973 0.251 2.136 0.239 9.521 0.52 9.979-0.251 0.104-0.177 0.177-0.609-0.4-1.036-0.647-0.475-1.647-0.865-2.464-1.115 2.183-1.849 3.192-4.407 3.192-6.365 0 0 2.084 3.385 2.803 3.297 0.339-0.036 0.776-1.855-0.583-6.229zM16.88 6.464c0.052-1.407 0.88-2.505 1.849-2.464 0.968 0.041 1.708 1.213 1.656 2.62-0.052 1.401-0.88 2.505-1.849 2.459-0.963-0.043-1.708-1.215-1.656-2.615zM13.271 4c0.969-0.041 1.797 1.057 1.849 2.464 0.052 1.4-0.693 2.572-1.656 2.615-0.969 0.047-1.797-1.057-1.849-2.459-0.052-1.407 0.688-2.579 1.656-2.62zM9.896 11.057c0.255-0.573 2.859-1.208 6.088-1.208h0.032c3.224 0 5.833 0.635 6.088 1.208 0.016 0.025 0.021 0.052 0.021 0.083 0 0.043-0.016 0.079-0.037 0.111-0.219 0.317-3.109 1.889-6.067 1.889h-0.037c-2.963 0-5.853-1.572-6.072-1.889-0.043-0.053-0.048-0.131-0.016-0.193zM23.792 22.552c-0.297 4.907-3.204 7.984-7.699 8.032h-0.181c-4.496-0.048-7.407-3.125-7.699-8.032-0.109-1.797 0-3.323 0.193-4.573 0.427 0.089 0.853 0.167 1.281 0.235v4.677c0 0 2.208 0.448 4.421 0.136v-4.297c0.651 0.036 1.281 0.052 1.875 0.041h0.032c2.239 0.032 4.953-0.271 7.577-0.792 0.199 1.251 0.303 2.776 0.199 4.573zM13.973 7.74c0.417-0.057 0.724-0.547 0.677-1.1-0.047-0.557-0.416-0.963-0.839-0.905-0.416 0.052-0.724 0.547-0.676 1.099 0.047 0.552 0.416 0.959 0.837 0.907zM19.307 6.875c0.105 0.047 0.292 0.057 0.387-0.192 0.047-0.131 0.031-0.224-0.016-0.287-0.032-0.047-0.177-0.156-0.495-0.235-1.204-0.297-1.787 0.511-1.871 0.661-0.057 0.099-0.015 0.24 0.073 0.308 0.088 0.067 0.188 0.047 0.24-0.011 0.771-0.839 1.615-0.276 1.681-0.245z"/>
+                    </svg>
+                  {% elsif link.type == "bilibili" %}
+                    <svg fill="currentColor" fill-rule="evenodd" height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>bilibili</title><path clip-rule="evenodd" d="M4.977 3.561a1.31 1.31 0 111.818-1.884l2.828 2.728c.08.078.149.163.205.254h4.277a1.32 1.32 0 01.205-.254l2.828-2.728a1.31 1.31 0 011.818 1.884L17.82 4.66h.848A5.333 5.333 0 0124 9.992v7.34a5.333 5.333 0 01-5.333 5.334H5.333A5.333 5.333 0 010 17.333V9.992a5.333 5.333 0 015.333-5.333h.781L4.977 3.56zm.356 3.67a2.667 2.667 0 00-2.666 2.667v7.529a2.667 2.667 0 002.666 2.666h13.334a2.667 2.667 0 002.666-2.666v-7.53a2.667 2.667 0 00-2.666-2.666H5.333zm1.334 5.192a1.333 1.333 0 112.666 0v1.192a1.333 1.333 0 11-2.666 0v-1.192zM16 11.09c-.736 0-1.333.597-1.333 1.333v1.192a1.333 1.333 0 102.666 0v-1.192c0-.736-.597-1.333-1.333-1.333z"></path></svg>
+									{% else %}
+										<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M419.5 96c-16.6 0-32.7 4.5-46.8 12.7-15.8-16-34.2-29.4-54.5-39.5 28.2-24 64.1-37.2 101.3-37.2 86.4 0 156.5 70 156.5 156.5 0 41.5-16.5 81.3-45.8 110.6l-71.1 71.1c-29.3 29.3-69.1 45.8-110.6 45.8-86.4 0-156.5-70-156.5-156.5 0-1.5 0-3 .1-4.5 .5-17.7 15.2-31.6 32.9-31.1s31.6 15.2 31.1 32.9c0 .9 0 1.8 0 2.6 0 51.1 41.4 92.5 92.5 92.5 24.5 0 48-9.7 65.4-27.1l71.1-71.1c17.3-17.3 27.1-40.9 27.1-65.4 0-51.1-41.4-92.5-92.5-92.5zM275.2 173.3c-1.9-.8-3.8-1.9-5.5-3.1-12.6-6.5-27-10.2-42.1-10.2-24.5 0-48 9.7-65.4 27.1L91.1 258.2c-17.3 17.3-27.1 40.9-27.1 65.4 0 51.1 41.4 92.5 92.5 92.5 16.5 0 32.6-4.4 46.7-12.6 15.8 16 34.2 29.4 54.6 39.5-28.2 23.9-64 37.2-101.3 37.2-86.4 0-156.5-70-156.5-156.5 0-41.5 16.5-81.3 45.8-110.6l71.1-71.1c29.3-29.3 69.1-45.8 110.6-45.8 86.6 0 156.5 70.6 156.5 156.9 0 1.3 0 2.6 0 3.9-.4 17.7-15.1 31.6-32.8 31.2s-31.6-15.1-31.2-32.8c0-.8 0-1.5 0-2.3 0-33.7-18-63.3-44.8-79.6z"/></svg>
+									{% endif %}
+									
+								</a>
+							{% endfor %}
+							</a>
+						</div>
+					</div>
 				</div>
 			</div>
+		{% endfor %}
 		</div>
+		<p class="user-groups-more">and <a href="/community/user-groups/">more!</a></p>
+	</div>
 
-		<div class="community-block">
-			<div class="card">
-				<a href="https://programming.dev/c/godot">
-					<img src="/assets/community/community-lemmy.webp" width="350" height="215" alt=""
-						style="background: linear-gradient(90deg, #e3eaf1 2%, #e3eaf1 28%, #e3eaf1 57%, #e3eaf1 90%)"
-						loading="lazy">
-				</a>
-				<div class="base-padding">
-					<h3 class="smaller"><a href="https://programming.dev/c/godot">Programming.Dev</a></h3>
-					<p>Lemmy is an open-source alternative to Reddit, so naturally our community carved out their own space over there.</p>
+
+	<div class="online-communities">
+		<h2>User-supported online communities</h2>
+		<p>Join the conversation and get support from the community-run online platforms.</p>
+	
+		<div class="grid">
+			<div class="community-short-block">
+				<div class="card">
+					<a href="https://godotforums.org">
+						<img src="/assets/community/community-forums.webp" width="350" height="215" alt=""
+							style="background: linear-gradient(90deg, #e3eaf1 2%, #e3eaf1 28%, #e3eaf1 57%, #e3eaf1 90%)"
+							loading="lazy">
+					</a>
+					<div class="base-padding">
+						<h3 class="smaller"><a href="https://godotforums.org">Forums</a></h3>
+						<p>Self-organized forum platform for all Godot Engine developers.</p>
+					</div>
 				</div>
 			</div>
-		</div>
-
-		<div class="community-block">
-			<div class="card">
-				<a href="https://discord.gg/4JBkykG">
-					<img src="/assets/community/icon_community_discord.webp" width="350" height="215" alt=""
-						style="background: linear-gradient(90deg, #323541 16%, #42454e 33%, #383b42 82%, #35373e 96%)"
-						loading="lazy">
-				</a>
-				<div class="base-padding">
-					<h3><a href="https://discord.gg/4JBkykG">Godot Café</a></h3>
-					<p>Largest community-run Discord server that predates the creation of official communities.</p>
+	
+			<div class="community-block">
+				<div class="card">
+					<a href="https://programming.dev/c/godot">
+						<img src="/assets/community/community-lemmy.webp" width="350" height="215" alt=""
+							style="background: linear-gradient(90deg, #e3eaf1 2%, #e3eaf1 28%, #e3eaf1 57%, #e3eaf1 90%)"
+							loading="lazy">
+					</a>
+					<div class="base-padding">
+						<h3 class="smaller"><a href="https://programming.dev/c/godot">Programming.Dev</a></h3>
+						<p>Lemmy is an open-source alternative to Reddit, so naturally our community carved out their own space over there.</p>
+					</div>
 				</div>
 			</div>
-		</div>
-
-		<div class="community-short-block">
-			<a href="/community/user-groups" class="card base-padding" id="user-groups">
-				<h3>User groups</h3>
-				<p>Find local Godot user groups run by community members.</p>
-			</a>
-		</div>
-
-		<div class="community-short-block">
-			<a href="https://docs.godotengine.org/en/stable/community/tutorials.html" class="card base-padding">
-				<h3>Tutorials</h3>
-				<p>Find tutorials and guides written by the community.</p>
-			</a>
+	
+			<div class="community-block">
+				<div class="card">
+					<a href="https://discord.gg/4JBkykG">
+						<img src="/assets/community/icon_community_discord.webp" width="350" height="215" alt=""
+							style="background: linear-gradient(90deg, #323541 16%, #42454e 33%, #383b42 82%, #35373e 96%)"
+							loading="lazy">
+					</a>
+					<div class="base-padding">
+						<h3><a href="https://discord.gg/4JBkykG">Godot Café</a></h3>
+						<p>Largest community-run Discord server that predates the creation of official communities.</p>
+					</div>
+				</div>
+			</div>
 		</div>
 	</div>
 
