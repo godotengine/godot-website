@@ -180,14 +180,14 @@ draft: false
             </div>
 
             <div class="sub-grid">
-                {% include_relative _components/card.html name="texture_streaming" %}
-                {% include_relative _components/card.html name="visual_shader_node_groups" order="reverse" %}
+                {% include_relative _components/card.html name="visual_shader_node_groups" %}
+                {% include_relative _components/card.html name="texture_streaming" order="reverse" %}
             </div>
 
             {% include_relative _components/card.html name="openxr_spatial_container" size="medium" %}
 
             <div class="sub-grid">
-                {% include_relative _components/card.html name="deprecated_properties" order="reverse" %}
+                {% include_relative _components/card.html name="gui_theme_sounds" order="reverse" %}
                 {% include_relative _components/card.html name="symbol_renaming" %}
             </div>
 
@@ -198,6 +198,22 @@ draft: false
         </section>
 
         <section class="section-body">
+            <h4 class="sub-section">Core</h4>
+            <!-- Core Cards -->
+
+            {% include_relative _components/card.html name="object_variants_line_break" size="medium" %}
+
+            <div class="sub-grid">
+                {% include_relative _components/card.html name="removing_many_child_nodes" %}
+                {% include_relative _components/card.html name="one_main_thread" %}
+            </div>
+
+            <h4 class="sub-section">Documentation</h4>
+
+            <!-- Documentation Cards -->
+
+            {% include_relative _components/card.html name="admonition_syntax" size="medium" %}
+            {% include_relative _components/card.html name="quick_settings_tooltips" size="medium" %}
 
             <h4 class="sub-section">3D</h4>
 
@@ -279,16 +295,6 @@ draft: false
                 {% include_relative _components/card.html name="view_3d_controller" %}
 
                 {% include_relative _components/card.html name="3d_transform_gizmo_trackball" order="reverse" %}
-            </div>
-
-            <h4 class="sub-section">Documentation</h4>
-
-            <!-- Documentation Cards -->
-
-            <div class="sub-grid">
-                {% include_relative _components/card.html name="property_list_helper_documentation" order="reverse" %}
-
-                {% include_relative _components/card.html name="documentation_layout_update" %}
             </div>
 
         </section>

@@ -1,61 +1,56 @@
+# Highlights
+
 trail_3d:
   title: Trail 3D
   subtitle: subtitle
+  writer: Calinou
   text: |
-    Hello World
-  read_more: "/"
+    A core component of <abbr title="Visual Effects">VFX</abbr> are trails which follow behind a moving object, such as a sword or projectile. Godot lacked built-in support for this, which meant you had to use plugins or custom code to implement trails in your project.
+
+    There is now a built-in Trail3D node which aims to cover the most common needs for VFX purposes, including lifetime by duration or distance, a billboarded mode, and world-space UV pinning. It can be extended by using a custom spatial shader. Check out the Trail3D demo for example use cases!
+  read_more: "https://github.com/godotengine/godot/pull/117107"
   contributors:
     - name: "QbieShay"
       link: "https://github.com/QbieShay"
+    - name: "Zi"
+      link: "https://codeberg.org/MajorMcDoom"
   media: "trail_3d.webm"
   poster: "trail_3d_poster.webp"
 
 fuzzy_search:
   title: Fuzzy Search
   subtitle: subtitle
+  writer: Thaddeus
   text: |
-    Hello World
-  read_more: "/"
+    Search results are a fickle beast. While a user may be seeking an exact match to their query, there are several instances where they're actually seeking a rough approximation or "close enough" results to that input. This is known as "fuzzy search", and is something that Godot has supported internally for some time now.
+
+    As of Godot 4.8, fuzzy search support has been exposed to users directly. Now developers are able to take advantage of this logic programmatically, allowing its incorporation into their titles. Standard search functionality will remain as it always has; this is a strictly additive option for those that seek a more nuanced way of handling search results.
+
+    On top of that, searching in the editor’s Quick Open dialog will now return the intended result first more reliably, as search results now take priority when the beginning of the search query is an exact match with the result in question.
+  read_more: "https://github.com/godotengine/godot/pull/107126"
   contributors:
     - name: Adam Johnston
       link: https://github.com/a-johnston
   media: fuzzy_search.webm
   poster: fuzzy_search_poster.webp
 
-text_edit_touch_support:
-  title: Text edit touch support
+symbol_renaming:
+  title: Add simple symbol renaming
   subtitle: subtitle
   text: |
-    Hello World
-  read_more: "/"
-  contributors:
-    - name: Anish Kumar
-      link: https://github.com/syntaxerror247
-  media: text_edit_touch_support.webp
 
-visual_shader_node_groups:
-  title: VisualShader Node Groups
-  subtitle: subtitle
-  text: |
-    Hello World
-  read_more: "/"
-  contributors:
-    - name: Hendrik Brucker
-      link: https://github.com/Geometror
-  media: visual_shader_node_groups.webm
-  poster: visual_shader_node_groups_poster.webp
+    Symbol renaming, one of the so-called “refactoring tools”, has been one of the most wanted features for a long time. It finally arrives in Godot 4.8, although still as an experimental feature.
+    
+    Until now, the users had to use Find and Replace to rename variables or classes in their scripts, which is often difficult. The new Symbol Rename feature uses the Find in Files dock, but aside from finding all occurrences of a name, it also checks whether the found identifier is the one you are renaming. The matched symbols are automatically marked in the found results, making big renames easier to perform.
 
-texture_streaming:
-  title: Texture mip-level streaming
-  subtitle: subtitle
-  text: |
-    Hello World
-  read_more: "/"
+    **Warning:** As the feature is still experimental, it has a few shortcomings listed in this tracker issue. Be sure to double-check the results.
+
+  read_more: "https://github.com/godotengine/godot/pull/117949"
   contributors:
-    - name: Trevor Davenport
-      link: https://github.com/tdaven
-  media: texture_streaming.webm
-  poster: texture_streaming_poster.webp
+    - name: Tomasz Chabora
+      link: https://github.com/KoBeWi
+  media: symbol_renaming.webm
+  poster: symbol_renaming_poster.webp
 
 openxr_spatial_container:
   title: OpenXR Spatial Container integration
@@ -66,7 +61,7 @@ openxr_spatial_container:
     This new set of APIs evolves how XR applications are used and interacted with to allow for multiple multi-tasking and co-existing spatial contents. 
     In addition, the new capabilities lower the barrier of entry for developers to build new spatial apps and games, or port existing ones. Which is exactly what the Godot team, in collaboration with Blender Studio, did by porting Project Dogwalk.
 
-  read_more: "/"
+  read_more: "https://github.com/godotengine/godot/pull/123124"
   contributors:
     - name: Fredia Huya-Kouadio
       link: https://github.com/m4gr3d
@@ -74,36 +69,164 @@ openxr_spatial_container:
   poster: openxr_spatial_container_poster.webp
 
 android_sdk_manager:
-  title: Automate Android & Java SDK setup
+  title: Automate Android & Java SDK setup + Gradle build folder automation
   subtitle: subtitle
   text: |
-    For developers targeting the Android platform, setting up and configuring the Android and Java SDK dependencies has been a much common and much reviled pain point.
-    Well fear no more! Godot 4.8 introduces the Android SDK manager, which is used to automate the download, setup and management of the Android and Java SDK directly in the Godot editor.
+    For developers targeting the Android platform, setting up and configuring the Android and Java SDK dependencies has been a very common and much-reviled pain point.
+    Well, fear no more! Godot 4.8 introduces the Android SDK Manager, which is used to automate the download, setup and management of the Android and Java SDK directly in the Godot editor.
+
+    Additionally, the Gradle build directory is now automatically managed. It is automatically created when a project first requires it, and it is also removed then recreated if the current copy is invalid (e.g. following an editor upgrade).
   read_more: https://github.com/godotengine/godot/pull/121849
   contributors:
     - name: Fredia Huya-Kouadio
       link: https://github.com/m4gr3d
   media: android_sdk_manager.webp
 
-deprecated_properties:
-  title: Show inspector warning on deprecated properties
+texture_streaming:
+  title: Implement texture mip-level streaming
   subtitle: subtitle
+  writer: Calinou
   text: |
-    Hello World
-  read_more: "/"
-  contributors:
-    - name: Tomasz Chabora
-      link: https://github.com/KoBeWi
-  media: deprecated_properties.webp
+    With modern games using larger textures than ever, video memory utilization has increased a lot in recent years. To keep this under control and allow displaying larger scenes with more detail, we needed a streaming solution in situations where the entire scene’s textures don’t fit within VRAM. This streaming solution progressively loads and unloads textures depending on proximity with the camera, and can target a predefined memory budget.
 
-symbol_renaming:
-  title: Add simple symbol renaming
+    This is now implemented in the Forward+ and Mobile renderers. It can be enabled in the project settings with **Rendering > Textures > Streaming > Enabled**, which grants access to a new **Textures** menu at the top of the 3D editor viewport to configure streaming properties. Check out the [documentation](https://docs.godotengine.org/en/latest/tutorials/rendering/texture_streaming.html) for further instructions and tips on optimizing texture streaming settings for your project.
+  read_more: "https://github.com/godotengine/godot/pull/113429"
+  contributors:
+    - name: Trevor Davenport
+      link: https://github.com/tdaven
+  media: texture_streaming.webm
+  poster: texture_streaming_poster.webp
+
+visual_shader_node_groups:
+  title: Implement VisualShader Node Groups/Subgraphs
+  subtitle: subtitle
+  writer: Calinou
+  text: |
+
+    Like in most programming languages, functions are the main way to reuse code in text-based shaders. While it was possible to achieve something similar with [visual shader plugins](https://docs.godotengine.org/en/stable/tutorials/plugins/editor/visual_shader_plugins.html) with more effort, there was no direct equivalent of functions for visual shaders.
+
+    The new visual shader node groups provide a way to reuse blocks of nodes across visual shaders. On top of that, you can now select multiple nodes in a visual shader and use the context menu to create a node group from the selection.
+
+    **Tip:** After selecting multiple nodes in the visual shader editor, right-click and choose **Make Node Group** to create a node group from the selection.
+
+  read_more: https://github.com/godotengine/godot/pull/99404
+  contributors:
+    - name: Hendrik Brucker
+      link: https://github.com/Geometror
+  media: visual_shader_node_groups.webm
+  poster: visual_shader_node_groups_poster.webp
+
+gui_theme_sounds:
+  title: Add theme sound items and playback on common UI events
   subtitle: subtitle
   text: |
-    Hello World
-  read_more: "https://github.com/godotengine/godot/pull/117949"
+
+    One of the most important elements of user interface “juice” is to ensure every action taken by the player has visible and audible feedback. While Control nodes have covered the visible feedback part for a long time, the audible part was missing.
+
+    This is now addressed by the addition of *sound* theme items, which accept any AudioStream resource to be played when specific actions are performed in Control nodes (such as pressing a button or switching tabs). Using specialized resources such as AudioStreamRandomizer is supported, as well as using theme overrides on specific nodes, and previewing sounds in the theme editor.
+
+  read_more: https://github.com/godotengine/godot/pull/111455
+  contributors:
+    - name: Hugo Locurcio
+      link: https://github.com/Calinou
+  media: gui_theme_sounds.webm
+  poster: gui_theme_sounds_poster.webp
+
+# Core
+
+object_variants_line_break:
+  title: "Core: Write Object variants with \n between properties"
+  subtitle: subtitle
+  writer: Calinou
+  text: |
+
+    Godot’s text-based formats support writing Object classes, with a syntax similar to Arrays and Dictionaries. However, Objects were written on a single line, which could lead to very long lines that are difficult to interpret for humans when present in commit logs.
+
+    Splitting each property onto its own line improves the version control experience by making changes more human-readable. An added bonus is that version control conflict resolution is now easier, as conflicts are scoped on a per-line basis.
+
+  read_more: https://github.com/godotengine/godot/pull/92102
+  contributors:
+    - name: Robert Wallis
+      link: https://github.com/robert-wallis
+  compare:
+    before_image: object_variants_line_break_before.webp
+    after_image: object_variants_line_break_after.webp
+    before_text: Before
+    after_text: After
+
+removing_many_child_nodes:
+  title: Speed up removing many child nodes
+  subtitle: subtitle
+  writer: Calinou
+  text: |
+
+    Performance continues to be a focus for Godot’s core functionality. Removing many child nodes is usually not an operation that one would consider to be slow, but as the node count increases, it can start to take a significant amount of time in a game. This is especially the case when removing nodes is interleaved with other operations that read the scene tree, such as getting a reference to the next node to be removed.
+
+    By optimizing how this operation is performed in the C++ engine code, this brings a very large speedup to this operation when interleaved with operations that read the scene tree. In benchmarks, performing this operation 1,000 times was found to be 6× faster than before (6.4 ms → 1.1 ms), and performing it 16,000 times was found to be 220× faster than before (3,134 ms → 14 ms).
+
+  read_more: https://github.com/godotengine/godot/pull/120942
+  contributors:
+    - name: Fxx
+      link: https://github.com/xczcxczxzcz
+
+one_main_thread:
+  title: Make it impossible to have more than one main thread, and don't release unnecessarily
+  subtitle: subtitle
+  writer: Calinou
+  text: |
+
+    Since Godot 4.6, it is possible to use Godot as a library. This use case is referred to as LibGodot, and is currently available on desktop platforms. When using LibGodot, care must be taken as to not override the embedding application’s life cycle to avoid crashes. However, Godot still allowed this to be done in a manner that caused occasional crashes that were difficult to track down.
+
+    This is now reliably prevented, and the engine will intentionally crash and inform the user that this operation is not supported.
+
+  read_more: https://github.com/godotengine/godot/pull/121161
+  contributors:
+    - name: Lukas Tenbrink
+      link: https://github.com/Ivorforce
+
+# Documentation
+
+admonition_syntax:
+  title: Add admonition/callout support to editor help and make_rst.py
+  subtitle: Subtitle
+  writer: Calinou
+  text: |
+
+    Thanks to the new `[note]`, `[warning]`, `[tip]`, and `[important]` documentation syntax, you can now add callouts (referred to as “admonitions”) to GDScript documentation blocks. This adds specific highlighting to the paragraph, which can be used to bring attention to a particular behavior of a method.
+
+    The built-in class reference is being progressively adapted to make use of the new admonition syntax.
+
+  read_more: https://github.com/godotengine/godot/pull/111375
+  contributors:
+    - name: Cyril Bissey
+      link: https://github.com/godotengine/godot/pull/111375
+  media: admonition_syntax_2.webp
+
+quick_settings_tooltips:
+  title: Show doc tooltips in quick settings
+  subtitle: Subtitle
+  writer: Calinou
+  text: |
+
+    One of the first steps in configuring Godot is the Quick Settings dialog, which exposes a small set of editor settings directly in the Project Manager. This streamlined dialog exposes essential settings that many people will want to adjust, such as the language, theme preset, and display scale.
+
+    To make it easier to understand the impact of each setting, this dialog now displays tooltips when hovering setting names, just like in the full-blown Editor Settings dialog.
+
+  read_more: https://github.com/godotengine/godot/pull/121278
   contributors:
     - name: Tomasz Chabora
       link: https://github.com/KoBeWi
-  media: symbol_renaming.webm
-  poster: symbol_renaming_poster.webp
+
+# Example
+
+empty_card:
+  title:
+  subtitle:
+  writer:
+  text: |
+    Text Content
+  read_more:
+  contributors:
+    - name: Author Name
+      link: /
+  media: media.webp
