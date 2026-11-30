@@ -179,12 +179,14 @@ draft: false
                 {% include_relative _components/card.html name="fuzzy_search" order="reverse" %}
             </div>
 
+            {% include_relative _components/card.html name="main_screen_docks" size="large" %}
+
             <div class="sub-grid">
                 {% include_relative _components/card.html name="visual_shader_node_groups" %}
                 {% include_relative _components/card.html name="texture_streaming" order="reverse" %}
             </div>
 
-            {% include_relative _components/card.html name="openxr_spatial_container" size="medium" %}
+            {% include_relative _components/card.html name="openxr_spatial_container" size="medium" order="reverse" %}
 
             <div class="sub-grid">
                 {% include_relative _components/card.html name="gui_theme_sounds" order="reverse" %}
@@ -219,7 +221,7 @@ draft: false
 
             <!-- 2D Cards -->
 
-            {% include_relative _components/card.html name="2d_scene_painter" size="medium" %}
+            {% include_relative _components/card.html name="2d_scene_painter" size="medium" order="reverse" %}
 
             <h4 class="sub-section">3D</h4>
 

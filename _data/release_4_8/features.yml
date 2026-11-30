@@ -1,7 +1,7 @@
 # Highlights
 
 trail_3d:
-  title: Trail 3D
+  title: Add Trail3D class
   subtitle: subtitle
   writer: Calinou
   text: |
@@ -131,6 +131,24 @@ gui_theme_sounds:
       link: https://github.com/Calinou
   media: gui_theme_sounds.webm
   poster: gui_theme_sounds_poster.webp
+
+main_screen_docks:
+  title: Change main screen plugins into docks
+  subtitle:
+  writer:
+  text: |
+
+    This is the next step in unifying the editor under the new dock system. Since main screens are now regular docks, you can make them floating or close them like all other docks. Want to see 2D and 3D side by side? Open them in separate windows. Not using the Script editor? Just close the tab.
+    The process of adding custom main screens is also easier. Simply add a dock using the `add_dock()` method. The dock itself is used to customize the title, icon, and some other properties that weren’t possible before, and changing these properties immediately updates the screen’s tab. The old main-screen-related virtual methods are now deprecated, but legacy plugins will continue to work with the old system.
+
+    This comes along with improved drag-and-drop support for docks, which now lets you drag docks onto margins to move them to containers that currently don’t have any docks.
+
+  read_more: https://github.com/godotengine/godot/pull/113051
+  contributors: 
+    - name: Tomasz Chabora
+      link: https://github.com/KoBeWi
+  media: change_main_screen_plugins_into_docks.webm
+  poster: change_main_screen_plugins_into_docks_poster.webp
 
 # Core
 
