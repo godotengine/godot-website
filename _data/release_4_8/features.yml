@@ -217,6 +217,471 @@ quick_settings_tooltips:
     - name: Tomasz Chabora
       link: https://github.com/KoBeWi
 
+# 2D
+
+2d_scene_painter:
+  title: Add proper instructions for using 2D Scene Painter
+  subtitle:
+  writer:
+  text: |
+
+    Godot 4.8 improves upon the 2D scene painter tool introduced in 4.7 in both UX and functionality.
+
+    One of the obvious UX flaws was a lack of clear instructions. To use the Painter, you needed to select a 2D node and pick a scene to paint, but you were only informed about this via unfriendly dialogs once you tried to do something.
+
+    This PR improved that by displaying an on-screen label telling you how to use the Painter, so it’s now much easier to start using it.
+
+    <span class="note">Note: There is also a related PR for the scene painter, which allows integrating it with custom plugins. It could be mentioned too.</span>
+
+  read_more: https://github.com/godotengine/godot/pull/121227
+  contributors:
+    - name: Tomasz Chabora
+      link: https://github.com/KoBeWi
+  media_author:
+    name: "Tomasz Chabora"
+    link: "https://github.com/KoBeWi"
+  media: 2d_scene_painter.webm
+  poster: 2d_scene_painter_poster.webp
+
+# 3D
+
+bonespace_adjuster_3d:
+  title: Add BoneSpaceAdjuster3D & skin_scale property to Bone in Skeleton3D
+  subtitle:
+  writer: Calinou
+  text: |
+
+    Scaling meshes that make use of skeletons requires more care than static geometry. If you scale a bone, it will also scale its direct children bones, which is usually undesired. To avoid this side effect, you normally have to apply the opposite scaling to child bones.
+
+    The new BoneSpaceAdjuster3D node simplifies the scaling of bones while preserving the intended look of animations. This is particularly useful for games with character customization, which can feature characters with shorter or longer limbs than the reference mesh.
+
+  read_more: https://github.com/godotengine/godot/pull/120609
+  contributors:
+    - name: Tokage
+      link: https://github.com/TokageItLab
+  media: bonespaceadjuster3d_inspector.webp
+
+gridmap_axis:
+  title: Add option for 3D viewports to override the GridMap editor axis
+  subtitle:
+  writer:
+  text: |
+
+    The GridMap node allows setting which axis its grid will be placed on when laying out tiles. While useful, having to manually change the axis could be a nuisance depending on how complex the scene was. This is alleviated with a new QoL option that allows making the grid automatically follow the 3D editor’s camera axis when in orthogonal mode, even working with multiple views by changing the axis depending on which viewport the mouse is currently hovering.
+
+  read_more: https://github.com/godotengine/godot/pull/117569
+  contributors:
+    - name: Michael Alexsander
+      link: https://github.com/YeldhamDev
+  media: gridmap_axis.webm
+  poster: gridmap_axis_poster.webp
+
+freelook_inertia:
+  title: Re-enable freelook inertia by default in the 3D editor
+  subtitle:
+  writer: Calinou
+  text: |
+
+    The 3D editor features optional movement inertia for the camera when holding down the right mouse button (also known as freelook mode). This makes the camera start and stop more realistically when pressing and releasing movement buttons. However, this behavior was disabled by default in the past, due to some bugs in the freelook navigation code.
+
+    The new defaults are snappier than the previous defaults used in Godot 3’s earlier iterations, which ensures movement feels just as responsive as before.
+
+  read_more: https://github.com/godotengine/godot/pull/121478
+  contributors:
+    - name: Hugo Locurcio
+      link: https://github.com/Calinou
+  media: freelook_inertia.webm
+  poster: freelook_inertia_poster.webp
+
+gridmap_octant:
+  title: Add octant visualization to GridMap
+  subtitle:
+  writer: Calinou
+  text: |
+
+    An important part of 3D game optimization is ensuring that culling systems (frustum and occlusion culling) are working efficiently. To improve culling efficiency, Godot’s GridMap node provides an **Octant Size** property. By default, it results in the GridMap rendering being performed in chunks of 16×16×16 tiles. Lower values allow culling to be done at a more granular level, at the cost of more draw calls being generated.
+
+    To better visualize the effect of the **Octant Size** property, the new **Debug Show Octants** property in GridMap shows lines corresponding to each octant’s position. Additionally, **Debug Octant Color** makes it possible to customize the lines’ color to improve visibility.
+
+  read_more: https://github.com/godotengine/godot/pull/118583
+  contributors:
+    - name: Michael Alexsander
+      link: https://github.com/YeldhamDev
+
+# GUI
+
+sticky_tree_item:
+  title: Add sticky tree item support
+  subtitle:
+  writer: Calinou
+  text: |
+
+    Navigating long scene trees is a quintessential part of working on complex projects. Thanks to the new sticky tree item functionality, you can now keep an eye on the parent nodes of what’s currently visible, regardless of how far you’ve scrolled down.
+
+    This feature is also available as a Tree property for use in projects, which can benefit applications made with Godot.
+
+  read_more: https://github.com/godotengine/godot/pull/115697
+  contributors:
+    - name: Koliur Rahman
+      link: https://github.com/dugramen
+  media: sticky_tree_item.webm
+  poster: sticky_tree_item_poster.webp
+
+richtextlabel_resize_font_to_fit:
+  title: Add resize font to fit option to Label and RichTextLabel
+  subtitle:
+  writer: Calinou
+  text: |
+
+    When working with multiple languages, or when displaying user input, labels sometimes have to grow and shrink to accommodate for varying text lengths. However, this is not always viable due to limited space around the label.
+
+    Label and RichTextLabel now feature an automatic font size option, with properties to define the minimum and maximum allowed font size. This works in tandem with `[font_size]` tags used in RichTextLabel nodes, with the font size overrides being scaled relative to the automatic font sizing performed on the node.
+
+  read_more: https://github.com/godotengine/godot/pull/116791
+  contributors:
+    - name: Ismail Ivanov
+      link: https://github.com/ismailivanov
+  media: richtextlabel_resize_font_to_fit.webm
+  poster: richtextlabel_resize_font_to_fit_poster.webp
+
+spinbox_format_property:
+  title: Add format property to SpinBox and deprecate prefix/suffix
+  subtitle:
+  writer:
+  text: |
+
+    As the name suggests, the **Prefix** and **Suffix** properties in SpinBox allowed you to prepend or append text to the displayed number. However, they were very limited: for example, the prefix/suffix was always separated with a space.
+
+    The new **Format** property replaces both and allows you to customize the displayed numbers using string formatting, which is both simpler and more powerful. You can now customize how the prefix/suffix is displayed and customize the number itself (change precision or even numeric base). Then there is the **Plural Format** property, which improves localization capabilities. It’s now possible to have a SpinBox with localized plural prefix/suffix (e.g. “1 step”, “2 steps”).
+
+  read_more: https://github.com/godotengine/godot/pull/103998
+  contributors:
+    - name: Tomasz Chabora
+      link: https://github.com/KoBeWi
+  media: spinbox_format_property.webm
+  poster: spinbox_format_property_poster.webp
+
+tabbar_tab_sizing_strategy:
+  title: "TabBar: Add options for tab sizing strategy"
+  subtitle:
+  writer: Calinou
+  text: |
+
+    Tabbed interfaces are common not only in applications, but also in games. However, due to the lack of flexibility regarding tab sizing, game developers often had to implement custom solutions instead of relying on the built-in TabBar and TabContainer nodes.
+
+    With the new **Tab Sizing** property, you now have more control over how each tab will be sized relative to other tabs in the node. Four modes are available:
+    <br/>
+    <br/>
+    - *Fit Content (default):* Tabs are sized according to their content.
+    - *Uniform:* Tabs are sized equally (uniformly), with the widest tab determining the size of all tabs.
+    - *Justify:* Tabs are sized according to their content, but also expand to fill the tab bar width.
+    - *Expand:* Tabs are sized equally, and expand to fill the tab bar width, if there is room for all tabs to be sized equally.
+
+  read_more: https://github.com/godotengine/godot/pull/113385
+  contributors:
+    - name: Aaron J Yoder
+      link: https://github.com/aaronjyoder
+  media: tabbar_tab_sizing_strategy.webp
+
+# Editor
+
+filesystem_filter_glob:
+  title: Add various FileSystem QoL features
+  subtitle:
+  writer:
+  text: |
+
+    Godot 4.8 adds more quality-of-life goodness for the FileSystem dock. The first of these features is the ability to zoom in or out by holding <kbd>Ctrl</kbd> while hovering over the FileSystem window and scrolling with a mouse wheel.
+
+    Next up is searching with wildcard syntax (also known as globs). Sometimes you want to find a specific type of file or something with a specific prefix, without necessarily narrowing it down to a specific file. By utilizing the `*` (one or more characters) and `?` (any single character) wildcards in the search query, your results can now explicitly capture whatever use-case you desire.
+
+  read_more: https://github.com/godotengine/godot/pull/119103
+  contributors:
+    - name: Jayden Sipe
+      link: https://github.com/jaydensipe
+  media: filesystem_filter_glob.webm
+  poster: filesystem_filter_glob_poster.webp
+
+game_embed:
+  title: Clean and simplify Game Embed toolbar
+  subtitle:
+  writer: Calinou
+  text: |
+
+    [Game embedding](https://docs.godotengine.org/en/latest/tutorials/editor/game_embedding.html) is a relatively recent feature in Godot’s history, which greatly impacts the edit-run-debug cycle of a project. However, its UX had significant room for improvement.
+
+    Godot 4.8 reworks the game embedding toolbar to be more intuitive, both for 2D and 3D projects. The game embedding mode (embedded, floating, disabled) is now easily accessible via three buttons instead of requiring the use of a dropdown menu.
+
+  read_more: https://github.com/godotengine/godot/pull/118664
+  contributors:
+    - name: Jayden Sipe
+      link: https://github.com/jaydensipe
+  compare:
+    before_image: game_embed_before.webp
+    after_image: game_embed_after.webp
+    before_text: Before
+    after_text: After
+
+drag_toggle_visibility:
+  title: Add ability to drag-toggle visibility in scene tree editor
+  subtitle:
+  writer:
+  text: |
+
+    Ever wanted to hide or show multiple nodes at once, but found clicking them one by one too tedious? This new option allows drag-clicking through a column of nodes in the Scene dock to toggle them all in one go.
+
+  read_more: https://github.com/godotengine/godot/pull/118634
+  contributors:
+    - name: Mikael Hermansson
+      link: https://github.com/mihe
+  media: drag_toggle_visibility.webm
+  poster: drag_toggle_visibility_poster.webp
+
+filesystem_context_menu_play_scene:
+  title: Add Play Scene option to file system context menu
+  subtitle:
+  writer:
+  text: |
+    The FileSystem dock’s context menu for scenes has a new option: Play Scene - a convenient way to play any scene in the project without having to open it in the editor.
+  read_more:
+  contributors:
+    - name: Dexter
+      link: https://github.com/DexterFstone
+  media: filesystem_context_menu_play_scene.webp
+
+manipulate_canvasitems_game_view:
+  title: Make possible to manipulate CanvasItem instances in the Game view
+  subtitle:
+  writer:
+  text: |
+    Godot 4.4 added the ability to select and inspect nodes from a running game. Now, this feature is further built upon by letting you also directly manipulate CanvasItem-derived nodes, such as by editing their position, size, scale. This was made possible by separating the code for node manipulation from the 2D editor into its own component, and allowing the running game to also make use of it. 
+  read_more: https://github.com/godotengine/godot/pull/122510
+  contributors:
+    - name: Michael Alexsander
+      link: https://github.com/YeldhamDev
+  media: manipulate_canvasitems_game_view.webm
+  poster: manipulate_canvasitems_game_view_poster.webp
+
+script_method_outline:
+  title: Turn the script method outline into a Tree
+  subtitle:
+  writer: Calinou
+  text: |
+
+    The script editor’s method list used to display the inner class name as a prefix of every method that’s part of an inner class. This could get quite convoluted, especially with the outline dock resized to a narrow width to save on screen real estate.
+
+    This new tree-based view makes it easier to work on large, complex scripts with inner classes. As a bonus, the current selection in the method outline is now preserved when saving the project.
+
+  read_more: https://github.com/godotengine/godot/pull/121534
+  contributors:
+    - name: Michael Alexsander
+      link: https://github.com/YeldhamDev
+  media: script_method_outline.webp
+
+deprecated_properties:
+  title: Show inspector warning on deprecated properties
+  subtitle:
+  writer:
+  text: |
+
+    When replacing old features, Godot tries to ensure that old code and scenes are still working as before. Thus sometimes you may see properties in the inspector that are deprecated and have a new equivalent (an example being the recently deprecated prefix/suffix in SpinBox).
+
+    Seeing both old and new properties might be confusing when it’s not obvious which property is the one that should be used moving forward. This improvement makes it easier to recognize by making the deprecated properties grayed-out in the inspector. You can hover them for more information about their replacement.
+
+  read_more: https://github.com/godotengine/godot/pull/121364
+  contributors:
+    - name:  Tomasz Chabora
+      link: https://github.com/KoBeWi
+  media: deprecated_properties.webp
+
+property_clipboard_plugin:
+  title: Expose the property clipboard
+  subtitle:
+  writer:
+  text: |
+    Expose the property clipboard from the inspector: this is the value stored when you use Copy/Paste Property options in the property context menu. It allows having custom plugins that can easily manipulate what is being copy/pasted in the inspector.
+  read_more: https://github.com/godotengine/godot/pull/87087
+  contributors:
+    - name: Jamis Gelvin
+      link: http://gelvinp
+  media: property_clipboard_plugin.webm
+  poster: property_clipboard_plugin_poster.webp
+
+inspector_auto_expand_new_resources:
+  title: Improve resource creation workflow
+  subtitle:
+  writer: Calinou
+  text: |
+
+    Many nodes expect a resource to be present in one of their properties to function as intended. While Godot warns you about the resource not being created yet, you still had to create the resource in the inspector manually. Several built-in nodes now automatically create the required resources as needed when creating new nodes in the editor. This does not affect behavior for nodes created via code to preserve compatibility with existing projects.
+
+    Also, when creating a new resource in the inspector yourself, you’ll often want to change some of its properties. This requires expanding the resource by clicking it, which can get tedious in complex setups involving particles, materials, or custom resources. Creating a new resource now automatically expands it for editing in the inspector. This saves a click for an operation that’s frequently performed, which reduces friction over time.
+
+  read_more: https://github.com/godotengine/godot/pull/88647
+  contributors:
+    - name: Hugo Locurcio
+      link: https://github.com/Calinou/
+  media: inspector_auto_expand_new_resources.webm
+  poster: inspector_auto_expand_new_resources_poster.webp
+
+new_toolbar:
+  title: Clean and simplify 2D and 3D toolbars
+  subtitle:
+  writer: Calinou
+  text: |
+    The toolbars at the top of the editor’s 2D and 3D viewports have been overhauled. They now look more consistent with the new Game toolbar and feature more logical item placement.
+  read_more: https://github.com/godotengine/godot/pull/121065
+  contributors:
+    - name: Jayden Sipe
+      link: https://github.com/jaydensipe
+  media: new_toolbar.webp
+
+preview_metadata:
+  title: Add toggle button for texture preview metadata overlay
+  subtitle:
+  writer: Calinou
+  text: |
+    When working with texture data, sometimes you want to take a look at the texture directly in the inspector. Godot displays an overlay with information about the texture’s size, mipmap count, and memory usage. This overlay could sometimes get in the way, so it can now be hidden by using the button in the bottom-left corner of the texture preview.
+  read_more: https://github.com/godotengine/godot/pull/117216
+  contributors:
+    - name: Alex
+      link: https://github.com/zuedev
+
+clean_inspector:
+  title: Clean and simplify Inspector header
+  subtitle:
+  writer: Calinou
+  text: |
+
+    The inspector header has been made more compact to save vertical screen real estate. Creating a new resource or loading an existing resource has been moved to the three-dots context menu. Editing history is still available by right-clicking the Previous button, similar to web browsers.
+
+    Together, these changes give more space to the inspector’s main section. This aims to make it more convenient to edit the properties of complex nodes or resources.
+
+  read_more: https://github.com/godotengine/godot/pull/117499
+  contributors:
+    - name: Jayden Sipe
+      link: https://github.com/jaydensipe
+  media: clean_inspector.webp
+
+find_in_files_replace_preview:
+  title: Add replace preview to Find in Files
+  subtitle:
+  writer:
+  text: |
+
+    Since the new symbol renaming functionality is implemented on top of the Find in Files dock, the latter got a couple improvements too. One of them is a preview for the replaced text, which displays the old text next to the new one, to give a better idea of the result and ensure no undesired edits will be made.
+
+  read_more: https://github.com/godotengine/godot/pull/122659
+  contributors:
+    - name: Tomasz Chabora
+      link: https://github.com/KoBeWi
+  media: find_in_files_replace_preview.webm
+  poster: find_in_files_replace_preview_poster.webp
+
+embed_game_default:
+  title: Embed the game view in the main editor window as the default
+  subtitle:
+  writer:
+  text: |
+    Most mainstream game engines embed the running game in their editors by default, but Godot, even after game embedding was added, used to be an outlier. Our editor was still running the game in a separate window, with its tool buttons alongside it. Now with 4.8, any newly created projects will start with the game running embedded in the editor by default, with old projects keeping their chosen preference.
+  read_more: https://github.com/godotengine/godot/pull/120736
+  contributors:
+    - name: Michael Alexsander
+      link: https://github.com/YeldhamDev
+
+enum_integer_tooltips:
+  title: Show enum integer values in inspector tooltips
+  subtitle:
+  writer:
+  text: |
+    Documentation tooltips in the inspector have been capable of showing enum values and descriptions for a while now, but they sorely missed a way to see the constant’s actual numerical value. To set the property in code, you still had to open the documentation page and look for the enum. This is no longer needed: now you can find the enum values directly in the property tooltip.
+  read_more: https://github.com/godotengine/godot/pull/102734
+  contributors:
+    - name: Kleonc
+      link: https://github.com/kleonc
+
+project_upgrade_new_godot_version:
+  title: Add an option to run the project upgrade tool when updating to a new Godot version 
+  subtitle:
+  writer:
+  text: |
+    The Project Upgrade Tool was added back in Godot 4.5, but until now, it was hidden behind a menu option that not all people may have known about.
+
+    Users are now given the option to run it right from the Project Manager when upgrading their project to a new version. Running this tool is recommended, as it ensures that all your scenes and resources are up-to-date. This avoids unexpected changes in version control later on if a file format is updated by the engine when it’s saved.
+  read_more: https://github.com/godotengine/godot/pull/119466
+  contributors:
+    - name: Tomasz Chabora
+      link: https://github.com/KoBeWi
+
+vhs_circle:
+  title: Use VHS Circle as the default editor color picker shape
+  subtitle:
+  writer: Calinou
+  text: |
+    By default, Godot used the OKHSL shape for the color picker. This modern color picking system aims to avoid shortcomings of traditional methods, such as luminance changes depending on hue. Unfortunately, it also resulted in a white circle being displayed by default when choosing a color (if the color was originally white), which was unintuitive.
+
+    Godot now defaults to the HSV color picker shape. The benefit is twofold: it’s more commonplace across other programs, which makes it easier to transition from other software. It also displays a correct color picker out of the box, regardless of the color being edited.
+  read_more: https://github.com/godotengine/godot/pull/110615
+  contributors:
+    - name: Haoyu Qiu
+      link: https://github.com/timothyqiu
+
+os_taskbar:
+  title: Use OS taskbar progress when ProgressDialog is shown
+  subtitle:
+  writer: Calinou
+  text: |
+    When performing long-running tasks such as baking lightmaps, you often want to check back on progress regularly. This traditionally required tabbing back to the Godot editor.
+
+    On Windows and macOS, you can now check progress simply by looking at the taskbar or Dock. This is possible thanks to Godot reporting the current progress operation to the operating system’s taskbar progress API.
+  read_more: https://github.com/godotengine/godot/pull/121505
+  contributors:
+    - name: ChocolaMint
+      link: https://github.com/chocola-mint
+
+fix_metadata:
+  title: Fix metadata formatting in inspector
+  subtitle:
+  writer:
+  text: |
+    Metadata are special properties, because they are added dynamically by the user and are always referenced by name as a string. This makes it important to know their exact name. Before this PR, the metadata were being capitalized like regular properties. Now, their raw name is displayed, making them easier to reference in scripts.
+  read_more: https://github.com/godotengine/godot/pull/108878
+  contributors:
+    - name: Changry
+      link: https://github.com/Changryy
+
+support_metadata_text_scenes:
+  title: Add support for metadata in text scenes
+  subtitle:
+  writer:
+  text: |
+
+    Previously, assigning metadata to a PackedScene *resource* saved in `.tscn` format was not supported. Only binary PackedScenes (those saved in the less version-control friendly `.scn` format) supported metadata.
+
+    With this PR and https://github.com/godotengine/godot/pull/123163, PackedScenes now behave more like regular resources. Custom PackedScene classes with unique properties and metadata are now properly saved.
+
+    <span class="note">**Note:** Scenes with saved metadata can’t be opened in older engine versions.</span>
+
+  read_more: https://github.com/godotengine/godot/pull/121920
+  contributors:
+    - name: Leandro Benedet Garcia
+      link: https://github.com/leandro-benedet-garcia
+
+2d_editor_frame_time:
+  title: Add Information and Frame Time panels to the 2D editor
+  subtitle:
+  writer:
+  text: |
+
+    In complex 2D projects, performance optimization can be just as important as in 3D projects. In the 3D editor, Godot provides dedicated panels to display additional information which can be relevant for performance optimization work (such as draw call counts and CPU/GPU time spent rendering each frame). This was missing in the 2D editor though.
+
+    Godot 4.8 brings the **View Information** and **View Frametime** panels from the 3D editor to the 2D editor, with similar functionality. These are accessed using the **View** menu at the top of the 2D editor viewport.
+
+  read_more: https://github.com/godotengine/godot/pull/122848
+  contributors:
+    - name: Hugo Locurcio
+      link: https://github.com/Calinou
+
 # Example
 
 empty_card:

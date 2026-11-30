@@ -94,7 +94,7 @@ draft: false
 </head>
 <body>
 
-    {% assign general = site.data.release_4_7.general %}
+    {% assign general = site.data.release_4_8.general %}
 
     {% if page.draft %}
         <div id="draft-warning">
@@ -213,88 +213,100 @@ draft: false
             <!-- Documentation Cards -->
 
             {% include_relative _components/card.html name="admonition_syntax" size="medium" %}
-            {% include_relative _components/card.html name="quick_settings_tooltips" size="medium" %}
-
-            <h4 class="sub-section">3D</h4>
-
-            <!-- 3D Cards -->
-
-            {% include_relative _components/card.html name="path3d_snap" size="medium" %}
-
-            <div class="sub-grid">
-                {% include_relative _components/card.html name="ruler_3d_components" order="reverse" %}
-                {% include_relative _components/card.html name="csg_smoothing" %}
-            </div>
-
-            {% include_relative _components/card.html name="vertex_snap" size="medium" order="reverse" %}
+            {% include_relative _components/card.html name="quick_settings_tooltips" %}
 
             <h4 class="sub-section">2D</h4>
 
             <!-- 2D Cards -->
 
-            <div class="sub-grid">
-                {% include_relative _components/card.html name="one_way_collision_direction" order="reverse"%}
+            {% include_relative _components/card.html name="2d_scene_painter" size="medium" %}
 
-                {% include_relative _components/card.html name="conic_gradient" %}
+            <h4 class="sub-section">3D</h4>
+
+            <!-- 3D Cards -->
+
+            {% include_relative _components/card.html name="bonespace_adjuster_3d" size="medium" %}
+
+            <div class="sub-grid">
+                {% include_relative _components/card.html name="freelook_inertia" order="reverse" %}
+                {% include_relative _components/card.html name="gridmap_axis" %}
             </div>
+
+            {% include_relative _components/card.html name="gridmap_octant" size="large" %}
 
             <h4 class="sub-section">GUI</h4>
 
             <!-- GUI Cards -->
 
-            {% include_relative _components/card.html name="tree_drag_and_drop_update" size="medium" %}
+            {% include_relative _components/card.html name="sticky_tree_item" size="medium" %}
 
             <div class="sub-grid">
-                {% include_relative _components/card.html name="popup_search" %}
+                {% include_relative _components/card.html name="richtextlabel_resize_font_to_fit" %}
 
-                {% include_relative _components/card.html name="text_label_image_scale" %}
-
-                {% include_relative _components/card.html name="accessibility_region" %}
+                {% include_relative _components/card.html name="spinbox_format_property" order="reverse" %}
             </div>
 
-            <div class="sub-grid">
-                {% include_relative _components/card.html name="nearest_neighbor_scaling" %}
-
-                {% include_relative _components/card.html name="tiling_atlas_texture" %}
-            </div>
-
+            {% include_relative _components/card.html name="tabbar_tab_sizing_strategy" size="large" %}
 
             <h4 class="sub-section">Editor</h4>
 
             <!-- Editor Cards -->
 
-            {% include_relative _components/card.html name="follow_selection" size="large" %}
+            {% include_relative _components/card.html name="drag_toggle_visibility" size="medium" order="reverse" %}
 
             <div class="sub-grid">
-                {% include_relative _components/card.html name="mono_font_code_names" order="reverse"%}
+                {% include_relative _components/card.html name="filesystem_filter_glob" order="reverse" %}
+                {% include_relative _components/card.html name="script_method_outline" %}
+            </div>
 
-                {% include_relative _components/card.html name="copy_past_properties" %}
+            {% include_relative _components/card.html name="manipulate_canvasitems_game_view" size="medium" %}
+
+            <div class="sub-grid">
+                {% include_relative _components/card.html name="inspector_auto_expand_new_resources" order="reverse" %}
+                {% include_relative _components/card.html name="deprecated_properties" %}
+            </div>
+
+            {% include_relative _components/card.html name="game_embed" size="medium" order="reverse" %}
+
+            <div class="sub-grid">
+                {% include_relative _components/card.html name="clean_inspector" order="reverse" %}
+                {% include_relative _components/card.html name="find_in_files_replace_preview" %}
             </div>
 
             <div class="sub-grid">
-                {% include_relative _components/card.html name="remote_scene_inspector_groups_folding" order="reverse" %}
-
-                {% include_relative _components/card.html name="mesh_library_update" %}
-            </div>
-
-            {% include_relative _components/card.html name="scene_painter_tool" size="medium" %}
-
-
-            <div class="sub-grid">
-                {% include_relative _components/card.html name="project_version_discrepancies" order="reverse" media_align_v="top" %}
-
-                {% include_relative _components/card.html name="create_node_type_filter" %}
+                {% include_relative _components/card.html name="filesystem_context_menu_play_scene" %}
+                {% include_relative _components/card.html name="property_clipboard_plugin" %}
+                {% include_relative _components/card.html name="new_toolbar" %}
             </div>
 
             <div class="sub-grid">
-                {% include_relative _components/card.html name="display_enum_remote_tree" order="reverse"%}
+                {% include_relative _components/card.html name="fix_metadata" %}
 
-                {% include_relative _components/card.html name="navigate_to_script" %}
+                {% include_relative _components/card.html name="enum_integer_tooltips" %}
             </div>
-            <div class="sub-grid">
-                {% include_relative _components/card.html name="view_3d_controller" %}
 
-                {% include_relative _components/card.html name="3d_transform_gizmo_trackball" order="reverse" %}
+            <div class="sub-grid">
+                {% include_relative _components/card.html name="project_upgrade_new_godot_version" %}
+
+                {% include_relative _components/card.html name="vhs_circle" %}
+            </div>
+
+
+            <div class="sub-grid">
+                {% include_relative _components/card.html name="support_metadata_text_scenes" %}
+
+                {% include_relative _components/card.html name="2d_editor_frame_time" %}
+            </div>
+
+            <div class="sub-grid">
+                {% include_relative _components/card.html name="os_taskbar" %}
+
+                {% include_relative _components/card.html name="embed_game_default" %}
+            </div>
+
+            <div class="sub-grid">
+                {% include_relative _components/card.html name="preview_metadata" %}
+
             </div>
 
         </section>
