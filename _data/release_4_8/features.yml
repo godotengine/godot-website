@@ -700,6 +700,377 @@ support_metadata_text_scenes:
     - name: Hugo Locurcio
       link: https://github.com/Calinou
 
+# Systems
+
+# Animation
+
+makima_interpolation:
+  title: Add Makima interpolation and refactor animation key retrieving partially
+  subtitle:
+  writer:
+  text: |
+
+    To be fixed on the doc.
+
+  read_more: https://github.com/godotengine/godot/pull/123835
+  contributors:
+    - name: Tokage
+      link: https://github.com/TokageItLab
+  media_author:
+    name: "Tokage"
+    link: "https://github.com/TokageItLab"
+  media: makima_interpolation.webm
+  poster: makima_interpolation_poster.webp
+
+animation_node_observers:
+  title: Add AnimationNodeObservers for signaling animation events
+  subtitle:
+  writer: Calinou
+  text: |
+
+    Godot’s AnimationTree system uses nodes to control animation playback. These nodes decide how animations may flow from one animation to another. Until now, there was no straightforward way to detect when an animation node had finished playing. Being able to access this information from scripting is often desired for gameplay purposes, or to control other animations via code.
+
+    The new signals are available on AnimationNodeOneShot, AnimationNodeTransition, AnimationNodeBlendSpace1D, and AnimationNodeBlendSpace2D. For AnimationNodeOneShot in particular, there are also additional signals emitted when the fade-in period has finished and when the fade-out period has started.
+
+  read_more: https://github.com/godotengine/godot/pull/118789
+  contributors:
+    - name: Adam Johnston
+      link: https://github.com/a-johnston
+
+# Export
+
+project_export_filter:
+  title: Add Filter to Project Export → Options tab
+  subtitle:
+  writer:
+  text: |
+    Text Content
+  read_more: https://github.com/godotengine/godot/pull/118898
+  contributors:
+    - name: Stuart Carnie
+      link: https://github.com/stuartcarnie
+  media_author:
+    name: Stuart Carnie
+    link: https://github.com/stuartcarnie
+  media: project_export_filter.webm
+  poster: project_export_filter_poster.webp
+
+export_architecture_selector:
+  title: "[macOS] Add architecture selector to the export options"
+  subtitle:
+  writer:
+  text: |
+    Text Content
+  read_more: https://github.com/godotengine/godot/pull/119708
+  contributors:
+    - name: bruvzg
+      link: https://github.com/bruvzg
+
+# Import
+
+import_preserve_alpha:
+  title: Add import option to preserve alpha test coverage
+  subtitle:
+  writer:
+  text: |
+    Text Content
+  read_more: https://github.com/godotengine/godot/pull/104289
+  contributors:
+    - name: Kasper Arnklit Frandsen
+      link: https://github.com/Arnklit
+  media_author:
+    name: Arnklit
+    link: https://github.com/Arnklit
+  media: import_preserve_alpha.webm
+  poster: import_preserve_alpha_poster.webp
+
+# Input
+
+joypad_touchpads:
+  title: Add support for joypad touchpads
+  subtitle:
+  writer: Calinou
+  text: |
+    Text Content
+  read_more: https://github.com/godotengine/godot/pull/111714
+  contributors:
+    - name: Nintorch
+      link: https://github.com/Nintorch
+  media_author:
+    name: Calinou
+    link: https://github.com/Calinou
+  media: joypad_touchpads.webm
+  poster: joypad_touchpads_poster.webp
+
+touch_long_press:
+  title: Add long_press property to InputEventScreenTouch
+  subtitle:
+  writer:
+  text: |
+
+    A common UI pattern in mobile apps is to use a long press to access a secondary action on a button, such as opening a context menu. The editor used custom code for this, but this meant that every mobile project had to reimplement something similar.
+
+    Long press recognition is now a built-in feature on Android and iOS.
+
+  read_more: https://github.com/godotengine/godot/pull/122865
+  contributors:
+    - name: Anish Kumar
+      link: https://github.com/syntaxerror247
+  media_author:
+    name: Calinou
+    link: https://github.com/Calinou
+  media: touch_long_press.webm
+  poster: touch_long_press_poster.webp
+
+ignore_joypads_unfocused_window:
+  title: Ignore joypads on unfocused window by default for new projects
+  subtitle:
+  writer:
+  text: |
+
+    Unlike keyboard and mouse inputs, gamepad inputs are also sent to unfocused windows by all desktop operating systems. While this is useful for certain advanced scenarios, this can lead to accidental inputs being performed while the project is running in the background.
+
+    Projects created in Godot 4.8 now disable unfocused gamepad input by default. This can be enabled using the **Input Devices > Joypads > Ignore Joypad on Unfocused Application** project setting if desired.
+
+  read_more:
+  contributors:
+    - name: Nintorch
+      link: https://github.com/Nintorch
+
+input_get_device_orientation:
+  title: Add Input.get_device_orientation() returning hardware-fused quaternion
+  subtitle:
+  writer:
+  text: |
+    Text Content
+  read_more: https://github.com/godotengine/godot/pull/119142
+  contributors:
+    - name: 睡uda觉
+      link: https://github.com/lxdua
+
+gyro_auto_calibration:
+  title: Add support for gamepad gyro auto-calibration
+  subtitle:
+  writer: Calinou
+  text: |
+
+    Godot has supported [controller gyro input](https://docs.godotengine.org/en/stable/tutorials/inputs/controller_features.html#gyroscope) since 4.7. On supported controllers, this can be used to let the player perform actions such as aiming a weapon by tilting their controller. For certain game types, this can be an efficient alternative to traditional stick controls. However, controller gyroscopes require calibration to work correctly. Until now, this had to be performed manually, with the player holding the controller still for a few seconds.
+
+    Now, calibration is now automatically performed by default. This provides a much more seamless player experience out of the box. This can be disabled using the `Input.set_joy_motion_sensors_auto_calibration_enabled()` method if manual calibration is preferred.
+
+  read_more: https://github.com/godotengine/godot/pull/121487
+  contributors:
+    - name: Bmolyneaux
+      link: https://github.com/bmolyneaux
+
+# Internationalization
+
+pseudolocalization:
+  title: Add pseudolocalization preview to the editor
+  subtitle:
+  writer: Calinou, KoBeWi
+  text: |
+    Text Content
+  read_more:
+  contributors:
+    - name: Tomasz Chabora
+      link: https://github.com/KoBeWi
+
+# Physics
+
+physics_non_allocating_methods_performance_comparison:
+  title: "PhysicsDirectSpaceState2D/3D: Add non-allocating query methods"
+  subtitle:
+  writer: Calinou
+  text: |
+
+    Previously, to perform a physics query without creating a node, you used one of the methods in the PhysicsDirectSpaceState2D/3D class such as `intersect_ray()`. These methods return Dictionaries or Arrays, which are relatively slow to create.
+
+    The older methods are still available, but are supplemented by new methods that return instances of dedicated classes. This improves type safety and autocompletion support.
+
+    On top of that, this provides a significant performance boost when frequently performing physics queries such as raycasts; in some scenarios, a speedup of over 10× compared to the previous methods.
+
+  read_more:
+  contributors:
+    - name: Aterray
+      link: https://github.com/aterray
+  media: physics_non_allocating_methods_performance_comparison.webp
+
+get_velocity_at_position:
+  title: Add get_velocity_at_(local)_position() to RigidBody2D and RigidBody3D
+  subtitle:
+  writer: 
+  text: |
+    Text Content
+  read_more: https://github.com/godotengine/godot/pull/121142
+  contributors:
+    - name: Edward Chan
+      link: https://github.com/EdwardChanCH
+
+# Rendering
+
+update_atlases:
+  title: Add a function to update Atlases (such as DecalAtlas) with changes to individual textures.
+  subtitle:
+  writer: Calinou
+  text: |
+    Text Content
+  read_more: https://github.com/godotengine/godot/pull/115653
+  contributors:
+    - name: Colin O'Rourke
+      link: https://github.com/ColinSORourke
+  media_author:
+    name: Mert Kasar
+    link: https://github.com/mertkasar
+  media: decal_light_projector_atlas_update.webm
+  poster: decal_light_projector_atlas_update_poster.webp
+
+multi_layer_camera:
+  title: Implement multi-layer projection camera
+  subtitle:
+  writer: Calinou
+  text: |
+
+    For XR projects, there is now *experimental* support for custom camera projections. Not all effects are supported yet.
+
+    This paves the way for supporting custom camera projections, allowing effects such as portals and mirrors to be created, as well as smooth transitions between perspective and orthographic cameras.
+
+  read_more: https://github.com/godotengine/godot/pull/116424
+  contributors:
+    - name: Bastiaan Olij
+      link: https://github.com/BastiaanOlij
+
+directional_specular_light:
+  title: Add directional lightmap specular light
+  subtitle:
+  writer: Calinou
+  text: |
+
+    When baking lightmaps, you could already optionally bake directional information as well. This is used to make normal mapping effective on baked lighting, both for direct and indirect light sources (including emissive materials). However, specular information was lost, which made scenes look flat, especially when using lights with the **Static** global illumination mode. 
+
+    By increasing the **Specular Intensity** property in the LightmapGI node, you can now enable an approximation of specular lighting which is inferred from directional information. This feature is supported in all renderers.
+
+  read_more: https://github.com/godotengine/godot/pull/109737
+  contributors:
+    - name: Juan Manuel
+      link: https://github.com/jcostello
+  compare:
+    before_image: directional_specular_light_before.webp
+    after_image: directional_specular_light_after.webp
+    before_text: Before
+    after_text: After
+
+screen_space_contact_shadows:
+  title: Add screen space contact shadows for directional lights
+  subtitle:
+  writer: Calinou
+  text: |
+
+    When using shadow mapping, there is a limit as to how small objects can be until they can no longer cast visible shadows. Increasing the shadow map resolution can improve this, but it has a large performance cost.
+
+    The new screen-space contact shadows can be enabled to make small objects look more grounded in scenes with directional lights. This is particularly effective for foliage, debris, and other objects that are traditionally excluded from shadow mapping for performance reasons. This also improves contact hardening for larger objects by ensuring the shadow is drawn all the way to the object casting it.
+
+  read_more: https://github.com/godotengine/godot/pull/118045
+  contributors:
+    - name: Rudolph Bester
+      link: https://github.com/Rudolph-B
+  compare:
+    before_image: screen_space_contact_shadows_before.webp
+    after_image: screen_space_contact_shadows_after.webp
+    before_text: Before
+    after_text: After
+
+multibounce_ao:
+  title: Implement multi-bounce ambient occlusion approximation
+  subtitle:
+  writer: Calinou
+  text: |
+
+    Ambient occlusion aims to simulate how light has a harder time reaching corners and crevices. Most of the time, this is implemented as a uniform effect regardless of material color, which can lead to an overly dark and washed out look.
+
+    In the Forward+ renderer, there is now support for simulating light bouncing during this ambient occlusion process, in a way similar to global illumination. This means that on brighter and more colorful materials, ambient occlusion will take on a more realistic appearance.
+
+    This is enabled by default in newly created projects, as it only has a small performance cost. In existing projects, it can be enabled with the **Rendering > Lights and Shadows > Multi Bounce Occlusion > Enabled** project setting.
+
+  read_more: https://github.com/godotengine/godot/pull/115426
+  contributors:
+    - name: Kenzie
+      link: https://github.com/KenzieMac130
+  compare:
+    before_image: multibounce_ao_before.webp
+    after_image: multibounce_ao_after.webp
+    before_text: Before
+    after_text: After
+
+gdshader_bool_implicit_conversion:
+  title: "GDShader: Add implicit conversion of bool constants to float, int, and uint"
+  subtitle:
+  writer: Calinou
+  text: |
+
+    The GLSL shading language standard allows implicitly converting boolean types to numeric types such as `float`, `int`, and `uint`. For example, the expression `vec3(true)` is converted to `vec3(1.0)`, and `ivec2(false, true)` is converted to `ivec2(0, 1)`.
+
+    Godot’s own shader language did not support this and emitted an error instead. This is now supported like in GLSL, which makes converting shaders from GLSL to the Godot shader language easier.
+
+  read_more: https://github.com/godotengine/godot/pull/120715
+  contributors:
+    - name: Jvron
+      link: https://github.com/jvron
+
+ASTC:
+  title: Add support for ASTC 6x6 and high quality compression profiles
+  subtitle:
+  writer: Calinou
+  text: |
+
+    Mobile projects have had access to <abbr title=”Adaptive Scalable Texture Compression”>ASTC</abbr> texture compression for a long time, but there was only support for high quality (4x4) and low-quality (8x8) formats. For some textures, the quality degradation from using the 8x8 format can be too noticeable, yet the high-quality 4x4 format can be too large in size.
+
+    By providing support for an intermediate quality setting (6x6) as well as a heuristic to automatically choose a quality level depending on the source image’s pixel format, this change provides more efficient texture compression out of the box for mobile projects, resulting in smaller file sizes and lower memory usage.
+
+  read_more: https://github.com/godotengine/godot/pull/115003
+  contributors:
+    - name: Darío
+      link: https://github.com/DarioSamo
+
+shader_float_constant:
+  title: Make shader compiler float constant formatting deterministic
+  subtitle: 
+  writer: Calinou
+  text: |
+    Text Content
+  read_more: https://github.com/godotengine/godot/pull/120968
+  contributors:
+    - name: André Ewald
+      link: https://github.com/insanepure
+
+non_volumetric_world_environment:
+  title: Use non-volumetric fog in WorldEnvironment sky reflections
+  subtitle:
+  writer: Calinou
+  text: |
+
+    Until now, non-volumetric fog only affected reflection probes. This could lead to a very different appearance between reflections within probes and reflections outside of probes.
+
+    Non-volumetric fog now affects sky reflections, which ensures objects reflect the sky in a plausible manner.
+
+  read_more: https://github.com/godotengine/godot/pull/107958
+  contributors:
+    - name: Kaleb Reid
+      link: https://github.com/Kaleb-Reid
+
+decal_support_compatibility:
+  title: Add decal support to Compatibility renderer
+  subtitle:
+  writer: Calinou
+  text: |
+
+    The Compatibility renderer now supports Decal node rendering with the same feature set as the Forward+ and Mobile renderers (albeit with [more limited decal counts](https://docs.godotengine.org/en/latest/tutorials/3d/using_decals.html#limitations)). This finally provides a way to render decals on the Web platform.
+
+  read_more: https://github.com/godotengine/godot/pull/118070
+  contributors:
+    - name: Bastiaan Olij
+      link: https://github.com/BastiaanOlij
+
 # Example
 
 empty_card:

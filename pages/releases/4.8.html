@@ -323,45 +323,83 @@ draft: false
 
             <!-- Animation Cards -->
 
-            <div class="sub-grid">
-                {% include_relative _components/card.html name="collapse_animation_groups" order="reverse"%}
+            {% include_relative _components/card.html name="makima_interpolation" size="medium" %}
 
-                {% include_relative _components/card.html name="tween_await" %}
-            </div>
+            {% include_relative _components/card.html name="animation_node_observers" size="large" %}
 
             <h4 class="sub-section">Export</h4>
 
             <!-- Export Cards -->
 
-            {% include_relative _components/card.html name="export_template_dialog_update" size="medium" order="reverse"%}
+            {% include_relative _components/card.html name="project_export_filter" size="medium" order="reverse"%}
+
+            {% include_relative _components/card.html name="export_architecture_selector" %}
+
+            <h4 class="sub-section">Import</h4>
+
+            <!-- Import Cards -->
+
+            {% include_relative _components/card.html name="import_preserve_alpha" size="medium" %}
 
             <h4 class="sub-section">Input</h4>
 
             <!-- Input Cards -->
 
-            {% include_relative _components/card.html name="virtual_joystick" size="medium" %}
-
             <div class="sub-grid">
-                {% include_relative _components/card.html name="ignore_joypad" %}
+                {% include_relative _components/card.html name="joypad_touchpads" %}
 
-                {% include_relative _components/card.html name="input_events_device_ids" %}
-
-                {% include_relative _components/card.html name="ios_sdl3" %}
+                {% include_relative _components/card.html name="touch_long_press" %}
             </div>
+            
+            {% include_relative _components/card.html name="ignore_joypads_unfocused_window" %}
 
-            {% include_relative _components/card.html name="joypad_motion_sensors" size="medium" order="reverse"%}
+            {% include_relative _components/card.html name="input_get_device_orientation" %}
+
+            {% include_relative _components/card.html name="gyro_auto_calibration" %}
+
+            <h4 class="sub-section">Internationalization</h4>
+
+            <!-- Internationalization Cards -->
+
+            {% include_relative _components/card.html name="pseudolocalization" size="large" %}
+
+            <h4 class="sub-section">Physics</h4>
+
+            <!-- Physics Cards -->
+
+            {% include_relative _components/card.html name="physics_non_allocating_methods_performance_comparison" size="large" %}
+
+            {% include_relative _components/card.html name="get_velocity_at_position" %}
 
             <h4 class="sub-section">Rendering</h4>
 
             <!-- Rendering Cards -->
 
-            {% include_relative _components/card.html name="pass_unique_buffer" size="large" %}
+            {% include_relative _components/card.html name="update_atlases" size="medium" %}
 
             <div class="sub-grid">
-                {% include_relative _components/card.html name="clearcoat_update" order="reverse" %}
+                {% include_relative _components/card.html name="screen_space_contact_shadows" %}
 
-                {% include_relative _components/card.html name="particles3d_scale_and_rotation" %}
+                {% include_relative _components/card.html name="multibounce_ao" %}
             </div>
+
+            {% include_relative _components/card.html name="multi_layer_camera" size="medium" %}
+
+            <div class="sub-grid">
+                {% include_relative _components/card.html name="gdshader_bool_implicit_conversion" %}
+
+                {% include_relative _components/card.html name="ASTC" %}
+            </div>
+
+            {% include_relative _components/card.html name="directional_specular_light" size="medium" %}
+
+            <div class="sub-grid">
+                {% include_relative _components/card.html name="shader_float_constant" %}
+
+                {% include_relative _components/card.html name="non_volumetric_world_environment" %}
+            </div>
+
+            {% include_relative _components/card.html name="decal_support_compatibility" %}
 
             <h4 class="sub-section">XR</h4>
 
