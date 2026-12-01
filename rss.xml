@@ -1,4 +1,61 @@
-<?xml version="1.0" encoding="utf-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel><title>Godot Engine Official</title><link/><description/><atom:link href="https://godotengine.org/rss.xml" rel="self" type="application/rss+xml"/><item><title>Release candidate: Godot 4.8 RC 1</title><link>https://godotengine.org/article/release-candidate-godot-4-8-rc-1/</link><summary>We give thanks to our contributors for an efficient release cycle!</summary><description>&lt;p&gt;To all of our users in the States, we hope everyone had a wonderful Thanksgiving! There’s a lot to be thankful for in our community, and narrowing it down to only a single highlight or area would be a fools errand. Instead, let us express our thanks with something that everyone can enjoy: Godot 4.8’s first build of the &lt;a href="https://en.wikipedia.org/wiki/Software_release_life_cycle#Release_candidate"&gt;Release Candidate&lt;/a&gt; stage. Being in this stage means that known critical regressions have been addressed, and all planned features have been fully locked-in. As such, production-ready environments can begin their integration of our latest build: Godot 4.8 RC 1.&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel><title>Godot Engine Official</title><link/><description/><atom:link href="https://godotengine.org/rss.xml" rel="self" type="application/rss+xml"/><item><title>Godot for Apple Vision Pro</title><link>https://godotengine.org/article/godot-apple-vision-pro/</link><summary>Godot 4.8 can export XR games and apps to Apple Vision Pro.</summary><description>&lt;p&gt;Starting with Godot 4.8, projects built with Godot’s &lt;a href="https://docs.godotengine.org/en/stable/tutorials/xr/setting_up_xr.html"&gt;XR platform&lt;/a&gt; run natively on &lt;a href="https://www.apple.com/apple-vision-pro/"&gt;Apple Vision Pro&lt;/a&gt; (both M2 and M5).&lt;/p&gt;
+&lt;p&gt;Whether you are porting an existing project or starting a new one, you can make the most of Apple Vision Pro with Godot.&lt;/p&gt;
+&lt;h2 id="immersive-games"&gt;Immersive games&lt;/h2&gt;
+&lt;p&gt;Godot XR projects that use the Mobile renderer can run as immersive apps on visionOS.&lt;/p&gt;
+&lt;p&gt;Godot supports all the immersion styles of visionOS: full, mixed, and progressive. If you are not yet familiar with visionOS, you can learn more about &lt;a href="https://developer.apple.com/design/human-interface-guidelines/immersive-experiences"&gt;the design of Immersive experiences&lt;/a&gt; on Apple Vision Pro.&lt;/p&gt;
+&lt;video autoplay="" loop="" muted="" playsinline="" title="Godot diorama in augmented reality"&gt;
+&lt;source src="/storage/app/media/visionos/godot-visionos-diorama-ar-tap.mp4" type="video/mp4" /&gt;
+&lt;/video&gt;
+&lt;p&gt;For more information about bringing your existing XR project to visionOS, see &lt;a href="https://docs.godotengine.org/en/latest/tutorials/export/exporting_for_visionos.html#doc-exporting-for-visionos"&gt;Exporting for visionOS&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id="godot-in-a-volume-alongside-other-apps"&gt;Godot in a volume, alongside other apps&lt;/h2&gt;
+&lt;p&gt;You can also present Godot games in a &lt;a href="https://developer.apple.com/design/human-interface-guidelines/windows#visionOS-volumes"&gt;visionOS volume&lt;/a&gt; with the &lt;a href="https://github.com/apple/plugins-for-godot/tree/main/godotrealitykit"&gt;GodotRealityKit plug-in&lt;/a&gt;. On visionOS, volumetric windows allow your game to run alongside other apps in the shared-space.&lt;/p&gt;
+&lt;video autoplay="" loop="" muted="" playsinline="" title="A Godot diorama in a volume window"&gt;
+&lt;source src="/storage/app/media/visionos/godot-visionos-realitykit.mp4" type="video/mp4" /&gt;
+&lt;/video&gt;
+&lt;p&gt;You can port games such as &lt;a href="https://studio.blender.org/projects/dogwalk/"&gt;DOGWALK&lt;/a&gt; from &lt;a href="https://studio.blender.org/welcome/"&gt;Blender Studios&lt;/a&gt;, rendering here using GodotRealityKit.&lt;/p&gt;
+&lt;video autoplay="" loop="" muted="" playsinline="" title="DOGWALK in a volume window"&gt;
+&lt;source src="/storage/app/media/visionos/godot-realitykit-dogwalk.mp4" type="video/mp4" /&gt;
+&lt;/video&gt;
+&lt;p&gt;You can get started with &lt;strong&gt;GodotRealityKit&lt;/strong&gt; on &lt;a href="https://github.com/apple/plugins-for-godot/tree/main/godotrealitykit"&gt;GitHub apple/plugins-for-godot&lt;/a&gt;. You can also try the &lt;a href="https://studio.blender.org/blog/dogwalk-for-visionos/"&gt;DOGWALK project&lt;/a&gt;, modified to use GodotRealityKit.&lt;/p&gt;
+&lt;p&gt;The &lt;a href="https://developer.apple.com/documentation/phase"&gt;PHASE&lt;/a&gt; plugin also gives you immersive audio on visionOS and other Apple platforms.&lt;/p&gt;
+&lt;h3 id="choose-your-renderer"&gt;Choose your renderer&lt;/h3&gt;
+&lt;p&gt;You have the choice between two rendering modes with Godot on visionOS:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;rendering with Godot’s &lt;a href="https://docs.godotengine.org/en/stable/tutorials/rendering/renderers.html"&gt;Mobile renderer&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;rendering with visionOS’ &lt;a href="https://developer.apple.com/documentation/realitykit"&gt;RealityKit&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The table in the &lt;a href="https://github.com/apple/plugins-for-godot/tree/main/godotrealitykit#visionos"&gt;GodotRealityKit documentation&lt;/a&gt; can help you decide which mode to use. And don’t worry, you can always change mode during development; in either case, your game is running in the same Godot engine.&lt;/p&gt;
+&lt;p&gt;Rendering with Godot on visionOS is already included in Godot 4.8 and does not require any addon.&lt;/p&gt;
+&lt;h2 id="choose-your-input"&gt;Choose your input&lt;/h2&gt;
+&lt;p&gt;You can pick the input that best fits your game, on Apple Vision Pro:&lt;/p&gt;
+&lt;h3 id="look-tap-and-drag-with-spatial-events"&gt;Look, tap, and drag with spatial events&lt;/h3&gt;
+&lt;p&gt;Godot supports spatial events, the standard input method on visionOS: look at an object and pinch or drag. It works great for UI interactions and puzzle games.&lt;/p&gt;
+&lt;video autoplay="" loop="" muted="" playsinline="" title="Moving cubes by looking at them and pinching"&gt;
+&lt;source src="/storage/app/media/visionos/godot-visionos-spatial-events.mp4" type="video/mp4" /&gt;
+&lt;/video&gt;
+&lt;h3 id="playstation-vr2-sense-controllers"&gt;PlayStation VR2 Sense controllers&lt;/h3&gt;
+&lt;p&gt;For games that need precise input, buttons, joysticks, and haptics, Godot supports the &lt;a href="https://www.apple.com/shop/product/hs8h2zm/a/playstation-vr2-sense-controller-charging-station"&gt;PlayStation VR2 Sense Controller&lt;/a&gt;.&lt;/p&gt;
+&lt;video autoplay="" loop="" muted="" playsinline="" title="PSVR2 controllers and table tennis rackets"&gt;
+&lt;source src="/storage/app/media/visionos/godot-visionos-controllers.mp4" type="video/mp4" /&gt;
+&lt;/video&gt;
+&lt;h3 id="hand-tracking"&gt;Hand tracking&lt;/h3&gt;
+&lt;p&gt;In games that run in a visionOS &lt;code class="language-plaintext highlighter-rouge"&gt;ImmersiveSpace&lt;/code&gt;, Godot supports hand tracking for playful and intuitive interactions.&lt;/p&gt;
+&lt;video autoplay="" loop="" muted="" playsinline="" title="Virtual hands using hand tracking"&gt;
+&lt;source src="/storage/app/media/visionos/godot-visionos-hand-tracking.mp4" type="video/mp4" /&gt;
+&lt;/video&gt;
+&lt;h3 id="gamepads"&gt;Gamepads&lt;/h3&gt;
+&lt;p&gt;Apple Vision Pro also supports Bluetooth gamepads, which works great when making XR versions of flatscreen games.&lt;/p&gt;
+&lt;video autoplay="" loop="" muted="" playsinline="" title="Game using a gamepad"&gt;
+&lt;source src="/storage/app/media/visionos/godot-visionos-gamepad.mp4" type="video/mp4" /&gt;
+&lt;/video&gt;
+&lt;h2 id="get-started"&gt;Get started&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Download &lt;a href="https://godotengine.org/download/archive/#4.8"&gt;Godot 4.8&lt;/a&gt; to make immersive games.&lt;/li&gt;
+&lt;li&gt;Read the &lt;a href="https://docs.godotengine.org/en/latest/tutorials/export/exporting_for_visionos.html#doc-exporting-for-visionos"&gt;Exporting for visionOS&lt;/a&gt; guide.&lt;/li&gt;
+&lt;li&gt;Download the &lt;a href="https://github.com/apple/plugins-for-godot/tree/main/godotrealitykit"&gt;GodotRealityKit plugin&lt;/a&gt; to make games in a volumetric window.&lt;/li&gt;
+&lt;li&gt;Download the &lt;a href="https://github.com/apple/plugins-for-godot/tree/main/godotphase"&gt;PHASE plugin&lt;/a&gt; to add native spatial audio on Apple platforms.&lt;/li&gt;
+&lt;li&gt;Open bug reports if you find any issue in &lt;a href="https://github.com/godotengine/godot/issues"&gt;Godot&lt;/a&gt; or in &lt;a href="https://github.com/apple/plugins-for-godot/issues"&gt;Apple plugins&lt;/a&gt;.&lt;/li&gt;
+&lt;/ul&gt;</description><category>News</category><guid>https://godotengine.org/article/godot-apple-vision-pro/</guid><dc:creator>Bastiaan Olij</dc:creator><pubDate>Tue, 01 Dec 2026 12:00:00 +0000</pubDate><image>https://godotengine.org/storage/blog/covers/apple-vision-pro-support-godot-xr.jpg</image></item><item><title>Release candidate: Godot 4.8 RC 1</title><link>https://godotengine.org/article/release-candidate-godot-4-8-rc-1/</link><summary>We give thanks to our contributors for an efficient release cycle!</summary><description>&lt;p&gt;To all of our users in the States, we hope everyone had a wonderful Thanksgiving! There’s a lot to be thankful for in our community, and narrowing it down to only a single highlight or area would be a fools errand. Instead, let us express our thanks with something that everyone can enjoy: Godot 4.8’s first build of the &lt;a href="https://en.wikipedia.org/wiki/Software_release_life_cycle#Release_candidate"&gt;Release Candidate&lt;/a&gt; stage. Being in this stage means that known critical regressions have been addressed, and all planned features have been fully locked-in. As such, production-ready environments can begin their integration of our latest build: Godot 4.8 RC 1.&lt;/p&gt;
 &lt;p&gt;This comes with our usual caveat for release candidate builds: we can only &lt;em&gt;truly&lt;/em&gt; ratify this claim through extensive testing by the community. Though we firmly believe that Godot 4.8 is suitable for existing projects, you will play a crucial role in ensuring that no major issues have somehow snuck through the cracks. As always: making a copy/backup before upgrading is &lt;strong&gt;strongly&lt;/strong&gt; recommended, ideally with version control!&lt;/p&gt;
 &lt;p&gt;Please consider &lt;a href="#support"&gt;supporting the project financially&lt;/a&gt;, if you are able. Godot is maintained by the efforts of volunteers and a small team of paid contributors. Your donations go towards sponsoring their work and ensuring they can dedicate their undivided attention to the needs of the project.&lt;/p&gt;
 &lt;p&gt;&lt;a href="#downloads"&gt;Jump to the &lt;strong&gt;Downloads&lt;/strong&gt; section&lt;/a&gt;, and give it a spin right now, or continue reading to learn more about improvements in this release. You can also try the &lt;a href="https://editor.godotengine.org/releases/4.8.rc1/"&gt;&lt;strong&gt;Web editor&lt;/strong&gt;&lt;/a&gt;, the &lt;a href="https://www.meta.com/s/h9JcJGHfg"&gt;&lt;strong&gt;XR editor&lt;/strong&gt;&lt;/a&gt;, or the &lt;a href="https://play.google.com/store/apps/details?id=org.godotengine.editor.v4"&gt;&lt;strong&gt;Android editor&lt;/strong&gt;&lt;/a&gt; for this release. If you are interested in the latter, please request to join &lt;a href="https://groups.google.com/g/godot-testers"&gt;our testing group&lt;/a&gt; to get access to pre-release builds.&lt;/p&gt;
@@ -2702,163 +2759,4 @@ While engine maintainers try their best to ensure that each preview snapshot and
 &lt;h2 id="support"&gt;Support&lt;/h2&gt;
 &lt;p&gt;Godot is a non-profit, open-source game engine developed by hundreds of contributors in their free time, as well as a handful of part and full-time developers hired thanks to &lt;a href="https://fund.godotengine.org/"&gt;generous donations from the Godot community&lt;/a&gt;. A big thank you to everyone who has contributed &lt;a href="https://github.com/godotengine/godot/blob/master/AUTHORS.md"&gt;their time&lt;/a&gt; or &lt;a href="https://github.com/godotengine/godot/blob/master/DONORS.md"&gt;their financial support&lt;/a&gt; to the project!&lt;/p&gt;
 &lt;p&gt;If you’d like to support the project financially and help us secure our future hires, you can do so using the &lt;a href="https://fund.godotengine.org/"&gt;Godot Development Fund&lt;/a&gt; platform managed by the &lt;a href="https://godot.foundation/"&gt;Godot Foundation&lt;/a&gt;. There are also several &lt;a href="/donate"&gt;alternative ways to donate&lt;/a&gt; which you may find more suitable.&lt;/p&gt;
-&lt;p&gt;&lt;a class="btn" href="https://fund.godotengine.org/"&gt;Donate now&lt;/a&gt;&lt;/p&gt;</description><category>Pre-release</category><guid>https://godotengine.org/article/dev-snapshot-godot-4-8-dev-6/</guid><dc:creator>Thaddeus Crews</dc:creator><pubDate>Tue, 15 Sep 2026 20:00:00 +0000</pubDate><image>https://godotengine.org/storage/blog/covers/dev-snapshot-godot-4-8-dev-6.jpg</image></item><item><title>Optimizing CPU-side Rendering Code</title><link>https://godotengine.org/article/rendering-cpu-optimizations/</link><summary>Optimizing CPU code is a lot of fun. Here’s how we do it</summary><description>&lt;p&gt;I want to give people a little bit of insight into what the optimization process looks like for Godot’s renderer. From
-the outside, rendering optimization can look a little bit like black magic. I want to show a few examples of some
-optimizations that we did this year to highlight that optimizing rendering code isn’t as scary as it sounds.&lt;/p&gt;
-&lt;h3 id="bottlenecks"&gt;Bottlenecks&lt;/h3&gt;
-&lt;p&gt;In this article I will only be looking at optimizing CPU code. When working on renderers, you need to be very careful
-about optimizing code both for the CPU and for the GPU, because your ultimate performance will be dictated by the slower
-of the two processors. No amount of CPU optimization will save you from inefficient shaders.&lt;/p&gt;
-&lt;p&gt;In writing a renderer you also make tradeoffs all the time to benefit one or the other. For example, batching in 2D is a
-technique that hurts GPU performance a little, but improves CPU performance a lot. Since 2D games tend to get CPU
-bottlenecked before they get GPU bottlenecked, batching ends up being a net positive in most cases. Conversely, 3D games
-tend to be GPU bottlenecked more often, so in Godot we do our occlusion culling on the CPU in order to take some of the
-load off the GPU.&lt;/p&gt;
-&lt;p&gt;Regardless of your ultimate balance between CPU and GPU work, it is always beneficial to optimize the engine since any
-optimization to the engine leaves more space for game developers to use the CPU and GPU and saves battery power for
-power-constrained platforms.&lt;/p&gt;
-&lt;h2 id="methodology"&gt;Methodology&lt;/h2&gt;
-&lt;p&gt;The process of optimizing CPU performance roughly looks like:&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;Identify the performance bottlenecks/hotspots&lt;/li&gt;
-&lt;li&gt;Understand why the bottleneck is where it is&lt;/li&gt;
-&lt;li&gt;Investigate solutions&lt;/li&gt;
-&lt;li&gt;Re-measure performance&lt;/li&gt;
-&lt;li&gt;Repeat&lt;/li&gt;
-&lt;/ol&gt;
-&lt;h3 id="identify-the-performance-bottlenecks"&gt;Identify the performance bottlenecks&lt;/h3&gt;
-&lt;p&gt;This is the hardest part of performance optimization. When your game or application starts running poorly it can be
-difficult to track down exactly why. Often once you see where the poor performance is coming from, you immediately
-understand why performance is bad. This is often the case when you accidentally call an expensive API in a hot loop, or
-you leave in some debug code that should never have seen the light of day.&lt;/p&gt;
-&lt;p&gt;For us, as engine developers, we have the added challenge of needing to optimize for a wide range of potential games. We
-don’t have just one target, we have thousands of moving targets and we only know there is a serious problem when people
-make bug reports. That being said, we can identify and make many improvements just testing using our existing demos and
-open-source games.&lt;/p&gt;
-&lt;p&gt;The best tool for identifying CPU bottlenecks is a CPU profiler. They come in many shapes and sizes. Godot even has two
-built into the editor (one for profiling GDScript code and another for profiling the renderer exclusively). However,
-when working on engine code itself, you need to use an external profiler. Godot has support for building with
-&lt;a href="https://docs.godotengine.org/en/stable/engine_details/development/profiling/tracy.html"&gt;Tracy&lt;/a&gt; to do tracing profiling,
-but you can also use an external sampling profiler.&lt;/p&gt;
-&lt;p&gt;My tool of choice is &lt;a href="https://superluminal.eu/"&gt;Superluminal&lt;/a&gt; which is an external sampling profiler. It attaches to a
-running instance of Godot and records profiling data as you run the engine. Then it provides a very nice visualization
-of what code is running when. It also recently got &lt;a href="https://superluminal.eu/applications/linux/"&gt;Linux support&lt;/a&gt;! The
-examples below in this article will be using Superluminal.&lt;/p&gt;
-&lt;h3 id="understand-the-bottleneck"&gt;Understand the bottleneck&lt;/h3&gt;
-&lt;p&gt;As mentioned above, sometimes it is easy to understand the bottleneck. Especially when the poor performance is due to a
-bug and not a poor design choice. Oftentimes understanding the bottleneck requires understanding the surrounding code.&lt;/p&gt;
-&lt;p&gt;Ultimately performance optimization boils down to “don’t do things that don’t need to be done”. Understanding the code
-and understanding the system is very helpful to understanding what things need to be done and what things are
-unnecessary.&lt;/p&gt;
-&lt;h3 id="investigate-solutions"&gt;Investigate solutions&lt;/h3&gt;
-&lt;p&gt;Typically, once you understand the bottleneck, the solution will seem obvious. But sometimes you need to try a few
-different things before you figure out exactly what is required. For example, you might see a heavy loop with a lot of
-calculations in it and initially think the solution is to do less calculations per iteration. But it could turn out that
-the problem comes from memory bandwidth, so re-structuring your data might yield better performance gains.&lt;/p&gt;
-&lt;p&gt;Ultimately, you will make changes that directly reduce the impact of the bottleneck.&lt;/p&gt;
-&lt;h3 id="re-measure-performance"&gt;Re-measure performance&lt;/h3&gt;
-&lt;p&gt;You always need to re-measure. Computers are very complex, game engines are very complex, sometimes the thing you think
-will be faster is not faster. Optimizations are often counter-intuitive. For example, adding a branch in a for loop to
-skip some calculations intuitively seems like it will always be faster, but in many cases it stops the compiler from
-vectorizing the loop and thus leads to worse performance. Or, a more common example, you may cache a value to avoid
-calculating something twice, but if your bottleneck in that code path is memory reads, then caching the value will make
-your code slower and you would have been better off doing the work twice.&lt;/p&gt;
-&lt;p&gt;Unless you are an absolute C++ compiler genius, you likely can’t guess the exact result of your code change on
-performance. So it is always better to re-measure and confirm your results.&lt;/p&gt;
-&lt;h2 id="case-study-1-polygon2d"&gt;Case Study #1: Polygon2D&lt;/h2&gt;
-&lt;p&gt;This PR came out of a conversation I had with Aurélien Condomines who is working on &lt;a href="https://store.steampowered.com/app/3589430/Heidis_Legacy_Mountains_Calling/"&gt;Heidi’s Legacy: Mountains Calling&lt;/a&gt;. He noted that he found the animation code
-in Godot to be very slow which was limiting his ability to add content to his game. He found that by having 20 or so
-animated characters, performance would start to fall off in his game.&lt;/p&gt;
-&lt;p&gt;I was surprised at those numbers and felt that something was wrong. Our animation code shouldn’t be a bottleneck with
-only 20 or so animated characters so I decided to investigate. I asked him to put together a minimal project with a
-bunch of animated sprites on screen so I could profile it.&lt;/p&gt;
-&lt;p&gt;This first hint is that he was using an AnimationPlayer to animate the vertices of a Polygon2D that was displayed on a
-Viewport on a Sprite3D in order to have nice looking 2D animations in a 3D world.&lt;/p&gt;
-&lt;p&gt;That alone sounds a bit unique, but it isn’t something that should cause any significant problems. So our next step is
-to boot up Superluminal and see what is going on.&lt;/p&gt;
-&lt;p&gt;I captured a few seconds of the demo running and then zoomed in on a frame.&lt;/p&gt;
-&lt;p&gt;&lt;img src="/storage/blog/rendering-optimizations-cpu-2026/full-frame-before.png" alt="Full frame taking 35 ms" /&gt;&lt;/p&gt;
-&lt;p&gt;&lt;em&gt;Note: all testing of this demo scene is done with a Ryzen 5 9600X CPU.&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;Since it isn’t totally clear in the screenshot, here is a breakdown of where we are spending our time:&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;4.6 ms&lt;/strong&gt;: AnimationMixer. That is slower than I would like to see, but there are a lot of animation tracks in this scene since every vertex is being animated, so it isn’t totally unexpected.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;15.7 ms&lt;/strong&gt;: &lt;code class="language-plaintext highlighter-rouge"&gt;Polygon2D::_notification()&lt;/code&gt;. I will say more about this below.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;11.7 ms&lt;/strong&gt;: Drawing the scene. Of this &lt;strong&gt;3.3 ms&lt;/strong&gt; is spent creating vertex arrays, and &lt;strong&gt;5 ms&lt;/strong&gt; is spent freeing vertex arrays. So we only spend about &lt;strong&gt;3.4 ms&lt;/strong&gt; actually rendering the scene.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;With just this high-level overview, we can immediately tell that there are two things going wrong:&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;Polygon2D is doing something unexpected.&lt;/li&gt;
-&lt;li&gt;Whatever it is, it is resulting in vertex arrays getting created and freed every frame.&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;So let’s take a close look and see where the time is spent in Polygon2D. We have two options, we can just zoom in on the
-timeline, which looks like this:&lt;/p&gt;
-&lt;p&gt;&lt;img src="/storage/blog/rendering-optimizations-cpu-2026/polygon2d.png" alt="Zoomed in on Polygon2D" /&gt;&lt;/p&gt;
-&lt;p&gt;Or we can use the call graph below to get a more detailed overview:&lt;/p&gt;
-&lt;p&gt;&lt;img src="/storage/blog/rendering-optimizations-cpu-2026/call-graph.png" alt="Call graph showing &amp;quot;mesh_add_surface&amp;quot; and &amp;quot;mesh_clear&amp;quot; taking most of the time" /&gt;&lt;/p&gt;
-&lt;p&gt;The call graph orders the function calls inside the chosen function by how expensive they are. You can see that most of
-the time is spent adding a new surface and freeing the previous one. That aligns with what we already saw in the
-rendering code. Now we know that the Polygon2D class is responsible for the poor performance even at rendering time.&lt;/p&gt;
-&lt;p&gt;Now, we can look over at the “Source and Disassembly” panel to see exactly what lines of code are responsible:&lt;/p&gt;
-&lt;p&gt;&lt;img src="/storage/blog/rendering-optimizations-cpu-2026/code.png" alt="Screenshot of code showing context" /&gt;&lt;/p&gt;
-&lt;p&gt;This code is responsible for building the internal mesh for the Polygon2D. This profile is telling us that this code is
-running every frame and it is very slow. After putting everything together, its no surprise the mesh is being rebuilt
-every frame, since the vertices are changing on the CPU every frame!&lt;/p&gt;
-&lt;p&gt;Based on our profile result, we know that is a really slow process. So the question is, can we do something about it?&lt;/p&gt;
-&lt;p&gt;Of course!&lt;/p&gt;
-&lt;p&gt;Godot exposes a low-level API to manually update vertex data. This can be extremely helpful when you know the number of
-vertices in a mesh is going to stay the same. Instead of freeing the old mesh, allocating a new one, and then uploading
-the vertex data to the new mesh, we can simply upload the vertex data to the existing mesh.&lt;/p&gt;
-&lt;p&gt;That’s what I ended up doing in &lt;a href="https://github.com/godotengine/godot/pull/117334"&gt;my pull request&lt;/a&gt;. Most of the work in
-the PR was identifying which cases were suitable for updating the mesh, and which cases needed the mesh to be recreated.&lt;/p&gt;
-&lt;p&gt;This optimization roughly tripled the performance of animated Polygon2Ds, making the technique that Aurélien was using
-totally viable.&lt;/p&gt;
-&lt;p&gt;Taking a look at a single frame after my PR, we have gone from &lt;strong&gt;35 ms&lt;/strong&gt; per frame to just &lt;strong&gt;13 ms&lt;/strong&gt;:&lt;/p&gt;
-&lt;p&gt;&lt;img src="/storage/blog/rendering-optimizations-cpu-2026/full-frame-after.png" alt="Full frame taking 13 ms" /&gt;&lt;/p&gt;
-&lt;p&gt;Rendering now accounts for about 50% of the frame time, animation takes about 30% and the Polygon2D update takes about
-20%.&lt;/p&gt;
-&lt;p&gt;This same bit of code could be optimized much further of course. For one, we are re-uploading the entire mesh data each
-frame that any vertex moves. A potential optimization would be to only update the region of the mesh that changed. That
-way if you have an animation that only impacts a few vertices, you don’t pay the cost for the full upload.&lt;/p&gt;
-&lt;p&gt;However, such an optimization would need to be guided by a game or scene that would actually benefit from partial
-updates. This game basically animates every vertex every frame, so the tracking required to do partial updates would
-likely be a net negative. Remember, to properly optimize something you need to be able to test your optimization! If you
-don’t have a test case, you can’t do an optimization properly.&lt;/p&gt;
-&lt;p&gt;Ultimately, the small and safe optimization I did yielded enough performance gains to go from 28 FPS to 83 FPS on my
-device. So it was enough for now. If someone was really interested and had the time, performance could be pushed
-further. Personally, I’m most curious about where we are spending time in the rendering frame now since that accounts
-for 50% of the frame time.&lt;/p&gt;
-&lt;h2 id="case-study-2-optimizing-spirv-to-dxil-transpilation"&gt;Case Study #2: Optimizing SPIRV to DXIL Transpilation&lt;/h2&gt;
-&lt;p&gt;Earlier this year, &lt;a href="https://github.com/blueskythlikesclouds"&gt;Asilkan&lt;/a&gt; was investigating our shader compilation pipeline on the D3D12 backend. Our current method for compiling shaders with D3D12 is described in this &lt;a href="https://godotengine.org/article/d3d12-adventures-in-shaderland/"&gt;earlier blog post&lt;/a&gt; from &lt;a href="https://github.com/randomshaper"&gt;Pedro&lt;/a&gt;. In short it is:&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;Compile GDShader to GLSL using built in shader compiler&lt;/li&gt;
-&lt;li&gt;Compile GLSL to SPIRV using GLSLang&lt;/li&gt;
-&lt;li&gt;Transpile SPIRV to DXIL using Mesa’s NIR converter&lt;/li&gt;
-&lt;li&gt;Submit DXIL to GPU driver to be compiled to binary&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;By far the slowest part of the process is the transpilation step. Further, it leads to a noticeable difference in
-loading times when switching from Vulkan to DXIL since Vulkan can use SPIRV directly.&lt;/p&gt;
-&lt;p&gt;To optimize this, Asilkan ran a trace through Superluminal and analyzed the results. From a very high level you can
-already see that there are significant gaps where only a couple of threads are active. Gaps in thread execution mean
-that things are taking longer than they theoretically should. Ideally our loading process would fully saturate all cores
-in order to load as fast as possible. That’s the goal anyway.&lt;/p&gt;
-&lt;p&gt;&lt;img src="/storage/blog/rendering-optimizations-cpu-2026/transpilation-before.png" alt="Zoomed-out view showing lots of gaps in execution as the threads are stalled" /&gt;&lt;/p&gt;
-&lt;p&gt;Right off the bat, you can see something is wrong. Green means the thread is doing work. The height of the green bar is
-basically how hard the thread is working. Red means the thread is stalled waiting for something.&lt;/p&gt;
-&lt;p&gt;The beautiful thing about a profiler like Superluminal in a situation like this is you can zoom in and see what is
-happening. Here, Asilkan was able to see that these gaps were all caused by threads requesting more memory from the OS.
-While the work was heavily multithreaded, all threads ended up waiting on each other while they waited on the OS to
-allocate more heap memory.&lt;/p&gt;
-&lt;p&gt;So what if we just didn’t do that?&lt;/p&gt;
-&lt;p&gt;What Asilkan ended up doing is giving each thread their own heap and getting them to allocate from that
-instead of frequently asking the OS for more memory from a single global heap. The end result is the threads are no longer stuck waiting for the
-OS and their execution now looks like:&lt;/p&gt;
-&lt;p&gt;&lt;img src="/storage/blog/rendering-optimizations-cpu-2026/transpilation-after.png" alt="Zoomed-out view showing much fewer gaps in execution" /&gt;&lt;/p&gt;
-&lt;p&gt;This optimization saved 11 seconds of load time in the TPS demo. Those 11 seconds were purely wasted time where the CPU
-ended up stalled doing nothing.&lt;/p&gt;
-&lt;h2 id="conclusion"&gt;Conclusion&lt;/h2&gt;
-&lt;p&gt;I hope this post has helped show what we actually do to optimize components of the renderer. The process isn’t super
-complicated, especially when you have the right tools on hand. In both cases the solution was very apparent once the
-problem was properly identified.&lt;/p&gt;
-&lt;h2 id="support"&gt;Support&lt;/h2&gt;
-&lt;p&gt;Godot is a non-profit, open-source game engine developed by hundreds of contributors in their free time, as well as a handful of part or full-time developers hired thanks to &lt;a href="https://fund.godotengine.org/"&gt;generous donations from the Godot community&lt;/a&gt;. A big thank you to everyone who has contributed &lt;a href="https://github.com/godotengine/godot/blob/master/AUTHORS.md"&gt;their time&lt;/a&gt; or &lt;a href="https://github.com/godotengine/godot/blob/master/DONORS.md"&gt;their financial support&lt;/a&gt; to the project!&lt;/p&gt;
-&lt;p&gt;If you’d like to support the project financially and help us secure our future hires, you can do so using the &lt;a href="https://fund.godotengine.org/"&gt;Godot Development Fund&lt;/a&gt; platform managed by the &lt;a href="https://godot.foundation/"&gt;Godot Foundation&lt;/a&gt;. There are also several &lt;a href="/donate"&gt;alternative ways to donate&lt;/a&gt; which you may find more suitable.&lt;/p&gt;</description><category>Progress Report</category><guid>https://godotengine.org/article/rendering-cpu-optimizations/</guid><dc:creator>Clay John</dc:creator><pubDate>Tue, 15 Sep 2026 17:00:00 +0000</pubDate><image>https://godotengine.org/storage/blog/rendering-optimizations-cpu-2026/progress-report-cpu-rendering-optimizations.jpg</image></item></channel></rss>
+&lt;p&gt;&lt;a class="btn" href="https://fund.godotengine.org/"&gt;Donate now&lt;/a&gt;&lt;/p&gt;</description><category>Pre-release</category><guid>https://godotengine.org/article/dev-snapshot-godot-4-8-dev-6/</guid><dc:creator>Thaddeus Crews</dc:creator><pubDate>Tue, 15 Sep 2026 20:00:00 +0000</pubDate><image>https://godotengine.org/storage/blog/covers/dev-snapshot-godot-4-8-dev-6.jpg</image></item></channel></rss>
