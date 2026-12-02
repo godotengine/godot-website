@@ -1023,7 +1023,7 @@ ASTC:
   writer: Calinou
   text: |
 
-    Mobile projects have had access to <abbr title=”Adaptive Scalable Texture Compression”>ASTC</abbr> texture compression for a long time, but there was only support for high quality (4x4) and low-quality (8x8) formats. For some textures, the quality degradation from using the 8x8 format can be too noticeable, yet the high-quality 4x4 format can be too large in size.
+    Mobile projects have had access to <abbr title="Adaptive Scalable Texture Compression">ASTC</abbr> texture compression for a long time, but there was only support for high quality (4x4) and low-quality (8x8) formats. For some textures, the quality degradation from using the 8x8 format can be too noticeable, yet the high-quality 4x4 format can be too large in size.
 
     By providing support for an intermediate quality setting (6x6) as well as a heuristic to automatically choose a quality level depending on the source image’s pixel format, this change provides more efficient texture compression out of the box for mobile projects, resulting in smaller file sizes and lower memory usage.
 
@@ -1067,6 +1067,82 @@ decal_support_compatibility:
     The Compatibility renderer now supports Decal node rendering with the same feature set as the Forward+ and Mobile renderers (albeit with [more limited decal counts](https://docs.godotengine.org/en/latest/tutorials/3d/using_decals.html#limitations)). This finally provides a way to render decals on the Web platform.
 
   read_more: https://github.com/godotengine/godot/pull/118070
+  contributors:
+    - name: Bastiaan Olij
+      link: https://github.com/BastiaanOlij
+
+# XR
+
+vision_os_xr_module:
+  title: visionOS XR module
+  subtitle:
+  writer:
+  text: |
+
+    Godot already supported the ability to create flat panel apps for visionOS on Apple Vision Pro.
+    With 4.8, you can now make native visionOS XR apps as well.
+    This includes support for hand-tracking, PSVR2 controllers, pinch interactions with eye gaze, and much more.
+
+  read_more: https://godotengine.org/article/godot-apple-vision-pro/
+  contributors:
+    - name: Ricardo Sanchez-Saez
+      link: https://github.com/rsanchezsaez
+    - name: Stuart Carnie
+      link: https://github.com/stuartcarnie
+    - name: Olivier Pinon
+      link: https://github.com/oPinon
+    - name: Huisedenanhai
+      link: https://github.com/huisedenanhai
+  media_author:
+    name: Bastiaan Olij
+    link: https://github.com/BastiaanOlij
+  media: vision_os_xr_module.webm
+  poster: vision_os_xr_module_poster.webp
+
+xreal_auro_support:
+  title: XREAL Aura support
+  subtitle:
+  writer:
+  text: |
+
+    Godot 4.8 remains one of the leading XR engines in the industry with out-of-the-gate support for the newly-released XREAL Aura device.
+
+    This includes engine support and new APIs to build panel and spatial apps and games for XREAL Aura. 
+    Updates to the Godot XR editor support building, developing, and deploying apps and games directly on the XREAL Aura device.
+
+  read_more: https://godotengine.org/article/godot-xreal-aura-launch/
+  contributors:
+    - name: Bastiaan Olij
+      link: https://github.com/BastiaanOlij
+  media: openxr_spatial_container.webm
+  poster: openxr_spatial_container_poster.webp
+
+webxr_support:
+  title: WebXR is now supported on Android XR, Pico, and Apple Vision Pro
+  subtitle:
+  writer:
+  text: |
+
+    In the transition from Godot 3 to 4, we lost support for WebXR on a number of platforms. This was because Godot 4 required multiview in order to render in stereo for XR devices, and, unfortunately, it isn't supported on all WebXR-capable web browsers. In Godot 4.8, there is now a fallback for when multiview isn't supported, which finally brings back support for all platforms, including Google Cardboard, Android XR, Pico, and Apple Vision Pro!
+
+  read_more: https://github.com/godotengine/godot/pull/123642
+  contributors:
+    - name: David Snopek
+      link: https://github.com/dsnopek
+
+xr_camera_changes:
+  title: XR Camera changes
+  subtitle:
+  writer:
+  text: |
+
+    Foveated inset rendering is a method of foveated rendering where the focal point is rendered separately to the peripheral image, creating a high detail image where the user is looking while saving on rendering costs for objects outside of the user's focus. This will lead to better results than the traditional Fragment Density Map approach when combined with eye tracking.
+
+    Godot 4.8 sees a number of changes for the XR camera and related rendering implementation that enables functionality like foveated inset rendering.
+
+    **Warning:** This change exposes the importance of having the correct camera set as current. If you have both a normal Camera3D node and XRCamera3D node but have the incorrect camera as current, this will result in rendering issues.
+
+  read_more: https://github.com/godotengine/godot/pull/116424
   contributors:
     - name: Bastiaan Olij
       link: https://github.com/BastiaanOlij
