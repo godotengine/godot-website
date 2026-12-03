@@ -1147,6 +1147,144 @@ xr_camera_changes:
     - name: Bastiaan Olij
       link: https://github.com/BastiaanOlij
 
+# Platforms
+
+# Android
+
+android_archive:
+  title: Export project as an Android Archive (AAR)
+  subtitle:
+  writer:
+  text: |
+    Godot projects can now be exported as an Android library using the Android Archive (AAR) format, which allows them to be easily embedded and reused within other Android apps.
+  read_more: https://docs.godotengine.org/en/latest/tutorials/platform/android/embedding_in_android_projects.html
+  contributors:
+    - name: https://github.com/m4gr3d
+      link: Fredia Huya-Kouadio
+
+improve_touch_support:
+  title: Improve touch support
+  subtitle:
+  writer:
+  text: |
+
+    To improve the Android editor user experience, and expand the UI capabilities available to developers targeting touch devices, the Android team took it upon itself to improve touch support across the board.
+    This starts with improved touch support for the TextEdit, CodeEdit, ScrollContainer, TabBar, MenuBar, and PopupMenu nodes.
+
+    This means a more natural and intuitive touch experience, with features like text selection handles in the script editor, touch drag scrolling, and the ability to long-press and drag tabs.
+
+  read_more: https://github.com/godotengine/godot/pull/119706
+  contributors:
+    - name: Anish Kumar
+      link: https://github.com/syntaxerror247
+    - name: Fredia Huya-Kouadio
+      link: https://github.com/m4gr3d
+
+better_screen_sizes_support:
+  title: Better support for different screen sizes and orientations
+  subtitle:
+  writer:
+  text: |
+
+    Work on improving the Android editor continues, with a focus on making the interface more adaptable to different screen sizes and orientations.
+
+    Godot 4.8 brings support for portrait orientation to several parts of the Android editor including the Project Manager, and all of the Main Screens when Distraction Free Mode is enabled.
+
+    To improve the text editing experience in portrait mode, the editor now resizes to account for the virtual keyboard, keeping the TouchActionsPanel accessible while typing and the focused node visible. Additionally, a new Tab key has been added to the panel for convenience.
+
+  read_more: https://github.com/godotengine/godot/pull/121387
+  contributors:
+    - name: Anish Kumar
+      link: https://github.com/syntaxerror247
+
+# Apple
+
+spm_support:
+  title: Add SPM support for Apple Embedded plugins (.gdip)
+  subtitle:
+  writer:
+  text: |
+
+    Apple Embedded plugins allow iOS and visionOS to make use of system features not provided by Godot out of the box, or integrate with third-party SDKs. Previously, when these plugins needed to rely on external libraries, they had to modify the generated Xcode project after it was exported.
+
+    It is now possible to declare [Swift Package Manager](https://docs.swift.org/latest/documentation/packagemanagerdocs/) dependencies with exact version pinning directly in a `.gdip` file. This dependency information is directly transferred to the generated Xcode project, and [one-click deploy](https://docs.godotengine.org/en/stable/tutorials/export/one-click_deploy.html) is fully supported. On top of that, libraries used by plugins no longer need to be included in the repository, which reduces version control file sizes and update churn.
+
+  read_more: https://github.com/godotengine/godot/pull/116939
+  contributors:
+    - name: Gustavo Maciel
+      link: https://github.com/gumaciel
+
+core_audio_sleep:
+  title: Allow CoreAudio to sleep and avoid busy work when idling
+  subtitle:
+  writer:
+  text: |
+
+    CoreAudio is the audio interface used by Apple platforms, which Godot uses to handle audio output and input. In the previous implementation, Godot kept processing and sending audio data to CoreAudio even when no audio had been playing for long periods of time.
+
+    Godot now puts CoreAudio to sleep when no audio has played for more than a few seconds. On macOS, iOS, and visionOS, this significantly reduces editor CPU utilization when idle. On top of that, since CoreAudio is no longer constantly kept active, macOS now allows the computer to go to sleep when idle. This development is especially important for [applications](https://docs.godotengine.org/en/latest/tutorials/ui/creating_applications.html) to improve battery life on mobile devices.
+
+  read_more: https://github.com/godotengine/godot/pull/117162
+  contributors:
+    - name: Miguel de Icaza
+      link: https://github.com/migueldeicaza
+
+# .NET
+
+net_upgrade:
+  title: ".NET: Upgrade packages and minimum TFM required to net10.0"
+  subtitle:
+  writer:
+  text: |
+
+    Godot 4.7 used .NET 8.0 as a baseline, which featured support for C# 12.0. This version went end-of-life in November 2026.
+
+    To ensure C# remains on a .NET version supported by Microsoft, Godot now requires .NET 10. This enables full support for the language features found in [C# 13.0](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-13) as well as [C# 14.0.](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-14) If using Visual Studio to edit C# projects, you must upgrade to Visual Studio 2026, as Visual Studio 2022 only supports up to .NET 9.
+
+  read_more: https://github.com/godotengine/godot/pull/123738
+  contributors:
+    - name: Raul Santos
+      link: https://github.com/raulsntos
+
+# GDScript
+
+language_shutdown_crash:
+  title: Make language shutdown more crash resilient
+  subtitle:
+  writer:
+  text: |
+    Text Content
+  read_more: https://github.com/godotengine/godot/pull/120976
+  contributors:
+    - name: HolonProduction
+      link: https://github.com/HolonProduction
+
+gdscript_disallow_strings_comments:
+  title: "GDScript: Disallow strings as comments"
+  subtitle:
+  writer:
+  text: |
+
+    GDScript features support for single-line comments using the `#` character, but there is no dedicated syntax for multi-line comments. Some projects use the triple quote syntax as a way to achieve multi-line comments (`”””...”””`), but this actually creates a multi-line string. These strings are not considered actual comments by GDScript, which means they are not stripped from exported projects by the tokenization process. These strings also have to be evaluated at runtime, which can have a performance cost in tight loops.
+
+    Using a string as a comment will now result in a “standalone expression” warning. This is not an error to avoid breaking compatibility with existing projects. The warning can be disabled with the **Debug > GDScript > Warnings > Standalone Expression** project setting.
+
+  read_more: https://github.com/godotengine/godot/pull/121833
+  contributors:
+    - name: HolonProduction
+      link: https://github.com/HolonProduction
+
+underline_gdscript_warnings:
+  title: Underline GDScript warnings and errors in editor
+  subtitle:
+  writer:
+  text: |
+    Text Content
+  read_more: https://github.com/godotengine/godot/pull/119588
+  contributors:
+    - name: Malcolm Anderson
+      link: https://github.com/Meorge
+
 # Example
 
 empty_card:

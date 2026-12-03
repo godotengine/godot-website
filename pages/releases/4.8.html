@@ -425,26 +425,23 @@ draft: false
 
             <!-- Android Cards -->
 
-            {% include_relative _components/card.html name="picture_in_picture" size="large"%}
+            {% include_relative _components/card.html name="android_archive" %}
 
             <div class="sub-grid">
-                {% include_relative _components/card.html name="android_window_resize" order="reverse"%}
+                {% include_relative _components/card.html name="improve_touch_support" %}
 
-                {% include_relative _components/card.html name="script_editor_orientation_change" %}
+                {% include_relative _components/card.html name="better_screen_sizes_support" %}
             </div>
 
-            {% include_relative _components/card.html name="custom_splash_screen" size="medium"%}
+            <h4 class="sub-section">Apple</h4>
+
+            <!-- Apple Cards -->
 
             <div class="sub-grid">
-                {% include_relative _components/card.html name="perfetto_tracing" order="reverse"%}
-                {% include_relative _components/card.html name="gdscript_java_interfaces" %}
+                {% include_relative _components/card.html name="spm_support" %}
+    
+                {% include_relative _components/card.html name="core_audio_sleep" %}
             </div>
-
-            <h4 class="sub-section">Linux</h4>
-
-            <!-- Linux Cards -->
-
-            {% include_relative _components/card.html name="wayland_touch_support" size="medium" %}
 
         </section>
 
@@ -454,12 +451,23 @@ draft: false
 
         <section class="section-body">
 
-            <h4 class="sub-section">GDExtension</h4>
+            <h4 class="sub-section">.NET</h4>
 
-            <!-- GDExtension Cards -->
+            <!-- .NET Cards -->
 
-            {% include_relative _components/card.html name="gdextensions_view_inside_settings" size="medium" order="reverse" %}
+            {% include_relative _components/card.html name="net_upgrade" size="medium" %}
 
+            <h4 class="sub-section">GDScript</h4>
+
+            <!-- GDScript Cards -->
+
+            {% include_relative _components/card.html name="gdscript_disallow_strings_comments" size="large" %}
+
+            <div class="sub-grid">
+                {% include_relative _components/card.html name="language_shutdown_crash" %}
+
+                {% include_relative _components/card.html name="underline_gdscript_warnings" %}
+            </div>
 
         </section>
 
