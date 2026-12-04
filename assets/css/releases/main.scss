@@ -412,6 +412,20 @@ dfn {
 	text-decoration: underline dashed;
 }
 
+.experimental-pill {
+  color: white;
+  fill: white;
+  background-color: #1684D4;
+  padding: 0.5rem 1rem;
+  border-radius: 2rem;
+  display: inline-flex;
+  margin-bottom: 1rem;
+  svg {
+    width: 1.2em;
+    height: 1.2em;
+  }
+}
+
 /*
  * Taken from
  * https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/kbd#try_it

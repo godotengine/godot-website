@@ -37,6 +37,7 @@ fuzzy_search:
 symbol_renaming:
   title: "Add simple symbol renaming"
   subtitle: "Finally, rename all at once"
+  experimental: true
   text: |
 
     Symbol renaming, one of the so-called “refactoring tools”, has been one of the most wanted features for a long time. It finally arrives in Godot 4.8, although still as an experimental feature.
@@ -958,6 +959,7 @@ update_atlases:
 multi_layer_camera:
   title: Implement multi-layer projection camera
   subtitle:
+  experimental: true
   writer: Calinou
   text: |
 
