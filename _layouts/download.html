@@ -34,7 +34,7 @@ layout: default
 				{% assign platform_info = site.data.download_platforms | find: "name", download.platform %}
 
 				<div class="main-download">
-					<a href="{{ download_url }}" class="btn btn-download btn-download-main{% if forloop.index > 1 %}2{% endif %}">
+					<a href="{{ download_url }}" class="btn btn-download btn-download-main{% if forloop.index > 1 %}2{% endif %}" data-auto-architecture>
 						<div class="download-title">
 							<img src="/assets/images/platforms/{{ page.platform | slugify }}.svg" alt="({{ page.platform }})">
 							Godot Engine{% if download.featured_flavor %} – {{ download.featured_flavor }}{% endif %}
@@ -42,7 +42,7 @@ layout: default
 						<div class="download-hint">{{ stable_version.name }}</div>
 					</a>
 					<p class="main-download-details">
-						<strong>{% for tag in platform_info.tags %}{{ tag }} · {% endfor %}{% if download.mono %}C# support · {% endif %}</strong>{{ stable_version.release_date }}
+						<strong data-auto-architecture>{% for tag in platform_info.tags %}{{ tag }} · {% endfor %}{% if download.mono %}C# support · {% endif %}</strong>{{ stable_version.release_date }}
 					</p>
 				</div>
 

@@ -31,7 +31,7 @@
 						{{ platform_info.title }}
 					</div>
 
-					<a href="{{ release_version | make_download: primary[1], false, "github_builds" }}" class="btn btn-download btn-download-primary platform-{{primary[0]}}">
+					<a href="{{ release_version | make_download: primary[1], false, "github_builds" }}" class="btn btn-download btn-download-primary platform-{{primary[0]}}" data-auto-architecture>
 						<div class="download-title">
 							Standard
 						</div>
