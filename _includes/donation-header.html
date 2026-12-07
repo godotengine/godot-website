@@ -8,7 +8,10 @@
 	background-color: #ffa700;
 	color: black;
 	text-align: center;
-	padding: calc(40px + var(--nav-height) + var(--nav-margin-top)) 15px 40px 15px;
+	padding: 40px 15px 40px 15px;
+	/* Ensure the navbar gets a readable background color. */
+	/* Use the dark theme navbar background color for transparent navbar (which always uses white text). */
+	border-top: calc(var(--nav-height) + var(--nav-margin-top)) solid #333639;
 	font-size: 1.5em;
 	display: none; /* Hidden by default */
 }
