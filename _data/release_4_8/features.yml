@@ -744,7 +744,11 @@ project_export_filter:
   subtitle:
   writer:
   text: |
-    Text Content
+
+    For a long time, the Options tab for export presets lacked a search box. When exporting to mobile platforms, where you had to deal with a mountain of different permission settings, it could become especially noticeable.
+
+    The new options filter makes this list much easier to navigate. Just type the name of your desired option in the filter to find it instantly. No more tedious scrolling.
+
   read_more: https://github.com/godotengine/godot/pull/118898
   contributors:
     - name: Stuart Carnie
@@ -760,7 +764,11 @@ export_architecture_selector:
   subtitle:
   writer:
   text: |
-    Text Content
+
+    Apple introduced Macs with Apple silicon processors in 2020. Godot featured native support for it since then, and binaries were distributed in a universal bundle that was compatible with both Intel and Apple silicon Macs. The downside was that the application size was roughly doubled, since the universal binary had to contain code for two CPU architectures.
+
+    To optimize the distribution size of your macOS projects, you can now choose to export only a single architecture. Additionally, the Godot editor is now distributed as separate downloads for Apple silicon and Intel Macs. This makes the download and installed app size about twice as small as before. To ensure you download the correct version for your Mac, we’ve added automatic architecture detection to the website.
+
   read_more: https://github.com/godotengine/godot/pull/119708
   contributors:
     - name: bruvzg
@@ -773,7 +781,11 @@ import_preserve_alpha:
   subtitle:
   writer:
   text: |
-    Text Content
+
+    For foliage rendering, alpha testing (also known as alpha scissor transparency) is often favored for performance reasons. One downside of alpha testing is that far-away objects will look less opaque than intended due to mipmapping. Mipmapping is the technique of using lower-resolution textures for distant objects to improve graininess and improve performance.
+
+    Godot now features an option in the Import dock to preserve alpha test coverage. When enabled, this modifies the mipmaps’ alpha channel at import time according to the alpha test threshold specified in the Import dock. This leads to a consistent appearance regardless of distance between the camera and the texture. For best results, the alpha threshold set in the Import dock should match the value used in the material.
+
   read_more: https://github.com/godotengine/godot/pull/104289
   contributors:
     - name: Kasper Arnklit Frandsen
@@ -791,7 +803,11 @@ joypad_touchpads:
   subtitle:
   writer: Calinou
   text: |
-    Text Content
+
+    Several modern controllers, including the DualShock 4 and DualSense, feature an integrated touchpad but Godot only recognized them as a generic gamepad button. 
+
+    Controller touchpad inputs are now supported in Godot, including for multiple touches simultaneously (called "multitouch"). Now you can use controller touchpads to recognize touch gestures for panning, zooming, and more!
+
   read_more: https://github.com/godotengine/godot/pull/111714
   contributors:
     - name: Nintorch
@@ -842,7 +858,13 @@ input_get_device_orientation:
   subtitle:
   writer:
   text: |
-    Text Content
+
+    Godot supports reading the accelerometer and gyroscope on a mobile device, which can be used to implement motion controls in games. However, raw IMU data can drift over time due to sensor imprecision.
+
+    Mobile operating systems are able to perform sensor fusion to better estimate the device’s orientation in the real world, using data from both the accelerometer and gyroscope.
+
+    **Note:** This feature is disabled by default on Android as it impacts battery life. It can be enabled with the **Input Devices > Sensors > Enable Device Orientation** project setting.
+
   read_more: https://github.com/godotengine/godot/pull/119142
   contributors:
     - name: 睡uda觉
@@ -870,7 +892,7 @@ pseudolocalization:
   subtitle:
   writer: Calinou, KoBeWi
   text: |
-    Text Content
+    Godot 4.5 added a translation preview to the editor, allowing you to preview scenes in one of your project’s supported languages. In Godot 4.8, this feature goes one step further and now you can also preview the scenes using [*pseudolocalization*](https://docs.godotengine.org/en/stable/tutorials/i18n/pseudolocalization.html). This is a feature that replaces localizable strings with easily noticeable placeholders that take more space by design. Now you can easily spot strings that are not marked for translation, or that cause the UI to break when made longer than the original language’s string.It’s especially useful when you plan to localize your project, but don’t have any translations yet. The pseudolocalization gives a rough idea if the scenes are ready for localization, i.e. the text supports non-Latin characters and there is enough space for longer words.
   read_more:
   contributors:
     - name: Tomasz Chabora
@@ -901,7 +923,10 @@ get_velocity_at_position:
   subtitle:
   writer: 
   text: |
-    Text Content
+
+    When implementing advanced rigid body mechanics that need to apply custom forces (e.g., in relation to other rigid bodies), you may need to calculate the velocity of a body at a given point. This could be done manually, but it was non-trivial to figure out, especially when a custom center of mass was used.
+    The new get_velocity_at_position() and get_velocity_at_local_position() methods provide an easy way to compute this value in global and local space respectively. This can make implementing some complex game mechanics significantly easier.
+
   read_more: https://github.com/godotengine/godot/pull/121142
   contributors:
     - name: Edward Chan
@@ -910,11 +935,15 @@ get_velocity_at_position:
 # Rendering
 
 update_atlases:
-  title: Add a function to update Atlases (such as DecalAtlas) with changes to individual textures.
+  title: Add a function to update Atlases (such as DecalAtlas) with changes to individual textures
   subtitle:
   writer: Calinou
   text: |
-    Text Content
+
+    Decals and light projectors rely on a texture atlas to perform their drawing. This atlas needs to be kept up-to-date with texture additions and changes to ensure correct rendering. However, until now, decals and light projectors were not compatible with DrawableTexture resources.
+
+    This is now supported in a transparent manner; there is no manual work required to benefit from this change. This opens the door to more advanced visual effects relying on DrawableTexture, without the full overhead of a custom Viewport.
+
   read_more: https://github.com/godotengine/godot/pull/115653
   contributors:
     - name: Colin O'Rourke
@@ -1037,7 +1066,11 @@ shader_float_constant:
   subtitle: 
   writer: Calinou
   text: |
-    Text Content
+
+    For historical reasons, floating-point numbers are often serialized differently across platforms and compilers, which can cause issues when determinism is expected. For example, when creating a shader cache from a desktop machine for a different platform, the shader hashes will no longer match, which leads to the cache entry not being recognized on the target platform.
+
+    Godot now uses a deterministic approach to handle floating-point numbers in the shader compiler. This ensures caching works as expected when building a shader cache across platforms with the [shader baker](https://docs.godotengine.org/en/latest/tutorials/performance/pipeline_compilations.html#shader-baker).
+
   read_more: https://github.com/godotengine/godot/pull/120968
   contributors:
     - name: André Ewald
@@ -1253,7 +1286,11 @@ language_shutdown_crash:
   subtitle:
   writer:
   text: |
-    Text Content
+
+    Godot aims to exit as cleanly as possible when requested by the user, either by pressing the X button in the window corner, or by calling `get_tree().quit()`. However, for a game engine as fully-fledged as Godot, this can be less trivial than it sounds. During the teardown process, some resources may not be freed and cause leaks, or may be freed too early and cause a crash if another part of the engine tries to access it.
+
+    Refactors in 4.8 change the GDScript shutdown routines to be performed in multiple passes. This leads to a more reliable shutdown process and resolves many instances of projects crashing on exit.
+
   read_more: https://github.com/godotengine/godot/pull/120976
   contributors:
     - name: HolonProduction
@@ -1279,7 +1316,11 @@ underline_gdscript_warnings:
   subtitle:
   writer:
   text: |
-    Text Content
+
+    A key part of the scripting experience is resolving errors and warnings. Until now, Godot displayed a red or yellow background highlight on lines that contained at least one error or warning. This was functional, but it did not indicate exactly where issues were located, and did not distinguish between one and several issues on a single line.
+
+    Godot now highlights more errors and warnings in the script editor accurately, with wavy underlines below every instance of an issue. This makes it easier to pinpoint the exact location of an issue in a script, including scenarios where there are multiple problems on the same line. Also, hovering the underlined section with the mouse now shows a tooltip with the error/warning message.
+
   read_more: https://github.com/godotengine/godot/pull/119588
   contributors:
     - name: Malcolm Anderson
