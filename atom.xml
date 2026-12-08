@@ -1,4 +1,260 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom"><title>Godot Engine Official</title><link href="https://godotengine.org/atom.xml" rel="self"/><link href="https://godotengine.org/"/><updated>2026-12-04T18:12:31+00:00</updated><id>https://godotengine.org/</id><entry><title>Release candidate: Godot 4.8 RC 2</title><link href="https://godotengine.org/article/release-candidate-godot-4-8-rc-2/"/><updated>2026-12-04T12:00:00+00:00</updated><id>https://godotengine.org/article/release-candidate-godot-4-8-rc-2/</id><summary>Race to the finish!</summary><content type="html">&lt;p&gt;Last Friday saw the release of Godot 4.8’s first &lt;a href="https://en.wikipedia.org/wiki/Software_release_life_cycle#Release_candidate"&gt;Release Candidate&lt;/a&gt; build. As a reminder: RC builds are when we &lt;em&gt;believe&lt;/em&gt; the engine has stabilized and is ready for release, so it’s the last chance to report critical regressions before the stable version drops.&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom"><title>Godot Engine Official</title><link href="https://godotengine.org/atom.xml" rel="self"/><link href="https://godotengine.org/"/><updated>2026-12-08T17:16:39+00:00</updated><id>https://godotengine.org/</id><entry><title>Release candidate: Godot 4.8 RC 3</title><link href="https://godotengine.org/article/release-candidate-godot-4-8-rc-3/"/><updated>2026-12-08T12:00:00+00:00</updated><id>https://godotengine.org/article/release-candidate-godot-4-8-rc-3/</id><summary>All critical regressions resolved; the end is in sight!</summary><content type="html">&lt;p&gt;To everyone who participated in the Godot 4.8 &lt;a href="https://en.wikipedia.org/wiki/Software_release_life_cycle#Release_candidate"&gt;release candidate&lt;/a&gt; stages: thank you! We avoided overlooking a handful of critical regressions due to the amount of testing those builds received. While we’re confident in the state of the engine as it currently stands, we’re providing one final snapshot to ensure everything is in place leading up to the imminent stable release.&lt;/p&gt;
+&lt;p&gt;Please consider &lt;a href="#support"&gt;supporting the project financially&lt;/a&gt;, if you are able. Godot is maintained by the efforts of volunteers and a small team of paid contributors. Your donations go towards sponsoring their work and ensuring they can dedicate their undivided attention to the needs of the project.&lt;/p&gt;
+&lt;p&gt;&lt;a href="#downloads"&gt;Jump to the &lt;strong&gt;Downloads&lt;/strong&gt; section&lt;/a&gt;, and give it a spin right now, or continue reading to learn more about improvements in this release. You can also try the &lt;a href="https://editor.godotengine.org/releases/4.8.rc3/"&gt;&lt;strong&gt;Web editor&lt;/strong&gt;&lt;/a&gt;, the &lt;a href="https://www.meta.com/s/h9JcJGHfg"&gt;&lt;strong&gt;XR editor&lt;/strong&gt;&lt;/a&gt;, or the &lt;a href="https://play.google.com/store/apps/details?id=org.godotengine.editor.v4"&gt;&lt;strong&gt;Android editor&lt;/strong&gt;&lt;/a&gt; for this release. If you are interested in the latter, please request to join &lt;a href="https://groups.google.com/g/godot-testers"&gt;our testing group&lt;/a&gt; to get access to pre-release builds.&lt;/p&gt;
+&lt;hr /&gt;
+&lt;p&gt;&lt;em&gt;The cover illustration is from&lt;/em&gt; &lt;a href="https://store.steampowered.com/app/2471390/BloodRush_Undying_Wish/?curator_clanid=41324400"&gt;&lt;strong&gt;BloodRush: Undying Wish&lt;/strong&gt;&lt;/a&gt;, &lt;em&gt;a hack ‘n’ slash roguelike where you dash, shoot, and strike your enemies like an improvised dance in a gothic, undying world. You can buy the game or try the demo on &lt;a href="https://store.steampowered.com/app/2471390/BloodRush_Undying_Wish/?curator_clanid=41324400"&gt;Steam&lt;/a&gt;, and follow the developers on &lt;a href="https://web-cdn.bsky.app/profile/lightmancerstudios.bsky.social"&gt;Bluesky&lt;/a&gt;, &lt;a href="https://lightmancerstudios.itch.io/"&gt;itch.io&lt;/a&gt;, and &lt;a href="https://discord.com/invite/VdEb7wWq3V"&gt;Discord&lt;/a&gt;.&lt;/em&gt;&lt;/p&gt;
+&lt;h2 id="highlights"&gt;Highlights&lt;/h2&gt;
+&lt;p&gt;We covered the most important highlights from Godot 4.8 in the &lt;a href="/article/dev-snapshot-godot-4-8-beta-1/"&gt;&lt;strong&gt;4.8 beta 1 blog post&lt;/strong&gt;&lt;/a&gt;, so if you haven’t read that one, have a look to be introduced to the main new features added in the 4.8 release.&lt;/p&gt;
+&lt;p&gt;Especially if you’re testing 4.8 for the first time, you’ll want to get a condensed overview of what new features you might want to make use of.&lt;/p&gt;
+&lt;p&gt;This section covers all changes made since the &lt;a href="/article/release-candidate-godot-4-8-rc-2/"&gt;RC 2 snapshot&lt;/a&gt;, which are largely regression fixes:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;GDScript: Detach orphaned lambdas when their script is destroyed (&lt;a href="https://github.com/godotengine/godot/pull/126173"&gt;GH-126173&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;GUI: macOS: Round window size up to the nearest DPI pixel (&lt;a href="https://github.com/godotengine/godot/pull/126181"&gt;GH-126181&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;GUI: ScrollContainer: Allow dragging with emulated touch (&lt;a href="https://github.com/godotengine/godot/pull/126179"&gt;GH-126179&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;Import: Fix category creation on import for &lt;code class="language-plaintext highlighter-rouge"&gt;MeshLibrary&lt;/code&gt; being inverted (&lt;a href="https://github.com/godotengine/godot/pull/126133"&gt;GH-126133&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;Platforms: Android: Fix crashing regression when running a project receiving keyboard input (&lt;a href="https://github.com/godotengine/godot/pull/126217"&gt;GH-126217&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;Platforms: Windows: Guard &lt;code class="language-plaintext highlighter-rouge"&gt;renderer_compositor_rd.h&lt;/code&gt; include with &lt;code class="language-plaintext highlighter-rouge"&gt;RD_ENABLED&lt;/code&gt; (&lt;a href="https://github.com/godotengine/godot/pull/126049"&gt;GH-126049&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;Rendering: Fix &lt;code class="language-plaintext highlighter-rouge"&gt;StreamedTexture2D&lt;/code&gt; getting freed during a reload operation (&lt;a href="https://github.com/godotengine/godot/pull/126175"&gt;GH-126175&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;Rendering: Fix shaders not getting recompiled when the cache fails to load (&lt;a href="https://github.com/godotengine/godot/pull/126086"&gt;GH-126086&lt;/a&gt;).&lt;/li&gt;
+&lt;li&gt;Rendering: Metal: Surface should take ownership of the layer (&lt;a href="https://github.com/godotengine/godot/pull/126137"&gt;GH-126137&lt;/a&gt;).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="changelog"&gt;Changelog&lt;/h2&gt;
+&lt;p&gt;As we’ve tightened our policy on what kind of changes can be merged in the release candidate stage, there aren’t a lot of changes in this snapshot. &lt;strong&gt;8 contributors&lt;/strong&gt; submitted &lt;strong&gt;9 fixes&lt;/strong&gt; for this release. See our &lt;a href="https://godotengine.github.io/godot-interactive-changelog/#4.8-rc3"&gt;&lt;strong&gt;interactive changelog&lt;/strong&gt;&lt;/a&gt; for the complete list of changes since &lt;a href="/article/release-candidate-godot-4-8-rc-2/"&gt;4.8 RC 2&lt;/a&gt;. You can also review &lt;a href="https://godotengine.github.io/godot-interactive-changelog/#4.8"&gt;all changes included in 4.8&lt;/a&gt; compared to the previous &lt;a href="/releases/4.7/"&gt;4.7 feature release&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;This release is built from commit &lt;a href="https://github.com/godotengine/godot/commit/3977c58c202fc13f62a41b0899656714d87844d7"&gt;&lt;code class="language-plaintext highlighter-rouge"&gt;3977c58c2&lt;/code&gt;&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id="downloads"&gt;Downloads&lt;/h2&gt;
+&lt;div class="card card-download"&gt;
+&lt;a class="card-download-link" href="/download/archive/4.8-rc3"&gt;
+Download Godot 4.8 rc3
+&lt;/a&gt;
+&lt;div class="card-download-details"&gt;
+&lt;img class="lightbox-ignore" src="/storage/blog/covers/release-candidate-godot-4-8-rc-3.jpg" /&gt;
+&lt;div class="card-download-platforms"&gt;
+&lt;div class="download-platform platform-linux"&gt;
+&lt;img width="24" height="24" src="/assets/images/platforms/linux.svg" title="Linux" alt="Linux" class="lightbox-ignore" /&gt;
+Linux
+&lt;/div&gt;
+&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=rc3&amp;amp;slug=linux.x86_64.zip&amp;amp;platform=linux.64" class="btn btn-download btn-download-primary platform-linux"&gt;
+&lt;div class="download-title"&gt;
+Standard
+&lt;/div&gt;
+&lt;/a&gt;
+&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=rc3&amp;amp;slug=mono_linux_x86_64.zip&amp;amp;platform=linux.64" class="btn btn-download btn-download-primary btn-download-primary--mono platform-linux"&gt;
+&lt;div class="download-title"&gt;
+.NET
+&lt;/div&gt;
+&lt;/a&gt;
+&lt;div class="download-platform platform-macos"&gt;
+&lt;img width="24" height="24" src="/assets/images/platforms/macos.svg" title="macOS" alt="macOS" class="lightbox-ignore" /&gt;
+macOS
+&lt;/div&gt;
+&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=rc3&amp;amp;slug=macos.arm64.zip&amp;amp;platform=macos.arm64" class="btn btn-download btn-download-primary platform-macos"&gt;
+&lt;div class="download-title"&gt;
+Standard
+&lt;/div&gt;
+&lt;/a&gt;
+&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=rc3&amp;amp;slug=mono_macos.arm64.zip&amp;amp;platform=macos.arm64" class="btn btn-download btn-download-primary btn-download-primary--mono platform-macos"&gt;
+&lt;div class="download-title"&gt;
+.NET
+&lt;/div&gt;
+&lt;/a&gt;
+&lt;div class="download-platform platform-windows"&gt;
+&lt;img width="24" height="24" src="/assets/images/platforms/windows.svg" title="Windows" alt="Windows" class="lightbox-ignore" /&gt;
+Windows
+&lt;/div&gt;
+&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=rc3&amp;amp;slug=win64.exe.zip&amp;amp;platform=windows.64" class="btn btn-download btn-download-primary platform-windows"&gt;
+&lt;div class="download-title"&gt;
+Standard
+&lt;/div&gt;
+&lt;/a&gt;
+&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=rc3&amp;amp;slug=mono_win64.zip&amp;amp;platform=windows.64" class="btn btn-download btn-download-primary btn-download-primary--mono platform-windows"&gt;
+&lt;div class="download-title"&gt;
+.NET
+&lt;/div&gt;
+&lt;/a&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="card-download-sublinks"&gt;
+&lt;a class="card-download-other" href="/download/archive/4.8-rc3"&gt;
+Export templates and other downloads
+&lt;/a&gt;
+&lt;a class="card-download-donate" href="https://fund.godotengine.org/"&gt;
+Make a Donation
+&lt;/a&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;style&gt;
+.thankyou-wrapper {
+position: fixed;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+background: rgba(0, 0, 0, 0.85);
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+z-index: 10;
+}
+.thankyou {
+background: var(--base-color);
+box-shadow: var(--more-shadow);
+padding: 30px;
+display: flex;
+flex-direction: column;
+align-items: center;
+text-align: center;
+position: relative;
+border-radius: 13px;
+}
+.thankyou-reading {
+font-size: 16px;
+}
+.thankyou-reading-list {
+font-size: 16px;
+margin: 0;
+margin-left: 48px;
+padding-left: 0;
+}
+.thankyou-donate {
+margin-bottom: 24px;
+text-align: center;
+}
+.btn.btn-donate {
+background-color: var(--primary-color);
+color: hsla(0, 0%, 100%, 0.9);
+font-size: 22px;
+font-weight: 600;
+margin-bottom: 26px;
+}
+.thankyou h2 {
+text-shadow: var(--base-shadow);
+font-size: 36px;
+font-weight: 800;
+margin-bottom: 12px;
+}
+.thankyou h2 .anchored-link {
+/* Hiding the anchored text automatically added on blogposts */
+display: none !important;
+}
+.thankyou p {
+max-width: 620px;
+font-size: 25px;
+}
+@media (max-width: 768px) {
+.thankyou-wrapper {
+display: block;
+}
+.thankyou {
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+overflow: scroll;
+padding: 30px 40px 18px 40px;
+}
+.thankyou-reading-list {
+margin-left: 24px;
+}
+.btn-close-thankyou-popup {
+width: 48px;
+height: 48px;
+display: flex;
+justify-content: center;
+align-items: center;
+}
+}
+.btn-close-thankyou-popup {
+cursor: pointer;
+position: absolute;
+top: 12px;
+right: 12px;
+}
+.btn-close-thankyou-popup img {
+background: transparent !important; /* for overwriting the style in the blogposts img */
+}
+@media (prefers-color-scheme: light) {
+.btn-close-thankyou-popup img {
+filter: invert(1);
+opacity: 0.75;
+}
+}
+&lt;/style&gt;
+&lt;script&gt;
+document.addEventListener('DOMContentLoaded', () =&gt; {
+const thankYouWrapper = document.getElementById('thank-you');
+// Close itself, when clicked outside of the popup area.
+thankYouWrapper.addEventListener('click', (e) =&gt; {
+if (e.target === thankYouWrapper) {
+thankYouWrapper.style.display = 'none';
+}
+});
+// Close with a close button.
+const thankYouBackButton = document.querySelector('.btn-close-thankyou-popup');
+thankYouBackButton.addEventListener('click', () =&gt; {
+thankYouWrapper.style.display = 'none';
+});
+// Open from the main download buttons.
+const downloadButtons = document.querySelectorAll('.btn-download, .download-button');
+downloadButtons.forEach((it) =&gt; {
+if (it.dataset?.external === "yes") {
+return;
+}
+it.addEventListener('click', () =&gt; {
+thankYouWrapper.style.display = '';
+document.querySelector('.btn.btn-donate').focus();
+});
+});
+// Open from the all downloads list.
+const downloadLinks = document.querySelectorAll('.download-link');
+downloadLinks.forEach((it) =&gt; {
+it.addEventListener('click', () =&gt; {
+thankYouWrapper.style.display = '';
+});
+});
+// Close the dialog when the user presses the escape key.
+document.addEventListener('keydown', (e) =&gt; {
+if (e.key === 'Escape') {
+thankYouWrapper.style.display = 'none';
+}
+});
+});
+&lt;/script&gt;
+&lt;div class="thankyou-wrapper" id="thank-you" style="display: none;"&gt;
+&lt;div class="thankyou"&gt;
+&lt;h2&gt;Godot is downloading...&lt;/h2&gt;
+&lt;p class="thankyou-donate"&gt;
+Godot exists thanks to donations from people like you. Help us continue our work:
+&lt;/p&gt;
+&lt;a href="https://fund.godotengine.org" class="btn btn-donate"&gt;
+Make a Donation
+&lt;/a&gt;
+&lt;div class="btn-close-thankyou-popup"&gt;
+&lt;img src="/assets/icons/cross.svg" width="24" height="24" alt="Close this popup" class="lightbox-ignore" /&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Standard build&lt;/strong&gt; includes support for GDScript and GDExtension.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;.NET build&lt;/strong&gt; (marked as &lt;code class="language-plaintext highlighter-rouge"&gt;mono&lt;/code&gt;) includes support for C#, as well as GDScript and GDExtension.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;.NET 10.0 or newer is required for this build, changing the minimal supported version from .NET 8 to 10.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="card card-warning"&gt;
+&lt;p&gt;
+While engine maintainers try their best to ensure that each preview snapshot and release candidate is stable, this is by definition &lt;strong&gt;a pre-release piece of software&lt;/strong&gt;. Be sure to make frequent backups, or use a version control system such as Git, to preserve your projects in case of corruption or data loss.
+&lt;/p&gt;
+&lt;/div&gt;
+&lt;h2 id="known-issues"&gt;Known issues&lt;/h2&gt;
+&lt;p&gt;During the Release Candidate stage, we focus exclusively on solving showstopping regressions (i.e. something that worked in a previous release is now broken, without a workaround). You can have a look at our current &lt;a href="https://github.com/orgs/godotengine/projects/61"&gt;list of regressions and significant issues&lt;/a&gt; which we aim to address before releasing 4.8. This list is dynamic and will be updated if we discover new showstopping issues after more users start testing the RC snapshots.&lt;/p&gt;
+&lt;p&gt;With every release, we accept that there are going to be various issues which have already been reported but haven’t been fixed yet. See the GitHub issue tracker for a complete list of &lt;a href="https://github.com/godotengine/godot/issues?q=is%3Aissue+is%3Aopen+label%3Abug"&gt;known bugs&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id="bug-reports"&gt;Bug reports&lt;/h2&gt;
+&lt;p&gt;As a tester, we encourage you to &lt;a href="https://github.com/godotengine/godot/issues"&gt;open bug reports&lt;/a&gt; if you experience issues with this release. Please check the &lt;a href="https://github.com/godotengine/godot/issues"&gt;existing issues on GitHub&lt;/a&gt; first, using the search function with relevant keywords, to ensure that the bug you experience is not already known.&lt;/p&gt;
+&lt;p&gt;In particular, any change that would cause a regression in your projects is very important to report (e.g. if something that worked fine in previous 4.x releases, but no longer works in this snapshot).&lt;/p&gt;
+&lt;h2 id="support"&gt;Support&lt;/h2&gt;
+&lt;p&gt;Godot is a non-profit, open-source game engine developed by hundreds of contributors in their free time, as well as a handful of part and full-time developers hired thanks to &lt;a href="https://fund.godotengine.org/"&gt;generous donations from the Godot community&lt;/a&gt;. A big thank you to everyone who has contributed &lt;a href="https://github.com/godotengine/godot/blob/master/AUTHORS.md"&gt;their time&lt;/a&gt; or &lt;a href="https://github.com/godotengine/godot/blob/master/DONORS.md"&gt;their financial support&lt;/a&gt; to the project!&lt;/p&gt;
+&lt;p&gt;If you’d like to support the project financially and help us secure our future hires, you can do so using the &lt;a href="https://fund.godotengine.org/"&gt;Godot Development Fund&lt;/a&gt; platform managed by the &lt;a href="https://godot.foundation/"&gt;Godot Foundation&lt;/a&gt;. There are also several &lt;a href="/donate"&gt;alternative ways to donate&lt;/a&gt; which you may find more suitable.&lt;/p&gt;
+&lt;p&gt;&lt;a class="btn" href="https://fund.godotengine.org/"&gt;Donate now&lt;/a&gt;&lt;/p&gt;</content><author><name>Thaddeus Crews</name></author><category term="Pre-release"/></entry><entry><title>Release candidate: Godot 4.8 RC 2</title><link href="https://godotengine.org/article/release-candidate-godot-4-8-rc-2/"/><updated>2026-12-04T12:00:00+00:00</updated><id>https://godotengine.org/article/release-candidate-godot-4-8-rc-2/</id><summary>Race to the finish!</summary><content type="html">&lt;p&gt;Last Friday saw the release of Godot 4.8’s first &lt;a href="https://en.wikipedia.org/wiki/Software_release_life_cycle#Release_candidate"&gt;Release Candidate&lt;/a&gt; build. As a reminder: RC builds are when we &lt;em&gt;believe&lt;/em&gt; the engine has stabilized and is ready for release, so it’s the last chance to report critical regressions before the stable version drops.&lt;/p&gt;
 &lt;p&gt;In that time, we were able to unearth a handful of critical regressions, thanks to the expanded testing that comes from this stage of development. As such, we’ve put all of our energy into resolving those blockers, and are excited to present our latest snapshot: Godot 4.8 RC 2.&lt;/p&gt;
 &lt;p&gt;Please consider &lt;a href="#support"&gt;supporting the project financially&lt;/a&gt;, if you are able. Godot is maintained by the efforts of volunteers and a small team of paid contributors. Your donations go towards sponsoring their work and ensuring they can dedicate their undivided attention to the needs of the project.&lt;/p&gt;
 &lt;p&gt;&lt;a href="#downloads"&gt;Jump to the &lt;strong&gt;Downloads&lt;/strong&gt; section&lt;/a&gt;, and give it a spin right now, or continue reading to learn more about improvements in this release. You can also try the &lt;a href="https://editor.godotengine.org/releases/4.8.rc2/"&gt;&lt;strong&gt;Web editor&lt;/strong&gt;&lt;/a&gt;, the &lt;a href="https://www.meta.com/s/h9JcJGHfg"&gt;&lt;strong&gt;XR editor&lt;/strong&gt;&lt;/a&gt;, or the &lt;a href="https://play.google.com/store/apps/details?id=org.godotengine.editor.v4"&gt;&lt;strong&gt;Android editor&lt;/strong&gt;&lt;/a&gt; for this release. If you are interested in the latter, please request to join &lt;a href="https://groups.google.com/g/godot-testers"&gt;our testing group&lt;/a&gt; to get access to pre-release builds.&lt;/p&gt;
@@ -4572,17 +4828,4 @@ Make a Donation
 &lt;h2 id="support"&gt;Support&lt;/h2&gt;
 &lt;p&gt;Godot is a non-profit, open-source game engine developed by hundreds of contributors in their free time, as well as a handful of part and full-time developers hired thanks to &lt;a href="https://fund.godotengine.org/"&gt;generous donations from the Godot community&lt;/a&gt;. A big thank you to everyone who has contributed &lt;a href="https://github.com/godotengine/godot/blob/master/AUTHORS.md"&gt;their time&lt;/a&gt; or &lt;a href="https://github.com/godotengine/godot/blob/master/DONORS.md"&gt;their financial support&lt;/a&gt; to the project!&lt;/p&gt;
 &lt;p&gt;If you’d like to support the project financially and help us secure our future hires, you can do so using the &lt;a href="https://fund.godotengine.org/"&gt;Godot Development Fund&lt;/a&gt; platform managed by the &lt;a href="https://godot.foundation/"&gt;Godot Foundation&lt;/a&gt;. There are also several &lt;a href="/donate"&gt;alternative ways to donate&lt;/a&gt; which you may find more suitable.&lt;/p&gt;
-&lt;p&gt;&lt;a class="btn" href="https://fund.godotengine.org/"&gt;Donate now&lt;/a&gt;&lt;/p&gt;</content><author><name>Thaddeus Crews</name></author><category term="Release"/></entry><entry><title>Submissions open for Godot 2026 showreel</title><link href="https://godotengine.org/article/submissions-open-godot-2026-showreel/"/><updated>2026-08-15T13:00:00+00:00</updated><id>https://godotengine.org/article/submissions-open-godot-2026-showreel/</id><summary>Showcase your Godot creations in 2026! We're inviting submissions of short videos featuring your published or in-progress Godot games or tools. Don't miss this chance to be a part of it!</summary><content type="html">&lt;p&gt;Showcase your Godot Engine 2026 creations! We invite you to submit videos featuring your published or in-progress games or tools so we can make the Godot 2026 Showreel.&lt;/p&gt;
-&lt;p&gt;Our annual showreels are informative and celebratory showcases, to highlight the wide array of projects developed using the Godot Engine. If you want to participate this year and share your Godot-made game, app, or tool, submit your entry starting today.&lt;/p&gt;
-&lt;h2 id="help-us-to-decide"&gt;Help us to decide!&lt;/h2&gt;
-&lt;p&gt;Like last year, we want to invite more people to participate in the voting phase. So, if you are a member of the &lt;a href="https://fund.godotengine.org/"&gt;Development Fund&lt;/a&gt;, you will be able to cast your votes alongside the Godot maintainers! To be eligible to vote, you need to have a recurrent donation active.&lt;/p&gt;
-&lt;h2 id="how-to-submit"&gt;How to submit&lt;/h2&gt;
-&lt;p&gt;You can submit your entry in our &lt;a href="https://showreel.godotengine.org/"&gt;Godot Showreel website&lt;/a&gt;. Before submitting, please read the &lt;a href="https://showreel.godotengine.org/about"&gt;submission guidelines&lt;/a&gt;.&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;📅 &lt;strong&gt;Submissions close on October 1st 2026&lt;/strong&gt;&lt;/li&gt;
-&lt;li&gt;📅 &lt;strong&gt;Voting from October 2nd until October 16th 2026&lt;/strong&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2 id="need-inspiration"&gt;Need inspiration?&lt;/h2&gt;
-&lt;p&gt;Check out our &lt;a href="https://www.youtube.com/watch?v=7ZwEmxihlw4&amp;amp;list=PLeG_dAglpVo6EpaO9A1nkwJZOwrfiLdQ8&amp;amp;index=1"&gt;showreel playlist&lt;/a&gt; for some creative sparks and see what makes a great submission! Here is last year’s showreel:&lt;/p&gt;
-&lt;iframe width="560" height="315" src="https://www.youtube.com/embed/7ZwEmxihlw4" frameborder="0" allowfullscreen="" style="width: 100%; aspect-ratio: 16 / 9; height: auto;"&gt;&lt;/iframe&gt;
-&lt;p&gt;Good luck! We can’t wait to see your creations!&lt;/p&gt;</content><author><name>Emi</name></author><category term="News"/></entry></feed>
+&lt;p&gt;&lt;a class="btn" href="https://fund.godotengine.org/"&gt;Donate now&lt;/a&gt;&lt;/p&gt;</content><author><name>Thaddeus Crews</name></author><category term="Release"/></entry></feed>
