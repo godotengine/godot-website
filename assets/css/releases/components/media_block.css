@@ -68,6 +68,30 @@
       fill: var(--main-text-color)
     }
   }
+  .audio-tag{
+    /*pointer-events: none; */
+    cursor: pointer;
+    position: absolute;
+    user-select: none;
+    font-size: 0.7em;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    padding: 0.6em;
+    margin: 1em;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: var(--main-text-color);
+    border-radius: 1em;
+    line-height: 0;
+    .icon{
+      margin-right: 0.2em;
+      width: 1.8em;
+      height: 1.8em;
+      fill: var(--main-text-color)
+    }
+  }
   .media-compare{
     position: relative;
     width: 100%;

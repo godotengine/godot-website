@@ -14,9 +14,12 @@
     {% endif %}
 
     {%if video_exts contains media_ext %}
+    {% assign has_audio = item.media_audio | default: false %}
         <video
         poster="{{media_path}}/{{item.poster}}"
-        src="{{media_path}}/{{item.media}}" muted loop playsinline preload="none"></video>
+        src="{{media_path}}/{{item.media}}" 
+        {% unless has_audio %} muted {% endunless %}
+        loop playsinline preload="none"></video>
         <div class="video-tag">
             <svg class="icon" name="play" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
                 <path d="M3 3.732a1.5 1.5 0 0 1 2.305-1.265l6.706 4.267a1.5 1.5 0 0 1 0 2.531l-6.706 4.268A1.5 1.5 0 0 1 3 12.267V3.732Z" />
@@ -25,9 +28,22 @@
             <svg class="icon hidden" name="pause" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
                 <path d="M4.5 2a.5.5 0 0 0-.5.5v11a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-11a.5.5 0 0 0-.5-.5h-1ZM10.5 2a.5.5 0 0 0-.5.5v11a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-11a.5.5 0 0 0-.5-.5h-1Z" />
             </svg>
-
-            VIDEO
+            <span>VIDEO</span>
         </div>
+        {% if has_audio %}
+        <div class="audio-tag">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M7.557 2.066A.75.75 0 0 1 8 2.75v10.5a.75.75 0 0 1-1.248.56L3.59 11H2a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h1.59l3.162-2.81a.75.75 0 0 1 .805-.124ZM12.95 3.05a.75.75 0 1 0-1.06 1.06 5.5 5.5 0 0 1 0 7.78.75.75 0 1 0 1.06 1.06 7 7 0 0 0 0-9.9Z" />
+                <path d="M10.828 5.172a.75.75 0 1 0-1.06 1.06 2.5 2.5 0 0 1 0 3.536.75.75 0 1 0 1.06 1.06 4 4 0 0 0 0-5.656Z" />
+            </svg>
+            <svg class="icon hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M7.557 2.066A.75.75 0 0 1 8 2.75v10.5a.75.75 0 0 1-1.248.56L3.59 11H2a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h1.59l3.162-2.81a.75.75 0 0 1 .805-.124ZM11.28 5.72a.75.75 0 1 0-1.06 1.06L11.44 8l-1.22 1.22a.75.75 0 1 0 1.06 1.06l1.22-1.22 1.22 1.22a.75.75 0 1 0 1.06-1.06L13.56 8l1.22-1.22a.75.75 0 0 0-1.06-1.06L12.5 6.94l-1.22-1.22Z" />
+            </svg>
+            <span>
+                Audio
+            </span>
+        </div>
+        {% endif %}
     {% endif %}
 
     {%if item.compare %}
