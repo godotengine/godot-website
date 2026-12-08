@@ -17,6 +17,11 @@ layout: default
 					<p>This blog post is the result of a <a href="https://fund.godotengine.org/corporate-sponsorship">sponsorship</a>.</p>
 				</div>
 			{% endif %}
+			{% if page.collaboration %}
+				<div class="card card-warning external">
+					<p>This blog post is the result of a collaboration.</p>
+				</div>
+			{% endif %}
 
 			<figure class="article-cover">
 				<img src="{{ page.image }}" title="{{ page.image_caption_title }}"
