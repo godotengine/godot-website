@@ -1,8 +1,8 @@
 # Highlights
 
 trail_3d:
-  title: Add Trail3D class
-  subtitle: subtitle
+  title: "Add Trail3D class: fireballs, rockets, and magical twirls"
+  subtitle: "Making those Magical Girl transformation scenes a reality"
   writer: Calinou
   text: |
     A core component of <abbr title="Visual Effects">VFX</abbr> are trails which follow behind a moving object, such as a sword or projectile. Godot lacked built-in support for this, which meant you had to use plugins or custom code to implement trails in your project.
@@ -18,8 +18,8 @@ trail_3d:
   poster: "trail_3d_poster.webp"
 
 fuzzy_search:
-  title: Fuzzy Search
-  subtitle: subtitle
+  title: Expose fuzzy search API to scripting
+  subtitle: "For when you’re not quite sure what you’re looking for"
   writer: Thaddeus
   text: |
     Search results are a fickle beast. While a user may be seeking an exact match to their query, there are several instances where they're actually seeking a rough approximation or "close enough" results to that input. This is known as "fuzzy search", and is something that Godot has supported internally for some time now.
@@ -35,8 +35,8 @@ fuzzy_search:
   poster: fuzzy_search_poster.webp
 
 symbol_renaming:
-  title: Add simple symbol renaming
-  subtitle: subtitle
+  title: "Add simple symbol renaming"
+  subtitle: "Finally, rename all at once"
   text: |
 
     Symbol renaming, one of the so-called “refactoring tools”, has been one of the most wanted features for a long time. It finally arrives in Godot 4.8, although still as an experimental feature.
@@ -53,8 +53,8 @@ symbol_renaming:
   poster: symbol_renaming_poster.webp
 
 openxr_spatial_container:
-  title: OpenXR Spatial Container integration
-  subtitle: subtitle
+  title: "OpenXR Spatial Container integration"
+  subtitle: "Put it in a box, a 3D box"
   text: |
     Godot 4.8 grows in XR capabilities with the integration of the new [OpenXR Spatial Containers extension](https://www.khronos.org/blog/openxr-spatial-containers): Spatial containers are system-managed spaces in which applications can display XR content, similar to how traditional applications draw 2D content within windows on a desktop.
 
@@ -69,8 +69,8 @@ openxr_spatial_container:
   poster: openxr_spatial_container_poster.webp
 
 android_sdk_manager:
-  title: Automate Android & Java SDK setup + Gradle build folder automation
-  subtitle: subtitle
+  title: "Automate Android & Java SDK setup + Gradle build folder automation"
+  subtitle: "Configuring Android & Java SDK dependencies has never been this easy"
   text: |
     For developers targeting the Android platform, setting up and configuring the Android and Java SDK dependencies has been a very common and much-reviled pain point.
     Well, fear no more! Godot 4.8 introduces the Android SDK Manager, which is used to automate the download, setup and management of the Android and Java SDK directly in the Godot editor.
@@ -83,8 +83,8 @@ android_sdk_manager:
   media: android_sdk_manager.webp
 
 texture_streaming:
-  title: Implement texture mip-level streaming
-  subtitle: subtitle
+  title: "Implement texture mip-level streaming"
+  subtitle: "That texture was too big, that texture was too small, but this texture is just right!"
   writer: Calinou
   text: |
     With modern games using larger textures than ever, video memory utilization has increased a lot in recent years. To keep this under control and allow displaying larger scenes with more detail, we needed a streaming solution in situations where the entire scene’s textures don’t fit within VRAM. This streaming solution progressively loads and unloads textures depending on proximity with the camera, and can target a predefined memory budget.
@@ -98,8 +98,8 @@ texture_streaming:
   poster: texture_streaming_poster.webp
 
 visual_shader_node_groups:
-  title: Implement VisualShader Node Groups/Subgraphs
-  subtitle: subtitle
+  title: "Implement VisualShader Node Groups/Subgraphs"
+  subtitle: "I heard you like VisualShaders, so I put VisualShaders in your VisualShaders"
   writer: Calinou
   text: |
 
@@ -117,8 +117,8 @@ visual_shader_node_groups:
   poster: visual_shader_node_groups_poster.webp
 
 gui_theme_sounds:
-  title: Add theme sound items and playback on common UI events
-  subtitle: subtitle
+  title: "Add theme sound items and playback on common UI events"
+  subtitle: "UI sounds are but a “ding,” “pop,” and a “bong” away"
   text: |
 
     One of the most important elements of user interface “juice” is to ensure every action taken by the player has visible and audible feedback. While Control nodes have covered the visible feedback part for a long time, the audible part was missing.
@@ -134,8 +134,8 @@ gui_theme_sounds:
   media_audio: true
 
 main_screen_docks:
-  title: Change main screen plugins into docks
-  subtitle:
+  title: "Change main screen plugins into docks"
+  subtitle: "Editor docks: have it your way"
   writer:
   text: |
 
@@ -155,7 +155,7 @@ main_screen_docks:
 
 object_variants_line_break:
   title: "Core: Write Object variants with \n between properties"
-  subtitle: subtitle
+  subtitle:
   writer: Calinou
   text: |
 
@@ -175,7 +175,7 @@ object_variants_line_break:
 
 removing_many_child_nodes:
   title: Speed up removing many child nodes
-  subtitle: subtitle
+  subtitle:
   writer: Calinou
   text: |
 
@@ -190,7 +190,7 @@ removing_many_child_nodes:
 
 one_main_thread:
   title: Make it impossible to have more than one main thread, and don't release unnecessarily
-  subtitle: subtitle
+  subtitle:
   writer: Calinou
   text: |
 
@@ -207,7 +207,7 @@ one_main_thread:
 
 admonition_syntax:
   title: Add admonition/callout support to editor help and make_rst.py
-  subtitle: Subtitle
+  subtitle:
   writer: Calinou
   text: |
 
@@ -223,7 +223,7 @@ admonition_syntax:
 
 quick_settings_tooltips:
   title: Show doc tooltips in quick settings
-  subtitle: Subtitle
+  subtitle:
   writer: Calinou
   text: |
 
