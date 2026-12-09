@@ -57,6 +57,8 @@ user_groups:
     links:
       - type: discord
         url: https://discord.gg/W3Wt5rh4qP
+      - type: link
+        url: https://godotseattle.club/
   - name: Godot Japan
     city: Tokyo
     flag: 🇯🇵
@@ -346,6 +348,12 @@ user_groups:
 		opacity: 0.7;
 		font-size: 0.9em;
 	}
+  /* User supported communities */
+  .user-supported-communities {
+    p {
+      margin: 0;
+    }
+  }
 </style>
 
 <div class="head">
@@ -485,53 +493,21 @@ user_groups:
 	</div>
 
 
-	<div class="online-communities">
+	<div class="user-supported-communities">
 		<h2>User-supported online communities</h2>
 		<p>Join the conversation and get support from the community-run online platforms.</p>
 	
-		<div class="grid">
-			<div class="community-short-block">
-				<div class="card">
-					<a href="https://godotforums.org">
-						<img src="/assets/community/community-forums.webp" width="350" height="215" alt=""
-							style="background: linear-gradient(90deg, #e3eaf1 2%, #e3eaf1 28%, #e3eaf1 57%, #e3eaf1 90%)"
-							loading="lazy">
-					</a>
-					<div class="base-padding">
-						<h3 class="smaller"><a href="https://godotforums.org">Forums</a></h3>
-						<p>Self-organized forum platform for all Godot Engine developers.</p>
-					</div>
-				</div>
-			</div>
-	
-			<div class="community-block">
-				<div class="card">
-					<a href="https://programming.dev/c/godot">
-						<img src="/assets/community/community-lemmy.webp" width="350" height="215" alt=""
-							style="background: linear-gradient(90deg, #e3eaf1 2%, #e3eaf1 28%, #e3eaf1 57%, #e3eaf1 90%)"
-							loading="lazy">
-					</a>
-					<div class="base-padding">
-						<h3 class="smaller"><a href="https://programming.dev/c/godot">Programming.Dev</a></h3>
-						<p>Lemmy is an open-source alternative to Reddit, so naturally our community carved out their own space over there.</p>
-					</div>
-				</div>
-			</div>
-	
-			<div class="community-block">
-				<div class="card">
-					<a href="https://discord.gg/4JBkykG">
-						<img src="/assets/community/icon_community_discord.webp" width="350" height="215" alt=""
-							style="background: linear-gradient(90deg, #323541 16%, #42454e 33%, #383b42 82%, #35373e 96%)"
-							loading="lazy">
-					</a>
-					<div class="base-padding">
-						<h3><a href="https://discord.gg/4JBkykG">Godot Café</a></h3>
-						<p>Largest community-run Discord server that predates the creation of official communities.</p>
-					</div>
-				</div>
-			</div>
-		</div>
+		<ul>
+      <li>
+        <p><a href="https://godotforums.org">Forums</a> - Self-organized forum platform.</p>
+      </li>
+      <li>
+        <p><a href="https://programming.dev/c/godot">Programming.Dev</a> - Lemmy is an open-source alternative to Reddit.</p>
+      </li>
+      <li>
+        <p><a href="https://discord.gg/4JBkykG">Godot Café</a> - Largest community-run Discord server.</p>
+      </li>
+		</ul>
 	</div>
 
 </div>
