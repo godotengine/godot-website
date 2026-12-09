@@ -1,6 +1,6 @@
 ---
 category: rendering
-rank: 9
+rank: 7
 state: "active"
 anchor: "implement-webgpu-backend-for-web-exports"
 title: "Implement WebGPU backend for web exports"
