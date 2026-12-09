@@ -181,9 +181,13 @@ banner.events.addEventListener( "ready", () => {
 
 banner.events.addEventListener("resized", updateComposition);
 banner.events.addEventListener("visibilityChanged", (event) => {
-    if (event.visible) updateComposition();
+    if (event.visible) {
+        updateComposition()
+        // Reset  Mouse Lerp
+        mouseLerped = banner.mouse.clone();
+    };
 });
 
 window.addEventListener("scroll", (event) => {
-    scrollPercent = window.scrollY / banner.viewSize.y;
+    scrollPercent = clamp(window.scrollY / banner.viewSize.y, 0.0, 1.0);
 });
