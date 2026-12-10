@@ -773,7 +773,7 @@ makima_interpolation:
 
 animation_node_observers:
   title: Add AnimationNodeObservers for signaling animation events
-  subtitle:
+  subtitle: Moving in lockstep
   writer: Calinou
   text: |
 
@@ -921,7 +921,7 @@ input_get_device_orientation:
 
 gyro_auto_calibration:
   title: Add support for gamepad gyro auto-calibration
-  subtitle:
+  subtitle: Twists and turns are for your gameplay, not for your controller setup
   writer: Calinou
   text: |
 
@@ -1013,7 +1013,7 @@ update_atlases:
 
 multi_layer_camera:
   title: Implement multi-layer projection camera
-  subtitle:
+  subtitle: Opening the portal to new visual possibilities
   experimental: true
   writer: Calinou
   text: |
@@ -1130,7 +1130,7 @@ ASTC:
 
 shader_float_constant:
   title: Make shader compiler float constant formatting deterministic
-  subtitle: 
+  subtitle: Math is math!
   writer: Calinou
   text: |
 
@@ -1527,7 +1527,7 @@ gdscript_disallow_strings_comments:
 
 underline_gdscript_warnings:
   title: Underline GDScript warnings and errors in editor
-  subtitle:
+  subtitle: Here's your warning, warnings. Warnings and errors won't squiggle out of this one
   writer:
   text: |
 
