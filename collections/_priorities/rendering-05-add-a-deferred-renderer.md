@@ -1,6 +1,6 @@
 ---
 category: rendering
-rank: 7
+rank: 5
 state: "active"
 anchor: "add-a-deferred-renderer"
 title: "Add a deferred renderer"

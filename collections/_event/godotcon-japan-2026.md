@@ -9,7 +9,7 @@ dates_short: "4 December"
 # The first date of the event in ISO format, used for sorting.
 date: 2026-12-04 00:00:00
 # Set to true to mark it as a past event
-date_passed: false
+date_passed: true
 
 location: "日本、東京都港区芝5-34-7 田町センタービル ピアタ 3F"
 location_short: "Tokyo, Japan"

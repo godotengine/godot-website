@@ -6,7 +6,8 @@ _site
 vendor/
 
 # Code editors
-.vscode/
+.vscode/*
+!.vscode/settings.json
 
 # Website sections not tracked in this repo
 .htaccess
