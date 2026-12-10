@@ -93,7 +93,7 @@ texture_streaming:
   text: |
     With modern games using larger textures than ever, video memory utilization has increased a lot in recent years. To keep this under control and allow displaying larger scenes with more detail, we needed a streaming solution in situations where the entire scene’s textures don’t fit within VRAM. This streaming solution progressively loads and unloads textures depending on proximity with the camera, and can target a predefined memory budget.
 
-    This is now implemented in the Forward+ and Mobile renderers. It can be enabled in the project settings with **Rendering > Textures > Streaming > Enabled**, which grants access to a new **Textures** menu at the top of the 3D editor viewport to configure streaming properties. Check out the [documentation](https://docs.godotengine.org/en/latest/tutorials/rendering/texture_streaming.html) for further instructions and tips on optimizing texture streaming settings for your project.
+    This is now implemented in the Forward+ and Mobile renderers. It can be enabled in the project settings with **Rendering > Textures > Streaming > Enabled**, which grants access to a new **Textures** menu at the top of the 3D editor viewport to configure streaming properties. Check out the [documentation](https://docs.godotengine.org/en/4.8/tutorials/rendering/texture_streaming.html) for further instructions and tips on optimizing texture streaming settings for your project.
   read_more: "https://github.com/godotengine/godot/pull/113429"
   contributors:
     - name: Trevor Davenport
@@ -459,7 +459,7 @@ game_embed:
   writer: Calinou
   text: |
 
-    [Game embedding](https://docs.godotengine.org/en/latest/tutorials/editor/game_embedding.html) is a relatively recent feature in Godot’s history, which greatly impacts the edit-run-debug cycle of a project. However, its UX had significant room for improvement.
+    [Game embedding](https://docs.godotengine.org/en/4.8/tutorials/editor/game_embedding.html) is a relatively recent feature in Godot’s history, which greatly impacts the edit-run-debug cycle of a project. However, its UX had significant room for improvement.
 
     Godot 4.8 reworks the game embedding toolbar to be more intuitive, both for 2D and 3D projects. The game embedding mode (embedded, floating, disabled) is now easily accessible via three buttons instead of requiring the use of a dropdown menu.
 
@@ -1136,7 +1136,7 @@ shader_float_constant:
 
     For historical reasons, floating-point numbers are often serialized differently across platforms and compilers, which can cause issues when determinism is expected. For example, when creating a shader cache from a desktop machine for a different platform, the shader hashes will no longer match, which leads to the cache entry not being recognized on the target platform.
 
-    Godot now uses a deterministic approach to handle floating-point numbers in the shader compiler. This ensures caching works as expected when building a shader cache across platforms with the [shader baker](https://docs.godotengine.org/en/latest/tutorials/performance/pipeline_compilations.html#shader-baker).
+    Godot now uses a deterministic approach to handle floating-point numbers in the shader compiler. This ensures caching works as expected when building a shader cache across platforms with the [shader baker](https://docs.godotengine.org/en/4.8/tutorials/performance/pipeline_compilations.html#shader-baker).
 
   read_more: https://github.com/godotengine/godot/pull/120968
   contributors:
@@ -1164,7 +1164,7 @@ decal_support_compatibility:
   writer: Calinou
   text: |
 
-    The Compatibility renderer now supports Decal node rendering with the same feature set as the Forward+ and Mobile renderers (albeit with [more limited decal counts](https://docs.godotengine.org/en/latest/tutorials/3d/using_decals.html#limitations)). This finally provides a way to render decals on the Web platform.
+    The Compatibility renderer now supports Decal node rendering with the same feature set as the Forward+ and Mobile renderers (albeit with [more limited decal counts](https://docs.godotengine.org/en/4.8/tutorials/3d/using_decals.html#limitations)). This finally provides a way to render decals on the Web platform.
 
   read_more: https://github.com/godotengine/godot/pull/118070
   contributors:
@@ -1279,7 +1279,7 @@ android_archive:
   writer:
   text: |
     Godot projects can now be exported as an Android library using the Android Archive (AAR) format, which allows them to be easily embedded and reused within other Android apps.
-  read_more: https://docs.godotengine.org/en/latest/tutorials/platform/android/embedding_in_android_projects.html
+  read_more: https://docs.godotengine.org/en/4.8/tutorials/platform/android/embedding_in_android_projects.html
   contributors:
     - name: Fredia Huya-Kouadio
       link: https://github.com/m4gr3d
@@ -1345,7 +1345,7 @@ core_audio_sleep:
 
     CoreAudio is the audio interface used by Apple platforms, which Godot uses to handle audio output and input. In the previous implementation, Godot kept processing and sending audio data to CoreAudio even when no audio had been playing for long periods of time.
 
-    Godot now puts CoreAudio to sleep when no audio has played for more than a few seconds. On macOS, iOS, and visionOS, this significantly reduces editor CPU utilization when idle. On top of that, since CoreAudio is no longer constantly kept active, macOS now allows the computer to go to sleep when idle. This development is especially important for [applications](https://docs.godotengine.org/en/latest/tutorials/ui/creating_applications.html) to improve battery life on mobile devices.
+    Godot now puts CoreAudio to sleep when no audio has played for more than a few seconds. On macOS, iOS, and visionOS, this significantly reduces editor CPU utilization when idle. On top of that, since CoreAudio is no longer constantly kept active, macOS now allows the computer to go to sleep when idle. This development is especially important for [applications](https://docs.godotengine.org/en/4.8/tutorials/ui/creating_applications.html) to improve battery life on mobile devices.
 
   read_more: https://github.com/godotengine/godot/pull/117162
   contributors:
