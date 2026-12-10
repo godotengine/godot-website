@@ -67,6 +67,9 @@ openxr_spatial_container:
       link: https://github.com/m4gr3d
   media: openxr_spatial_container.webm
   poster: openxr_spatial_container_poster.webp
+  media_author:
+    name: Blender Studio
+    link: https://studio.blender.org/
 
 android_sdk_manager:
   title: "Automate Android & Java SDK setup + Gradle build folder automation"
@@ -132,6 +135,9 @@ gui_theme_sounds:
   media: gui_theme_sounds.webm
   poster: gui_theme_sounds_poster.webp
   media_audio: true
+  media_author:
+    name: Calinou
+    link: https://github.com/Calinou
 
 main_screen_docks:
   title: "Change main screen plugins into docks"
@@ -154,7 +160,7 @@ main_screen_docks:
 # Core
 
 object_variants_line_break:
-  title: "Core: Write Object variants with \n between properties"
+  title: "Core: Write Object variants with `\\n` between properties"
   subtitle:
   writer: Calinou
   text: |
@@ -172,6 +178,9 @@ object_variants_line_break:
     after_image: object_variants_line_break_after.webp
     before_text: Before
     after_text: After
+  media_author:
+    name: Robert Wallis
+    link: https://github.com/robert-wallis
 
 removing_many_child_nodes:
   title: Speed up removing many child nodes
@@ -220,6 +229,9 @@ admonition_syntax:
     - name: Cyril Bissey
       link: https://github.com/godotengine/godot/pull/111375
   media: admonition_syntax_2.webp
+  media_author:
+    name: Calinou
+    link: https://github.com/Calinou
 
 quick_settings_tooltips:
   title: Show doc tooltips in quick settings
@@ -250,8 +262,6 @@ quick_settings_tooltips:
 
     This PR improved that by displaying an on-screen label telling you how to use the Painter, so it’s now much easier to start using it.
 
-    <span class="note">Note: There is also a related PR for the scene painter, which allows integrating it with custom plugins. It could be mentioned too.</span>
-
   read_more: https://github.com/godotengine/godot/pull/121227
   contributors:
     - name: Tomasz Chabora
@@ -279,6 +289,9 @@ bonespace_adjuster_3d:
     - name: Tokage
       link: https://github.com/TokageItLab
   media: bonespaceadjuster3d_inspector.webp
+  media_author:
+    name: Tokage
+    link: https://github.com/TokageItLab
 
 gridmap_axis:
   title: Add option for 3D viewports to override the GridMap editor axis
@@ -294,6 +307,9 @@ gridmap_axis:
       link: https://github.com/YeldhamDev
   media: gridmap_axis.webm
   poster: gridmap_axis_poster.webp
+  media_author:
+    name: Michael Alexsander
+    link: https://github.com/YeldhamDev
 
 freelook_inertia:
   title: Re-enable freelook inertia by default in the 3D editor
@@ -345,6 +361,9 @@ sticky_tree_item:
       link: https://github.com/dugramen
   media: sticky_tree_item.webm
   poster: sticky_tree_item_poster.webp
+  media_author:
+    name: Calinou
+    link: https://github.com/Calinou
 
 richtextlabel_resize_font_to_fit:
   title: Add resize font to fit option to Label and RichTextLabel
@@ -362,6 +381,9 @@ richtextlabel_resize_font_to_fit:
       link: https://github.com/ismailivanov
   media: richtextlabel_resize_font_to_fit.webm
   poster: richtextlabel_resize_font_to_fit_poster.webp
+  media_author:
+    name: Calinou
+    link: https://github.com/Calinou
 
 spinbox_format_property:
   title: Add format property to SpinBox and deprecate prefix/suffix
@@ -379,6 +401,9 @@ spinbox_format_property:
       link: https://github.com/KoBeWi
   media: spinbox_format_property.webm
   poster: spinbox_format_property_poster.webp
+  media_author:
+    name: Tomasz Chabora
+    link: https://github.com/KoBeWi
 
 tabbar_tab_sizing_strategy:
   title: "TabBar: Add options for tab sizing strategy"
@@ -401,6 +426,9 @@ tabbar_tab_sizing_strategy:
     - name: Aaron J Yoder
       link: https://github.com/aaronjyoder
   media: tabbar_tab_sizing_strategy.webp
+  media_author:
+    name: Calinou
+    link: https://github.com/Calinou
 
 # Editor
 
@@ -420,6 +448,9 @@ filesystem_filter_glob:
       link: https://github.com/jaydensipe
   media: filesystem_filter_glob.webm
   poster: filesystem_filter_glob_poster.webp
+  media_author:
+    name: Calinou
+    link: https://github.com/Calinou
 
 game_embed:
   title: Clean and simplify Game Embed toolbar
@@ -440,6 +471,9 @@ game_embed:
     after_image: game_embed_after.webp
     before_text: Before
     after_text: After
+  media_author:
+    name: Calinou
+    link: https://github.com/Calinou
 
 drag_toggle_visibility:
   title: Add ability to drag-toggle visibility in scene tree editor
@@ -455,6 +489,9 @@ drag_toggle_visibility:
       link: https://github.com/mihe
   media: drag_toggle_visibility.webm
   poster: drag_toggle_visibility_poster.webp
+  media_author:
+    name: Mikael Hermansson
+    link: https://github.com/mihe
 
 filesystem_context_menu_play_scene:
   title: Add Play Scene option to file system context menu
@@ -467,6 +504,9 @@ filesystem_context_menu_play_scene:
     - name: Dexter
       link: https://github.com/DexterFstone
   media: filesystem_context_menu_play_scene.webp
+  media_author:
+    name: Calinou
+    link: https://github.com/Calinou
 
 manipulate_canvasitems_game_view:
   title: Make possible to manipulate CanvasItem instances in the Game view
@@ -480,6 +520,9 @@ manipulate_canvasitems_game_view:
       link: https://github.com/YeldhamDev
   media: manipulate_canvasitems_game_view.webm
   poster: manipulate_canvasitems_game_view_poster.webp
+  media_author:
+    name: Michael Alexsander
+    link: https://github.com/YeldhamDev
 
 script_method_outline:
   title: Turn the script method outline into a Tree
@@ -496,6 +539,9 @@ script_method_outline:
     - name: Michael Alexsander
       link: https://github.com/YeldhamDev
   media: script_method_outline.webp
+  media_author:
+    name: Calinou
+    link: https://github.com/Calinou
 
 deprecated_properties:
   title: Show inspector warning on deprecated properties
@@ -525,6 +571,9 @@ property_clipboard_plugin:
       link: http://gelvinp
   media: property_clipboard_plugin.webm
   poster: property_clipboard_plugin_poster.webp
+  media_author:
+    name: Jamis Gelvin
+    link: http://gelvinp
 
 inspector_auto_expand_new_resources:
   title: Improve resource creation workflow
@@ -542,6 +591,9 @@ inspector_auto_expand_new_resources:
       link: https://github.com/Calinou/
   media: inspector_auto_expand_new_resources.webm
   poster: inspector_auto_expand_new_resources_poster.webp
+  media_author:
+    name: Calinou
+    link: https://github.com/Calinou
 
 new_toolbar:
   title: Clean and simplify 2D and 3D toolbars
@@ -554,6 +606,9 @@ new_toolbar:
     - name: Jayden Sipe
       link: https://github.com/jaydensipe
   media: new_toolbar.webp
+  media_author:
+    name: Calinou
+    link: https://github.com/Calinou
 
 preview_metadata:
   title: Add toggle button for texture preview metadata overlay
@@ -581,6 +636,9 @@ clean_inspector:
     - name: Jayden Sipe
       link: https://github.com/jaydensipe
   media: clean_inspector.webp
+  media_author:
+    name: Calinou
+    link: https://github.com/Calinou
 
 find_in_files_replace_preview:
   title: Add replace preview to Find in Files
@@ -596,6 +654,9 @@ find_in_files_replace_preview:
       link: https://github.com/KoBeWi
   media: find_in_files_replace_preview.webm
   poster: find_in_files_replace_preview_poster.webp
+  media_author:
+    name: Calinou
+    link: https://github.com/Calinou
 
 embed_game_default:
   title: Embed the game view in the main editor window as the default
@@ -864,7 +925,7 @@ input_get_device_orientation:
 
     Mobile operating systems are able to perform sensor fusion to better estimate the device’s orientation in the real world, using data from both the accelerometer and gyroscope.
 
-    **Note:** This feature is disabled by default on Android as it impacts battery life. It can be enabled with the **Input Devices > Sensors > Enable Device Orientation** project setting.
+    <span class="note">**Note:** This feature is disabled by default on Android as it impacts battery life. It can be enabled with the **Input Devices > Sensors > Enable Device Orientation** project setting.</span>
 
   read_more: https://github.com/godotengine/godot/pull/119142
   contributors:
@@ -898,6 +959,11 @@ pseudolocalization:
   contributors:
     - name: Tomasz Chabora
       link: https://github.com/KoBeWi
+  media: pseudolocalization_editor_preview.webm
+  poster: pseudolocalization_editor_preview_poster.webp
+  media_author:
+    name: Tomasz Chabora
+    link: https://github.com/KoBeWi
 
 # Physics
 
@@ -918,6 +984,9 @@ physics_non_allocating_methods_performance_comparison:
     - name: Aterray
       link: https://github.com/aterray
   media: physics_non_allocating_methods_performance_comparison.webp
+  media_author:
+    name: Calinou
+    link: https://github.com/Calinou
 
 get_velocity_at_position:
   title: Add get_velocity_at_(local)_position() to RigidBody2D and RigidBody3D
@@ -989,6 +1058,9 @@ directional_specular_light:
     after_image: directional_specular_light_after.webp
     before_text: Before
     after_text: After
+  media_author:
+    name: Passivestar
+    link: https://github.com/passivestar
 
 screen_space_contact_shadows:
   title: Add screen space contact shadows for directional lights
@@ -1009,6 +1081,9 @@ screen_space_contact_shadows:
     after_image: screen_space_contact_shadows_after.webp
     before_text: Before
     after_text: After
+  media_author:
+    name: Rudolph Bester
+    link: https://github.com/Rudolph-B
 
 multibounce_ao:
   title: Implement multi-bounce ambient occlusion approximation
@@ -1031,6 +1106,9 @@ multibounce_ao:
     after_image: multibounce_ao_after.webp
     before_text: Before
     after_text: After
+  media_author:
+    name: Kenzie
+    link: https://github.com/KenzieMac130
 
 gdshader_bool_implicit_conversion:
   title: "GDShader: Add implicit conversion of bool constants to float, int, and uint"
@@ -1150,6 +1228,9 @@ xreal_auro_support:
       link: https://github.com/BastiaanOlij
   media: openxr_spatial_container.webm
   poster: openxr_spatial_container_poster.webp
+  media_author:
+    name: Blender Studio
+    link: https://studio.blender.org/
 
 webxr_support:
   title: WebXR is now supported on Android XR, Pico, and Apple Vision Pro
@@ -1180,6 +1261,25 @@ xr_camera_changes:
   contributors:
     - name: Bastiaan Olij
       link: https://github.com/BastiaanOlij
+
+# Accessibility
+
+android_accesskit:
+  title: Add AccessKit screen reader support to Android and iOS
+  subtitle: Make your mobile experiences even more accessible
+  writer:
+  text: |
+    Accessibility is a key focus in Godot. In recent releases, we’ve added support for assistive technologies such as screen readers on desktop platforms. In Godot 4.8, screen reader support comes to Android and iOS as well.
+  read_more: https://github.com/godotengine/godot/pull/117785
+  contributors:
+    - name: Ben Humphries
+      link: https://github.com/iMacHumphries
+  media_audio: true
+  media: android_accesskit.webm
+  poster: android_accesskit_poster.webp
+  media_author:
+    name: Ben Humphries
+    link: https://github.com/iMacHumphries
 
 # Platforms
 
@@ -1213,6 +1313,7 @@ improve_touch_support:
       link: https://github.com/syntaxerror247
     - name: Fredia Huya-Kouadio
       link: https://github.com/m4gr3d
+  media: text_edit_touch_support.webp
 
 better_screen_sizes_support:
   title: Better support for different screen sizes and orientations
@@ -1263,6 +1364,83 @@ core_audio_sleep:
     - name: Miguel de Icaza
       link: https://github.com/migueldeicaza
 
+# Web
+
+web_editor_debugger:
+  title: Implement Web Editor debugger via MessagePort
+  subtitle: You don't have to be a spider to catch bugs on the web
+  writer:
+  text: |
+
+    Did you know [the Godot editor can run in a web browser](https://editor.godotengine.org)? A web version of the Godot editor has been available for a few years now, but not all functionality is implemented yet. One notable omission until now was the lack of editor debugger protocol support, which the editor uses to communicate with the running project.
+
+    By implementing this protocol, the web editor now supports profiling, live scene editing, the remote scene tree, and performance monitors. This brings the web editor closer to feature parity with the native desktop and Android editors. GDScript debugging is not implemented yet, but is planned in a future release.
+
+  read_more: https://github.com/godotengine/godot/pull/123327
+  contributors:
+    - name: Fabio Alessandrelli
+      link: https://github.com/Faless
+  media: web_editor_debugger.webm
+  poster: web_editor_debugger_poster.webp
+  media_author:
+    name: Calinou
+    link: https://github.com/Calinou
+
+web_audio_driver:
+  title: Various fixes to the Sample audio driver
+  subtitle: Your web games have never sounded better
+  writer:
+  text: |
+
+    Godot’s Web export uses sample-based playback by default, which in turn uses the browser’s [Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API). This bypasses the need to go through Godot’s audio server to achieve lower latency, even when threads are disabled in the Web export options.
+
+    Several fixes have been done to sample-based playback to make it more robust, particularly when looping audio is involved, or when using compressed audio formats (MP3 and Ogg Vorbis).
+
+  read_more: https://github.com/godotengine/godot/pull/123996
+  contributors:
+    - name: Fabio Alessandrelli
+      link: https://github.com/Faless
+  media_author:
+    name: Calinou
+    link: https://github.com/Calinou
+
+# Windows
+
+desktop_toast_notifications:
+  title: Implement support for desktop toast notifications
+  subtitle: A toast to notifying users!
+  writer:
+  text: |
+
+    Desktop notifications can be an important part of some games, especially multiplayer ones. Additionally, [applications made with Godot](https://godotengine.org/showcase/#:~:text=Apps%20%26%20Tools) can make use of notifications to inform the user that a long-running task is complete. Until now, Godot was only able to send notifications on macOS (and on Linux through the `notify-send` command).
+
+    Godot now natively supports sending desktop notifications on Windows, including with custom icons and actions when pressing or dismissing the notification.
+
+  read_more: https://github.com/godotengine/godot/pull/121711
+  contributors:
+    - name: bruvzg
+      link: https://github.com/bruvzg
+  media: desktop_toast_notifications.webp
+  media_author:
+    name: Calinou
+    link: https://github.com/Calinou
+
+mouse_high_polling_rate:
+  title: Fix performance issues when moving the mouse with high polling rate on Windows
+  subtitle: Zip around without slowing down
+  writer:
+  text: |
+
+    Mice with very high polling rates (2,000 Hz or above) are becoming increasingly common among Windows users. The main benefit is on high refresh rate monitors, as it reduces the polling rate jitter relative to the display refresh, leading to more consistent inputs. However, due to legacy behavior present in Windows, severe performance issues could occur when moving the mouse quickly, especially in non-captured mouse modes.
+
+    By improving how mouse input is handled in all mouse modes, this performance issue is now completely resolved, even with mice polling at 8,000 Hz. For certain advanced use cases (such as intercepting OS input events with custom C# code), this new implementation may cause conflicts, so it can be disabled using the **Input Devices > Compatibility > Windows > Disable Raw Event Bulk Processing** project setting. Be sure to read the [detailed writeup](https://godotengine.org/article/fixing-high-polling-rate-mice-on-windows/) on resolving this issue!
+
+  read_more: https://github.com/godotengine/godot/pull/109639
+  contributors:
+    - name: Hugo Locurcio
+      link: https://github.com/Calinou
+
+
 # .NET
 
 net_upgrade:
@@ -1279,6 +1457,53 @@ net_upgrade:
   contributors:
     - name: Raul Santos
       link: https://github.com/raulsntos
+
+optimize_interop_c++_c#:
+  title: Optimize interop calls between C++ and C#
+  subtitle:
+  writer:
+  text: |
+
+    Crossing the boundary between native C++ engine code and C# managed code is a frequent operation in C# scripts, such as during virtual method callbacks, signals, and property access. Reducing overhead on these transitions or removing interop altogether when possible helps keeping hot paths responsive without requiring changes to how you write scripts.
+
+    Memory alignment information for `Array`, `Vector`, and `String` is now passed once at startup and cached in C#, allowing size calculations to run locally without repeated interop calls. And when interop can’t be avoided, Godot now uses `delegate*` function pointers and hash map lookups to speed up C++ to .NET calls. Projects that make frequent calls across the managed/native boundary should see lower call overhead.
+
+  read_more: https://github.com/godotengine/godot/pull/116300
+  contributors:
+    - name: neikeq
+      link: https://github.com/neikeq
+    - name: shana
+      link: https://github.com/shana
+
+optimize_godotsharp:
+  title: C# - Enable Optimize for GodotSharp Debug builds
+  subtitle:
+  writer:
+  text: |
+
+    When running a project in the editor, Godot loads Debug builds of its managed assemblies (`GodotSharp`, `GodotSharpEditor`, and `GodotPlugins`). Without compiler optimizations enabled on these assemblies, running from the editor can feel slower and less representative of exported builds.
+
+    Compiler optimizations are now enabled for `GodotSharp`, `GodotSharpEditor`, and `GodotPlugins` in Debug builds, which helps improve performance during editor playtesting.
+
+  read_more: https://github.com/godotengine/godot/pull/124391
+  contributors:
+    - name: Matt Parker
+      link: https://github.com/MattParkerDev
+
+ignore_member_attribute:
+  title: New [IgnoreMember] attribute to exclude C# members from Godot
+  subtitle:
+  writer:
+  text: |
+
+    Godot's C# source generators and reflection bindings inspect members on Godot types to expose them to the engine, editor, and marshaling layer. In some cases, you may have properties, methods, or fields on a class that should stay strictly on the C# side and never be exposed to Godot.
+
+    The new `[IgnoreMember]` attribute lets you explicitly exclude members from Godot's generated bindings. This gives you finer control over what Godot sees and serializes on your C# types.
+
+  read_more: https://github.com/godotengine/godot/pull/119746
+  contributors:
+    - name: Kkjinping
+      link: https://github.com/kkjinping
 
 # GDScript
 
@@ -1326,6 +1551,9 @@ underline_gdscript_warnings:
   contributors:
     - name: Malcolm Anderson
       link: https://github.com/Meorge
+  media_author:
+    name: Calinou
+    link: https://github.com/Calinou
 
 # Example
 

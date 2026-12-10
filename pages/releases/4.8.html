@@ -345,11 +345,13 @@ draft: false
                 {% include_relative _components/card.html name="touch_long_press" %}
             </div>
             
-            {% include_relative _components/card.html name="ignore_joypads_unfocused_window" %}
+            <div class="sub-grid">
+                {% include_relative _components/card.html name="ignore_joypads_unfocused_window" %}
+    
+                {% include_relative _components/card.html name="input_get_device_orientation" %}
+            </div>
 
-            {% include_relative _components/card.html name="input_get_device_orientation" %}
-
-            {% include_relative _components/card.html name="gyro_auto_calibration" %}
+            {% include_relative _components/card.html name="gyro_auto_calibration" size="large" %}
 
             <h4 class="sub-section">Internationalization</h4>
 
@@ -407,6 +409,11 @@ draft: false
 
                 {% include_relative _components/card.html name="webxr_support"%}
             </div>
+
+            <h4 class="sub-section">Accessibility</h4>
+            <!-- Accessibility Cards -->
+            {% include_relative _components/card.html name="android_accesskit" size="medium" %}
+
         </section>
 
         <section id="section-platforms" class="section-header">
@@ -433,9 +440,29 @@ draft: false
 
             <div class="sub-grid">
                 {% include_relative _components/card.html name="spm_support" %}
-    
+                
                 {% include_relative _components/card.html name="core_audio_sleep" %}
             </div>
+
+            <h4 class="sub-section">Web</h4>
+
+            <!-- Web Cards -->
+
+            {% include_relative _components/card.html name="web_editor_debugger" size="large" %}
+
+            {% include_relative _components/card.html name="web_audio_driver" %}
+
+            <h4 class="sub-section">Windows</h4>
+
+            <!-- Windows Cards -->
+            
+            
+            <div class="sub-grid">
+                {% include_relative _components/card.html name="desktop_toast_notifications" %}
+    
+                {% include_relative _components/card.html name="mouse_high_polling_rate" %}
+            </div>
+
 
         </section>
 
@@ -448,8 +475,15 @@ draft: false
             <h4 class="sub-section">.NET</h4>
 
             <!-- .NET Cards -->
+            <div class="sub-grid">
+                {% include_relative _components/card.html name="optimize_godotsharp" %}
+                {% include_relative _components/card.html name="ignore_member_attribute" %}
+            </div>
 
-            {% include_relative _components/card.html name="net_upgrade" size="medium" %}
+            <div class="sub-grid">
+                {% include_relative _components/card.html name="optimize_interop_c++_c#" %}
+                {% include_relative _components/card.html name="net_upgrade" %}
+            </div>
 
             <h4 class="sub-section">GDScript</h4>
 
