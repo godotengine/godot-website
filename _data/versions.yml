@@ -1,8 +1,12 @@
 - name: "4.8"
-  flavor: "rc3"
-  release_date: "8 December 2026"
-  release_notes: "/article/release-candidate-godot-4-8-rc-3/"
+  flavor: "stable"
+  release_date: "10 December 2026"
+  release_notes: "/article/godot-4-8-putting-all-the-pieces-together/"
+  featured: "4"
   releases:
+    - name: "rc3"
+      release_date: "8 December 2026"
+      release_notes: "/article/release-candidate-godot-4-8-rc-3/"
     - name: "rc2"
       release_date: "4 December 2026"
       release_notes: "/article/release-candidate-godot-4-8-rc-2/"
@@ -50,7 +54,6 @@
   flavor: "stable"
   release_date: "18 August 2026"
   release_notes: "/article/maintenance-release-godot-4-7-2/"
-  featured: "4"
   releases:
     - name: "rc1"
       release_date: "3 August 2026"
