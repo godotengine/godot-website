@@ -1,10 +1,10 @@
 introduction:
   text: |
-    Like any good jigsaw, the excitement of sharing Godot 4.8 is both in relishing the finished product as well as the joy of assembling the puzzle. With the newest release, the Godot community came together to envision the picture of 4.8, identifying the edge pieces and fitting them together into yet another exciting feature-packed release. 
+    Like any good jigsaw, the excitement of sharing Godot 4.8 is both in relishing the finished product as well as the joy of assembling the puzzle. With the newest release, the Godot community came together to envision the picture of 4.8, identifying the edge pieces and fitting them together into yet another exciting feature-packed release.
 
     Godot has concrete priorities for creating a stable and accessible game engine. Building off of a foundation constructed by our previous releases, 4.8 focuses on enriching developer needs. From tire tracks to slashing swords, Trail3D brings stunning visual effects to the 3D experience. Sound effects for Control nodes, allows you to make your game’s interface more expressive than ever. Rounding out with turning main screen plugins into docks, you can fully unlock making the editor truly your own.
 
-    All of these parts, and more, come together to make the complete picture of Godot 4.8. We look forward to our newest release making it easier than ever to put together the puzzles of your own projects! 
+    All of these parts, and more, come together to make the complete picture of Godot 4.8. We look forward to our newest release making it easier than ever to put together the puzzles of your own projects!
 
 conclusion:
   title: Team work makes the dream work
@@ -14,11 +14,17 @@ conclusion:
 
 end_message:
   text: |
-    Empty
+    400 contributors authored over 2000 commits to bring you this new stable branch, iterating on all areas of the engine to improve stability, user experience, and capabilities.
+
+    We are incredibly grateful to all these contributors, but also to all the end users who help improve Godot by providing feedback, bug reports, funding, and of course shipping amazing games and apps on all platforms!
+
+    Godot keeps growing strongly in all segments: professional game studios, small indies, hobbyists, and education programmes.
+
+    And we keep following the Godot project’s vision to make a great free and open source game engine for all people who make games.
   author:
-    name: Thaddeus Crews
-    role: Release Manager
-    link: https://github.com/Repiteo
+    name: Rémi Verschelde
+    role: Project Maintainer
+    link: https://github.com/akien-mga
 
 credits:
   title: Release page credits
