@@ -1439,7 +1439,7 @@ net_upgrade:
 
     Godot 4.7 used .NET 8.0 as a baseline, which featured support for C# 12.0. This version went end-of-life in November 2026.
 
-    To ensure C# remains on a .NET version supported by Microsoft, Godot now requires .NET 10. This enables full support for the language features found in [C# 13.0](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-13) as well as [C# 14.0].(https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-14) If using Visual Studio to edit C# projects, you must upgrade to Visual Studio 2026, as Visual Studio 2022 only supports up to .NET 9.
+    To ensure C# remains on a .NET version supported by Microsoft, Godot now requires .NET 10. This enables full support for the language features found in [C# 13.0](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-13) as well as [C# 14.0](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-14). If using Visual Studio to edit C# projects, you must upgrade to Visual Studio 2026, as Visual Studio 2022 only supports up to .NET 9.
 
   read_more: https://github.com/godotengine/godot/pull/123738
   contributors:
