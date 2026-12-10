@@ -50,7 +50,7 @@ authors_list: "014-code,2,2|1641585051,1,1|1mpr00ve,2,2|aaronfranke,47,46|aaronj
 
 draft: false
 ---
-{%- assign cache_version = 4 -%}
+{%- assign cache_version = 5 -%}
 {%- assign cache_tag = "cache=v" | append: cache_version -%}
 
 <!DOCTYPE html>
@@ -591,9 +591,9 @@ draft: false
 
     {% include footer.html %}
 
-    <script src="{{ site.baseurl }}/assets/js/releases/toc_nav.js" defer></script>
-    <script src="{{ site.baseurl }}/assets/js/releases/video_player.js" defer></script>
-    <script src="{{ site.baseurl }}/assets/js/releases/media_compare.js" defer></script>
+    <script src="{{ site.baseurl }}/assets/js/releases/toc_nav.js?{{cache_tag}}" defer></script>
+    <script src="{{ site.baseurl }}/assets/js/releases/video_player.js?{{cache_tag}}" defer></script>
+    <script src="{{ site.baseurl }}/assets/js/releases/media_compare.js?{{cache_tag}}" defer></script>
     <script src="{{ site.baseurl }}/assets/release_banner/three_banner_4.8.js" type="module"></script>
 </body>
 </html>
