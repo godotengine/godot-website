@@ -1,0 +1,1558 @@
+# Highlights
+
+trail_3d:
+  title: "Add Trail3D class: fireballs, rockets, and magical twirls"
+  subtitle: "Making those Magical Girl transformation scenes a reality"
+  writer: Calinou
+  text: |
+    A core component of <abbr title="Visual Effects">VFX</abbr> are trails which follow behind a moving object, such as a sword or projectile. Godot lacked built-in support for this, which meant you had to use plugins or custom code to implement trails in your project.
+
+    There is now a built-in Trail3D node which aims to cover the most common needs for VFX purposes, including lifetime by duration or distance, a billboarded mode, and world-space UV pinning. It can be extended by using a custom spatial shader. Check out the Trail3D demo for example use cases!
+  read_more: "https://github.com/godotengine/godot/pull/117107"
+  contributors:
+    - name: "QbieShay"
+      link: "https://github.com/QbieShay"
+    - name: "Zi"
+      link: "https://codeberg.org/MajorMcDoom"
+  media: "trail_3d.webm"
+  poster: "trail_3d_poster.webp"
+
+fuzzy_search:
+  title: Expose fuzzy search API to scripting
+  subtitle: "For when you’re not quite sure what you’re looking for"
+  writer: Thaddeus
+  text: |
+    Search results are a fickle beast. While a user may be seeking an exact match to their query, there are several instances where they're actually seeking a rough approximation or "close enough" results to that input. This is known as "fuzzy search", and is something that Godot has supported internally for some time now.
+
+    As of Godot 4.8, fuzzy search support has been exposed to users directly. Now developers are able to take advantage of this logic programmatically, allowing its incorporation into their titles. Standard search functionality will remain as it always has; this is a strictly additive option for those that seek a more nuanced way of handling search results.
+
+    On top of that, searching in the editor’s Quick Open dialog will now return the intended result first more reliably, as search results now take priority when the beginning of the search query is an exact match with the result in question.
+  read_more: "https://github.com/godotengine/godot/pull/107126"
+  contributors:
+    - name: Adam Johnston
+      link: https://github.com/a-johnston
+  media: fuzzy_search.webm
+  poster: fuzzy_search_poster.webp
+
+symbol_renaming:
+  title: "Add simple symbol renaming"
+  subtitle: "Finally, rename all at once"
+  experimental: true
+  text: |
+
+    Symbol renaming, one of the so-called “refactoring tools”, has been one of the most wanted features for a long time. It finally arrives in Godot 4.8, although still as an experimental feature.
+    
+    Until now, the users had to use Find and Replace to rename variables or classes in their scripts, which is often difficult. The new Symbol Rename feature uses the Find in Files dock, but aside from finding all occurrences of a name, it also checks whether the found identifier is the one you are renaming. The matched symbols are automatically marked in the found results, making big renames easier to perform.
+
+    <span class="note">**Warning:** As the feature is still experimental, it has a few shortcomings [listed in this tracker issue](https://github.com/godotengine/godot/issues/123958). Be sure to double-check the results.</span>
+
+  read_more: "https://github.com/godotengine/godot/pull/117949"
+  contributors:
+    - name: Tomasz Chabora
+      link: https://github.com/KoBeWi
+  media: symbol_renaming.webm
+  poster: symbol_renaming_poster.webp
+
+openxr_spatial_container:
+  title: "OpenXR Spatial Container integration"
+  subtitle: "Put it in a box, a 3D box"
+  text: |
+    Godot 4.8 grows in XR capabilities with the integration of the new [OpenXR Spatial Containers extension](https://www.khronos.org/blog/openxr-spatial-containers): Spatial containers are system-managed spaces in which applications can display XR content, similar to how traditional applications draw 2D content within windows on a desktop.
+
+    This new set of APIs evolves how XR applications are used and interacted with to allow for multiple multi-tasking and co-existing spatial contents. 
+    In addition, the new capabilities lower the barrier of entry for developers to build new spatial apps and games, or port existing ones. Which is exactly what the Godot team, in collaboration with Blender Studio, did by porting Project Dogwalk.
+
+  read_more: "https://github.com/godotengine/godot/pull/123124"
+  contributors:
+    - name: Fredia Huya-Kouadio
+      link: https://github.com/m4gr3d
+  media: openxr_spatial_container.webm
+  poster: openxr_spatial_container_poster.webp
+  media_author:
+    name: Blender Studio
+    link: https://studio.blender.org/
+
+android_sdk_manager:
+  title: "Automate Android & Java SDK setup + Gradle build folder automation"
+  subtitle: "Configuring Android & Java SDK dependencies has never been this easy"
+  text: |
+    For developers targeting the Android platform, setting up and configuring the Android and Java SDK dependencies has been a very common and much-reviled pain point.
+    Well, fear no more! Godot 4.8 introduces the Android SDK Manager, which is used to automate the download, setup and management of the Android and Java SDK directly in the Godot editor.
+
+    Additionally, the Gradle build directory is now automatically managed. It is automatically created when a project first requires it, and it is also removed then recreated if the current copy is invalid (e.g. following an editor upgrade).
+  read_more: https://github.com/godotengine/godot/pull/121849
+  contributors:
+    - name: Fredia Huya-Kouadio
+      link: https://github.com/m4gr3d
+  media: android_sdk_manager.webp
+
+texture_streaming:
+  title: "Implement texture mip-level streaming"
+  subtitle: "That texture was too big, that texture was too small, but this texture is just right!"
+  writer: Calinou
+  text: |
+    With modern games using larger textures than ever, video memory utilization has increased a lot in recent years. To keep this under control and allow displaying larger scenes with more detail, we needed a streaming solution in situations where the entire scene’s textures don’t fit within VRAM. This streaming solution progressively loads and unloads textures depending on proximity with the camera, and can target a predefined memory budget.
+
+    This is now implemented in the Forward+ and Mobile renderers. It can be enabled in the project settings with **Rendering > Textures > Streaming > Enabled**, which grants access to a new **Textures** menu at the top of the 3D editor viewport to configure streaming properties. Check out the [documentation](https://docs.godotengine.org/en/4.8/tutorials/rendering/texture_streaming.html) for further instructions and tips on optimizing texture streaming settings for your project.
+  read_more: "https://github.com/godotengine/godot/pull/113429"
+  contributors:
+    - name: Trevor Davenport
+      link: https://github.com/tdaven
+  media: texture_streaming.webm
+  poster: texture_streaming_poster.webp
+
+visual_shader_node_groups:
+  title: "Implement VisualShader Node Groups/Subgraphs"
+  subtitle: "I heard you like VisualShaders, so I put VisualShaders in your VisualShaders"
+  writer: Calinou
+  text: |
+
+    Like in most programming languages, functions are the main way to reuse code in text-based shaders. While it was possible to achieve something similar with [visual shader plugins](https://docs.godotengine.org/en/stable/tutorials/plugins/editor/visual_shader_plugins.html) with more effort, there was no direct equivalent of functions for visual shaders.
+
+    The new visual shader node groups provide a way to reuse blocks of nodes across visual shaders. On top of that, you can now select multiple nodes in a visual shader and use the context menu to create a node group from the selection.
+
+    **Tip:** After selecting multiple nodes in the visual shader editor, right-click and choose **Make Node Group** to create a node group from the selection.
+
+  read_more: https://github.com/godotengine/godot/pull/99404
+  contributors:
+    - name: Hendrik Brucker
+      link: https://github.com/Geometror
+  media: visual_shader_node_groups.webm
+  poster: visual_shader_node_groups_poster.webp
+
+gui_theme_sounds:
+  title: "Add theme sound items and playback on common UI events"
+  subtitle: "UI sounds are but a “ding,” “pop,” and a “bong” away"
+  text: |
+
+    One of the most important elements of user interface “juice” is to ensure every action taken by the player has visible and audible feedback. While Control nodes have covered the visible feedback part for a long time, the audible part was missing.
+
+    This is now addressed by the addition of *sound* theme items, which accept any AudioStream resource to be played when specific actions are performed in Control nodes (such as pressing a button or switching tabs). Using specialized resources such as AudioStreamRandomizer is supported, as well as using theme overrides on specific nodes, and previewing sounds in the theme editor.
+
+  read_more: https://github.com/godotengine/godot/pull/111455
+  contributors:
+    - name: Hugo Locurcio
+      link: https://github.com/Calinou
+  media: gui_theme_sounds.webm
+  poster: gui_theme_sounds_poster.webp
+  media_audio: true
+  media_author:
+    name: Calinou
+    link: https://github.com/Calinou
+
+main_screen_docks:
+  title: "Change main screen plugins into docks"
+  subtitle: "Editor docks: have it your way"
+  writer:
+  text: |
+
+    This is the next step in unifying the editor under the new dock system. Since main screens are now regular docks, you can make them floating or close them like all other docks. Want to see 2D and 3D side by side? Open them in separate windows. Not using the Script editor? Just close the tab.
+    The process of adding custom main screens is also easier. Simply add a dock using the `add_dock()` method. The dock itself is used to customize the title, icon, and some other properties that weren’t possible before, and changing these properties immediately updates the screen’s tab. The old main-screen-related virtual methods are now deprecated, but legacy plugins will continue to work with the old system.
+
+    This comes along with improved drag-and-drop support for docks, which now lets you drag docks onto margins to move them to containers that currently don’t have any docks.
+
+  read_more: https://github.com/godotengine/godot/pull/113051
+  contributors: 
+    - name: Tomasz Chabora
+      link: https://github.com/KoBeWi
+  media: change_main_screen_plugins_into_docks.webm
+  poster: change_main_screen_plugins_into_docks_poster.webp
+
+# Core
+
+object_variants_line_break:
+  title: "Write Object variants with `\\n` between properties"
+  subtitle: Get in line, properties! Single-file, properties!
+  writer: Calinou
+  text: |
+
+    Godot’s text-based formats support writing Object classes, with a syntax similar to Arrays and Dictionaries. However, Objects were written on a single line, which could lead to very long lines that are difficult to interpret for humans when present in commit logs.
+
+    Splitting each property onto its own line improves the version control experience by making changes more human-readable. An added bonus is that version control conflict resolution is now easier, as conflicts are scoped on a per-line basis.
+
+  read_more: https://github.com/godotengine/godot/pull/92102
+  contributors:
+    - name: Robert Wallis
+      link: https://github.com/robert-wallis
+  compare:
+    before_image: object_variants_line_break_before.webp
+    after_image: object_variants_line_break_after.webp
+    before_text: Before
+    after_text: After
+  media_author:
+    name: Robert Wallis
+    link: https://github.com/robert-wallis
+
+removing_many_child_nodes:
+  title: Speed up removing many child nodes
+  subtitle:
+  writer: Calinou
+  text: |
+
+    Performance continues to be a focus for Godot’s core functionality. Removing many child nodes is usually not an operation that one would consider to be slow, but as the node count increases, it can start to take a significant amount of time in a game. This is especially the case when removing nodes is interleaved with other operations that read the scene tree, such as getting a reference to the next node to be removed.
+
+    By optimizing how this operation is performed in the C++ engine code, this brings a very large speedup to this operation when interleaved with operations that read the scene tree. In benchmarks, performing this operation 1,000 times was found to be 6× faster than before (6.4 ms → 1.1 ms), and performing it 16,000 times was found to be 220× faster than before (3,134 ms → 14 ms).
+
+  read_more: https://github.com/godotengine/godot/pull/120942
+  contributors:
+    - name: Fxx
+      link: https://github.com/xczcxczxzcz
+
+one_main_thread:
+  title: Make it impossible to have more than one main thread, and don't release unnecessarily
+  subtitle:
+  writer: Calinou
+  text: |
+
+    Since Godot 4.6, it is possible to use Godot as a library. This use case is referred to as LibGodot, and is currently available on desktop platforms. When using LibGodot, care must be taken as to not override the embedding application’s life cycle to avoid crashes. However, Godot still allowed this to be done in a manner that caused occasional crashes that were difficult to track down.
+
+    This is now reliably prevented, and the engine will intentionally crash and inform the user that this operation is not supported.
+
+  read_more: https://github.com/godotengine/godot/pull/121161
+  contributors:
+    - name: Lukas Tenbrink
+      link: https://github.com/Ivorforce
+
+# Documentation
+
+admonition_syntax:
+  title: Add admonition/callout support to the class reference
+  subtitle: Hey, listen!
+  writer: Calinou
+  text: |
+
+    Thanks to the new `[note]`, `[warning]`, `[tip]`, and `[important]` documentation syntax, you can now add callouts (referred to as “admonitions”) to GDScript documentation blocks. This adds specific highlighting to the paragraph, which can be used to bring attention to a particular behavior of a method.
+
+    The built-in class reference is being progressively adapted to make use of the new admonition syntax.
+
+  read_more: https://github.com/godotengine/godot/pull/111375
+  contributors:
+    - name: Cyril Bissey
+      link: https://github.com/Cykyrios
+  media: admonition_syntax_2.webp
+  media_author:
+    name: Calinou
+    link: https://github.com/Calinou
+
+quick_settings_tooltips:
+  title: Show doc tooltips in quick settings
+  subtitle:
+  writer: Calinou
+  text: |
+
+    One of the first steps in configuring Godot is the Quick Settings dialog, which exposes a small set of editor settings directly in the Project Manager. This streamlined dialog exposes essential settings that many people will want to adjust, such as the language, theme preset, and display scale.
+
+    To make it easier to understand the impact of each setting, this dialog now displays tooltips when hovering setting names, just like in the full-blown Editor Settings dialog.
+
+  read_more: https://github.com/godotengine/godot/pull/121278
+  contributors:
+    - name: Tomasz Chabora
+      link: https://github.com/KoBeWi
+
+# 2D
+
+2d_scene_painter:
+  title: Add proper instructions for using 2D Scene Painter
+  subtitle:
+  writer:
+  text: |
+
+    Godot 4.8 improves upon the 2D scene painter tool introduced in 4.7 in both UX and functionality.
+
+    One of the obvious UX flaws was a lack of clear instructions. To use the Painter, you needed to select a 2D node and pick a scene to paint, but you were only informed about this via unfriendly dialogs once you tried to do something.
+
+    This PR improved that by displaying an on-screen label telling you how to use the Painter, so it’s now much easier to start using it.
+
+  read_more: https://github.com/godotengine/godot/pull/121227
+  contributors:
+    - name: Tomasz Chabora
+      link: https://github.com/KoBeWi
+  media_author:
+    name: "Tomasz Chabora"
+    link: "https://github.com/KoBeWi"
+  media: 2d_scene_painter.webm
+  poster: 2d_scene_painter_poster.webp
+
+# 3D
+
+bonespace_adjuster_3d:
+  title: Add BoneSpaceAdjuster3D & `skin_scale` property to Bone in Skeleton3D
+  subtitle:
+  writer: Calinou
+  text: |
+
+    Scaling meshes that make use of skeletons requires more care than static geometry. If you scale a bone, it will also scale its direct children bones, which is usually undesired. To avoid this side effect, you normally have to apply the opposite scaling to child bones.
+
+    The new BoneSpaceAdjuster3D node simplifies the scaling of bones while preserving the intended look of animations. This is particularly useful for games with character customization, which can feature characters with shorter or longer limbs than the reference mesh.
+
+  read_more: https://github.com/godotengine/godot/pull/120609
+  contributors:
+    - name: Tokage
+      link: https://github.com/TokageItLab
+  media: bonespaceadjuster3d_inspector.webp
+  media_author:
+    name: Tokage
+    link: https://github.com/TokageItLab
+
+gridmap_axis:
+  title: Add option for 3D viewports to override the GridMap editor axis
+  subtitle:
+  writer:
+  text: |
+
+    The GridMap node allows setting which axis its grid will be placed on when laying out tiles. While useful, having to manually change the axis could be a nuisance depending on how complex the scene was. This is alleviated with a new QoL option that allows making the grid automatically follow the 3D editor’s camera axis when in orthogonal mode, even working with multiple views by changing the axis depending on which viewport the mouse is currently hovering.
+
+  read_more: https://github.com/godotengine/godot/pull/117569
+  contributors:
+    - name: Michael Alexsander
+      link: https://github.com/YeldhamDev
+  media: gridmap_axis.webm
+  poster: gridmap_axis_poster.webp
+  media_author:
+    name: Michael Alexsander
+    link: https://github.com/YeldhamDev
+
+freelook_inertia:
+  title: Re-enable freelook inertia by default in the 3D editor
+  subtitle:
+  writer: Calinou
+  text: |
+
+    The 3D editor features optional movement inertia for the camera when holding down the right mouse button (also known as freelook mode). This makes the camera start and stop more realistically when pressing and releasing movement buttons. However, this behavior was disabled by default in the past, due to some bugs in the freelook navigation code.
+
+    The new defaults are snappier than the previous defaults used in Godot 3’s earlier iterations, which ensures movement feels just as responsive as before.
+
+  read_more: https://github.com/godotengine/godot/pull/121478
+  contributors:
+    - name: Hugo Locurcio
+      link: https://github.com/Calinou
+  media: freelook_inertia.webm
+  poster: freelook_inertia_poster.webp
+
+gridmap_octant:
+  title: Add octant visualization to GridMap
+  subtitle:
+  writer: Calinou
+  text: |
+
+    An important part of 3D game optimization is ensuring that culling systems (frustum and occlusion culling) are working efficiently. To improve culling efficiency, Godot’s GridMap node provides an **Octant Size** property. By default, it results in the GridMap rendering being performed in chunks of 16×16×16 tiles. Lower values allow culling to be done at a more granular level, at the cost of more draw calls being generated.
+
+    To better visualize the effect of the **Octant Size** property, the new **Debug Show Octants** property in GridMap shows lines corresponding to each octant’s position. Additionally, **Debug Octant Color** makes it possible to customize the lines’ color to improve visibility.
+
+  read_more: https://github.com/godotengine/godot/pull/118583
+  contributors:
+    - name: Michael Alexsander
+      link: https://github.com/YeldhamDev
+
+# GUI
+
+sticky_tree_item:
+  title: Add sticky tree item support
+  subtitle: Oh, so that's where I am! You'll want to stick around for this
+  writer: Calinou
+  text: |
+
+    Navigating long scene trees is a quintessential part of working on complex projects. Thanks to the new sticky tree item functionality, you can now keep an eye on the parent nodes of what’s currently visible, regardless of how far you’ve scrolled down.
+
+    This feature is also available as a Tree property for use in projects, which can benefit applications made with Godot.
+
+  read_more: https://github.com/godotengine/godot/pull/115697
+  contributors:
+    - name: Koliur Rahman
+      link: https://github.com/dugramen
+  media: sticky_tree_item.webm
+  poster: sticky_tree_item_poster.webp
+  media_author:
+    name: Calinou
+    link: https://github.com/Calinou
+
+richtextlabel_resize_font_to_fit:
+  title: Add resize font to fit option to Label and RichTextLabel
+  subtitle: Fit it all in!
+  writer: Calinou
+  text: |
+
+    When working with multiple languages, or when displaying user input, labels sometimes have to grow and shrink to accommodate for varying text lengths. However, this is not always viable due to limited space around the label.
+
+    Label and RichTextLabel now feature an automatic font size option, with properties to define the minimum and maximum allowed font size. This works in tandem with `[font_size]` tags used in RichTextLabel nodes, with the font size overrides being scaled relative to the automatic font sizing performed on the node.
+
+  read_more: https://github.com/godotengine/godot/pull/116791
+  contributors:
+    - name: Ismail Ivanov
+      link: https://github.com/ismailivanov
+  media: richtextlabel_resize_font_to_fit.webm
+  poster: richtextlabel_resize_font_to_fit_poster.webp
+  media_author:
+    name: Calinou
+    link: https://github.com/Calinou
+
+spinbox_format_property:
+  title: Add format property to SpinBox and deprecate prefix/suffix
+  subtitle: Spinning up more readable GUIs
+  writer:
+  text: |
+
+    As the name suggests, the **Prefix** and **Suffix** properties in SpinBox allowed you to prepend or append text to the displayed number. However, they were very limited: for example, the prefix/suffix was always separated with a space.
+
+    The new **Format** property replaces both and allows you to customize the displayed numbers using string formatting, which is both simpler and more powerful. You can now customize how the prefix/suffix is displayed and customize the number itself (change precision or even numeric base). Then there is the **Plural Format** property, which improves localization capabilities. It’s now possible to have a SpinBox with localized plural prefix/suffix (e.g. “1 step”, “2 steps”).
+
+  read_more: https://github.com/godotengine/godot/pull/103998
+  contributors:
+    - name: Tomasz Chabora
+      link: https://github.com/KoBeWi
+  media: spinbox_format_property.webm
+  poster: spinbox_format_property_poster.webp
+  media_author:
+    name: Tomasz Chabora
+    link: https://github.com/KoBeWi
+
+tabbar_tab_sizing_strategy:
+  title: "TabBar: Add options for tab sizing strategy"
+  subtitle:
+  writer: Calinou
+  text: |
+
+    Tabbed interfaces are common not only in applications, but also in games. However, due to the lack of flexibility regarding tab sizing, game developers often had to implement custom solutions instead of relying on the built-in TabBar and TabContainer nodes.
+
+    With the new **Tab Sizing** property, you now have more control over how each tab will be sized relative to other tabs in the node. Four modes are available:
+    <br/>
+    <br/>
+    - *Fit Content (default):* Tabs are sized according to their content.
+    - *Uniform:* Tabs are sized equally (uniformly), with the widest tab determining the size of all tabs.
+    - *Justify:* Tabs are sized according to their content, but also expand to fill the tab bar width.
+    - *Expand:* Tabs are sized equally, and expand to fill the tab bar width, if there is room for all tabs to be sized equally.
+
+  read_more: https://github.com/godotengine/godot/pull/113385
+  contributors:
+    - name: Aaron J Yoder
+      link: https://github.com/aaronjyoder
+  media: tabbar_tab_sizing_strategy.webp
+  media_author:
+    name: Calinou
+    link: https://github.com/Calinou
+
+# Editor
+
+filesystem_filter_glob:
+  title: Add various FileSystem QoL features
+  subtitle:
+  writer:
+  text: |
+
+    Godot 4.8 adds more quality-of-life goodness for the FileSystem dock. The first of these features is the ability to zoom in or out by holding <kbd>Ctrl</kbd> while hovering over the FileSystem window and scrolling with a mouse wheel.
+
+    Next up is searching with wildcard syntax (also known as globs). Sometimes you want to find a specific type of file or something with a specific prefix, without necessarily narrowing it down to a specific file. By utilizing the `*` (one or more characters) and `?` (any single character) wildcards in the search query, your results can now explicitly capture whatever use-case you desire.
+
+  read_more: https://github.com/godotengine/godot/pull/119103
+  contributors:
+    - name: Jayden Sipe
+      link: https://github.com/jaydensipe
+  media: filesystem_filter_glob.webm
+  poster: filesystem_filter_glob_poster.webp
+  media_author:
+    name: Calinou
+    link: https://github.com/Calinou
+
+game_embed:
+  title: Clean and simplify Game Embed toolbar
+  subtitle:
+  writer: Calinou
+  text: |
+
+    [Game embedding](https://docs.godotengine.org/en/4.8/tutorials/editor/game_embedding.html) is a relatively recent feature in Godot’s history, which greatly impacts the edit-run-debug cycle of a project. However, its UX had significant room for improvement.
+
+    Godot 4.8 reworks the game embedding toolbar to be more intuitive, both for 2D and 3D projects. The game embedding mode (embedded, floating, disabled) is now easily accessible via three buttons instead of requiring the use of a dropdown menu.
+
+  read_more: https://github.com/godotengine/godot/pull/118664
+  contributors:
+    - name: Jayden Sipe
+      link: https://github.com/jaydensipe
+  compare:
+    before_image: game_embed_before.webp
+    after_image: game_embed_after.webp
+    before_text: Before
+    after_text: After
+  media_author:
+    name: Calinou
+    link: https://github.com/Calinou
+
+drag_toggle_visibility:
+  title: Add ability to drag-toggle visibility in scene tree editor
+  subtitle: Green light… red light! Peek-a-boo!
+  writer:
+  text: |
+
+    Ever wanted to hide or show multiple nodes at once, but found clicking them one by one too tedious? This new option allows drag-clicking through a column of nodes in the Scene dock to toggle them all in one go.
+
+  read_more: https://github.com/godotengine/godot/pull/118634
+  contributors:
+    - name: Mikael Hermansson
+      link: https://github.com/mihe
+  media: drag_toggle_visibility.webm
+  poster: drag_toggle_visibility_poster.webp
+  media_author:
+    name: Mikael Hermansson
+    link: https://github.com/mihe
+
+filesystem_context_menu_play_scene:
+  title: Add Play Scene option to file system context menu
+  subtitle:
+  writer:
+  text: |
+    The FileSystem dock’s context menu for scenes has a new option: Play Scene - a convenient way to play any scene in the project without having to open it in the editor.
+  read_more: https://github.com/godotengine/godot/pull/111941
+  contributors:
+    - name: Dexter
+      link: https://github.com/DexterFstone
+  media: filesystem_context_menu_play_scene.webp
+  media_author:
+    name: Calinou
+    link: https://github.com/Calinou
+
+manipulate_canvasitems_game_view:
+  title: Make possible to manipulate CanvasItem instances in the Game view
+  subtitle:
+  writer:
+  text: |
+    Godot 4.4 added the ability to select and inspect nodes from a running game. Now, this feature is further built upon by letting you also directly manipulate CanvasItem-derived nodes, such as by editing their position, size and scale. This was made possible by separating the code for node manipulation from the 2D editor into its own component, and allowing the running game to also make use of it. 
+  read_more: https://github.com/godotengine/godot/pull/122510
+  contributors:
+    - name: Michael Alexsander
+      link: https://github.com/YeldhamDev
+  media: manipulate_canvasitems_game_view.webm
+  poster: manipulate_canvasitems_game_view_poster.webp
+  media_author:
+    name: Michael Alexsander
+    link: https://github.com/YeldhamDev
+
+script_method_outline:
+  title: Turn the script method outline into a Tree
+  subtitle:
+  writer: Calinou
+  text: |
+
+    The script editor’s method list used to display the inner class name as a prefix of every method that’s part of an inner class. This could get quite convoluted, especially with the outline dock resized to a narrow width to save on screen real estate.
+
+    This new tree-based view makes it easier to work on large, complex scripts with inner classes. As a bonus, the current selection in the method outline is now preserved when saving the project.
+
+  read_more: https://github.com/godotengine/godot/pull/121534
+  contributors:
+    - name: Michael Alexsander
+      link: https://github.com/YeldhamDev
+  media: script_method_outline.webp
+  media_author:
+    name: Calinou
+    link: https://github.com/Calinou
+
+deprecated_properties:
+  title: Show inspector warning on deprecated properties
+  subtitle:
+  writer:
+  text: |
+
+    When replacing old features, Godot tries to ensure that old code and scenes are still working as before. Thus sometimes you may see properties in the inspector that are deprecated and have a new equivalent (an example being the recently deprecated prefix/suffix in SpinBox).
+
+    Seeing both old and new properties might be confusing when it’s not obvious which property is the one that should be used moving forward. This improvement makes it easier to recognize by making the deprecated properties grayed-out in the inspector. You can hover them for more information about their replacement.
+
+  read_more: https://github.com/godotengine/godot/pull/121364
+  contributors:
+    - name:  Tomasz Chabora
+      link: https://github.com/KoBeWi
+  media: deprecated_properties.webp
+
+property_clipboard_plugin:
+  title: Expose the property clipboard
+  subtitle:
+  writer:
+  text: |
+    Expose the property clipboard from the inspector: this is the value stored when you use Copy/Paste Property options in the property context menu. It allows having custom plugins that can easily manipulate what is being copy/pasted in the inspector.
+  read_more: https://github.com/godotengine/godot/pull/87087
+  contributors:
+    - name: Jamis Gelvin
+      link: http://github.com/gelvinp
+  media: property_clipboard_plugin.webm
+  poster: property_clipboard_plugin_poster.webp
+  media_author:
+    name: Jamis Gelvin
+    link: http://github.com/gelvinp
+
+inspector_auto_expand_new_resources:
+  title: Improve resource creation workflow
+  subtitle:
+  writer: Calinou
+  text: |
+
+    Many nodes expect a resource to be present in one of their properties to function as intended. While Godot warns you about the resource not being created yet, you still had to create the resource in the inspector manually. Several built-in nodes now automatically create the required resources as needed when creating new nodes in the editor. This does not affect behavior for nodes created via code to preserve compatibility with existing projects.
+
+    Also, when creating a new resource in the inspector yourself, you’ll often want to change some of its properties. This requires expanding the resource by clicking it, which can get tedious in complex setups involving particles, materials, or custom resources. Creating a new resource now automatically expands it for editing in the inspector. This saves a click for an operation that’s frequently performed, which reduces friction over time.
+
+  read_more: https://github.com/godotengine/godot/pull/88647
+  contributors:
+    - name: Hugo Locurcio
+      link: https://github.com/Calinou
+  media: inspector_auto_expand_new_resources.webm
+  poster: inspector_auto_expand_new_resources_poster.webp
+  media_author:
+    name: Calinou
+    link: https://github.com/Calinou
+
+new_toolbar:
+  title: Clean and simplify 2D and 3D toolbars
+  subtitle:
+  writer: Calinou
+  text: |
+    The toolbars at the top of the editor’s 2D and 3D viewports have been overhauled. They now look more consistent with the new Game toolbar and feature more logical item placement.
+  read_more: https://github.com/godotengine/godot/pull/121065
+  contributors:
+    - name: Jayden Sipe
+      link: https://github.com/jaydensipe
+  media: new_toolbar.webp
+  media_author:
+    name: Calinou
+    link: https://github.com/Calinou
+
+preview_metadata:
+  title: Add toggle button for texture preview metadata overlay
+  subtitle:
+  writer: Calinou
+  text: |
+    When working with texture data, sometimes you want to take a look at the texture directly in the inspector. Godot displays an overlay with information about the texture’s size, mipmap count, and memory usage. This overlay could sometimes get in the way, so it can now be hidden by using the button in the bottom-left corner of the texture preview.
+  read_more: https://github.com/godotengine/godot/pull/117216
+  contributors:
+    - name: Alex
+      link: https://github.com/zuedev
+
+clean_inspector:
+  title: Clean and simplify Inspector header
+  subtitle:
+  writer: Calinou
+  text: |
+
+    The inspector header has been made more compact to save vertical screen real estate. Creating a new resource or loading an existing resource has been moved to the three-dots context menu. Editing history is still available by right-clicking the Previous button, similar to web browsers.
+
+    Together, these changes give more space to the inspector’s main section. This aims to make it more convenient to edit the properties of complex nodes or resources.
+
+  read_more: https://github.com/godotengine/godot/pull/117499
+  contributors:
+    - name: Jayden Sipe
+      link: https://github.com/jaydensipe
+  media: clean_inspector.webp
+  media_author:
+    name: Calinou
+    link: https://github.com/Calinou
+
+find_in_files_replace_preview:
+  title: Add replace preview to Find in Files
+  subtitle:
+  writer:
+  text: |
+
+    Since the new symbol renaming functionality is implemented on top of the Find in Files dock, the latter got a couple improvements too. One of them is a preview for the replaced text, which displays the old text next to the new one, to give a better idea of the result and ensure no undesired edits will be made.
+
+  read_more: https://github.com/godotengine/godot/pull/122659
+  contributors:
+    - name: Tomasz Chabora
+      link: https://github.com/KoBeWi
+  media: find_in_files_replace_preview.webm
+  poster: find_in_files_replace_preview_poster.webp
+  media_author:
+    name: Calinou
+    link: https://github.com/Calinou
+
+embed_game_default:
+  title: Embed the game view in the main editor window as the default
+  subtitle:
+  writer:
+  text: |
+    Most mainstream game engines embed the running game in their editors by default, but Godot, even after game embedding was added, used to be an outlier. Our editor was still running the game in a separate window, with its tool buttons alongside it. Now with 4.8, any newly created projects will start with the game running embedded in the editor by default, with old projects keeping their chosen preference.
+  read_more: https://github.com/godotengine/godot/pull/120736
+  contributors:
+    - name: Michael Alexsander
+      link: https://github.com/YeldhamDev
+
+enum_integer_tooltips:
+  title: Show enum integer values in inspector tooltips
+  subtitle:
+  writer:
+  text: |
+    Documentation tooltips in the inspector have been capable of showing enum values and descriptions for a while now, but they sorely missed a way to see the constant’s actual numerical value. To set the property in code, you still had to open the documentation page and look for the enum. This is no longer needed: now you can find the enum values directly in the property tooltip.
+  read_more: https://github.com/godotengine/godot/pull/102734
+  contributors:
+    - name: Kleonc
+      link: https://github.com/kleonc
+
+project_upgrade_new_godot_version:
+  title: Add an option to run the project upgrade tool when updating to a new Godot version 
+  subtitle:
+  writer:
+  text: |
+    The Project Upgrade Tool was added back in Godot 4.5, but until now, it was hidden behind a menu option that not all people may have known about.
+
+    Users are now given the option to run it right from the Project Manager when upgrading their project to a new version. Running this tool is recommended, as it ensures that all your scenes and resources are up-to-date. This avoids unexpected changes in version control later on if a file format is updated by the engine when it’s saved.
+  read_more: https://github.com/godotengine/godot/pull/119466
+  contributors:
+    - name: Tomasz Chabora
+      link: https://github.com/KoBeWi
+
+vhs_circle:
+  title: Use VHS Circle as the default editor color picker shape
+  subtitle:
+  writer: Calinou
+  text: |
+    By default, Godot used the OKHSL shape for the color picker. This modern color picking system aims to avoid shortcomings of traditional methods, such as luminance changes depending on hue. Unfortunately, it also resulted in a white circle being displayed by default when choosing a color (if the color was originally white), which was unintuitive.
+
+    Godot now defaults to the HSV color picker shape. The benefit is twofold: it’s more commonplace across other programs, which makes it easier to transition from other software. It also displays a correct color picker out of the box, regardless of the color being edited.
+  read_more: https://github.com/godotengine/godot/pull/110615
+  contributors:
+    - name: Haoyu Qiu
+      link: https://github.com/timothyqiu
+
+os_taskbar:
+  title: Use OS taskbar progress when ProgressDialog is shown
+  subtitle:
+  writer: Calinou
+  text: |
+    When performing long-running tasks such as baking lightmaps, you often want to check back on progress regularly. This traditionally required tabbing back to the Godot editor.
+
+    On Windows and macOS, you can now check progress simply by looking at the taskbar or Dock. This is possible thanks to Godot reporting the current progress operation to the operating system’s taskbar progress API.
+  read_more: https://github.com/godotengine/godot/pull/121505
+  contributors:
+    - name: ChocolaMint
+      link: https://github.com/chocola-mint
+
+fix_metadata:
+  title: Fix metadata formatting in inspector
+  subtitle:
+  writer:
+  text: |
+    Metadata are special properties, because they are added dynamically by the user and are always referenced by name as a string. This makes it important to know their exact name. Before this PR, the metadata were being capitalized like regular properties. Now, their raw name is displayed, making them easier to reference in scripts.
+  read_more: https://github.com/godotengine/godot/pull/108878
+  contributors:
+    - name: Changry
+      link: https://github.com/Changryy
+
+2d_editor_frame_time:
+  title: Add Information and Frame Time panels to the 2D editor
+  subtitle:
+  writer:
+  text: |
+
+    In complex 2D projects, performance optimization can be just as important as in 3D projects. In the 3D editor, Godot provides dedicated panels to display additional information which can be relevant for performance optimization work (such as draw call counts and CPU/GPU time spent rendering each frame). This was missing in the 2D editor though.
+
+    Godot 4.8 brings the **View Information** and **View Frametime** panels from the 3D editor to the 2D editor, with similar functionality. These are accessed using the **View** menu at the top of the 2D editor viewport.
+
+  read_more: https://github.com/godotengine/godot/pull/122848
+  contributors:
+    - name: Hugo Locurcio
+      link: https://github.com/Calinou
+
+# Systems
+
+# Animation
+
+makima_interpolation:
+  title: Add Makima interpolation and refactor animation key retrieving partially
+  subtitle: Hitting the mark with your animations
+  writer:
+  text: |
+
+    Animations in Godot have traditionally supported nearest-neighbor, linear, and cubic interpolation. Linear interpolation is simple but rigid, while cubic interpolation is smoother but can overshoot its target.
+
+    Godot now features [modified Akima (Makima)](https://blogs.mathworks.com/cleve/2019/04/29/makima-piecewise-cubic-interpolation/) interpolation, which is a high-quality interpolation algorithm designed for animations. It aims to be smooth while minimizing overshoot.
+
+
+  read_more: https://github.com/godotengine/godot/pull/123835
+  contributors:
+    - name: Tokage
+      link: https://github.com/TokageItLab
+  media_author:
+    name: "Tokage"
+    link: "https://github.com/TokageItLab"
+  media: makima_interpolation.webm
+  poster: makima_interpolation_poster.webp
+
+animation_node_observers:
+  title: Add AnimationNodeObservers for signaling animation events
+  subtitle: Moving in lockstep
+  writer: Calinou
+  text: |
+
+    Godot’s AnimationTree system uses nodes to control animation playback. These nodes decide how animations may flow from one animation to another. Until now, there was no straightforward way to detect when an animation node had finished playing. Being able to access this information from scripting is often desired for gameplay purposes, or to control other animations via code.
+
+    The new signals are available on AnimationNodeOneShot, AnimationNodeTransition, AnimationNodeBlendSpace1D, and AnimationNodeBlendSpace2D. For AnimationNodeOneShot in particular, there are also additional signals emitted when the fade-in period has finished and when the fade-out period has started.
+
+  read_more: https://github.com/godotengine/godot/pull/118789
+  contributors:
+    - name: Adam Johnston
+      link: https://github.com/a-johnston
+
+# Export
+
+project_export_filter:
+  title: Add Filter to Project Export → Options tab
+  subtitle:
+  writer:
+  text: |
+
+    For a long time, the Options tab for export presets lacked a search box. When exporting to mobile platforms, where you had to deal with a mountain of different permission settings, it could become especially noticeable.
+
+    The new options filter makes this list much easier to navigate. Just type the name of your desired option in the filter to find it instantly. No more tedious scrolling.
+
+  read_more: https://github.com/godotengine/godot/pull/118898
+  contributors:
+    - name: Stuart Carnie
+      link: https://github.com/stuartcarnie
+  media_author:
+    name: Stuart Carnie
+    link: https://github.com/stuartcarnie
+  media: project_export_filter.webm
+  poster: project_export_filter_poster.webp
+
+export_architecture_selector:
+  title: "Add macOS architecture selector to the export options"
+  subtitle:
+  writer:
+  text: |
+
+    Apple introduced Macs with Apple silicon processors in 2020. Godot featured native support for it since then, and binaries were distributed in a universal bundle that was compatible with both Intel and Apple silicon Macs. The downside was that the application size was roughly doubled, since the universal binary had to contain code for two CPU architectures.
+
+    To optimize the distribution size of your macOS projects, you can now choose to export only a single architecture. Additionally, the Godot editor is now distributed as separate downloads for Apple silicon and Intel Macs. This makes the download and installed app size about twice as small as before. To ensure you download the correct version for your Mac, we’ve added automatic architecture detection to the website.
+
+  read_more: https://github.com/godotengine/godot/pull/119708
+  contributors:
+    - name: bruvzg
+      link: https://github.com/bruvzg
+
+# Import
+
+import_preserve_alpha:
+  title: Add import option to preserve alpha test coverage
+  subtitle:
+  writer:
+  text: |
+
+    For foliage rendering, alpha testing (also known as alpha scissor transparency) is often favored for performance reasons. One downside of alpha testing is that far-away objects will look less opaque than intended due to mipmapping. Mipmapping is the technique of using lower-resolution textures for distant objects to improve graininess and improve performance.
+
+    Godot now features an option in the Import dock to preserve alpha test coverage. When enabled, this modifies the mipmaps’ alpha channel at import time according to the alpha test threshold specified in the Import dock. This leads to a consistent appearance regardless of distance between the camera and the texture. For best results, the alpha threshold set in the Import dock should match the value used in the material.
+
+  read_more: https://github.com/godotengine/godot/pull/104289
+  contributors:
+    - name: Kasper Arnklit Frandsen
+      link: https://github.com/Arnklit
+  media_author:
+    name: Arnklit
+    link: https://github.com/Arnklit
+  media: import_preserve_alpha.webm
+  poster: import_preserve_alpha_poster.webp
+
+# Input
+
+joypad_touchpads:
+  title: Add support for joypad touchpads
+  subtitle: Touching new possibilities for input
+  writer: Calinou
+  text: |
+
+    Several modern controllers, including the DualShock 4 and DualSense, feature an integrated touchpad but Godot only recognized them as a generic gamepad button. 
+
+    Controller touchpad inputs are now supported in Godot, including for multiple touches simultaneously (called "multitouch"). Now you can use controller touchpads to recognize touch gestures for panning, zooming, and more!
+
+  read_more: https://github.com/godotengine/godot/pull/111714
+  contributors:
+    - name: Nintorch
+      link: https://github.com/Nintorch
+  media_author:
+    name: Calinou
+    link: https://github.com/Calinou
+  media: joypad_touchpads.webm
+  poster: joypad_touchpads_poster.webp
+
+touch_long_press:
+  title: Add `long_press` property to InputEventScreenTouch
+  subtitle: Hold it!
+  writer:
+  text: |
+
+    A common UI pattern in mobile apps is to use a long press to access a secondary action on a button, such as opening a context menu. The editor used custom code for this, but this meant that every mobile project had to reimplement something similar.
+
+    Long press recognition is now a built-in feature on Android and iOS.
+
+  read_more: https://github.com/godotengine/godot/pull/122865
+  contributors:
+    - name: Anish Kumar
+      link: https://github.com/syntaxerror247
+  media_author:
+    name: Calinou
+    link: https://github.com/Calinou
+  media: touch_long_press.webm
+  poster: touch_long_press_poster.webp
+
+ignore_joypads_unfocused_window:
+  title: Ignore joypads on unfocused window by default for new projects
+  subtitle:
+  writer:
+  text: |
+
+    Unlike keyboard and mouse inputs, gamepad inputs are also sent to unfocused windows by all desktop operating systems. While this is useful for certain advanced scenarios, this can lead to accidental inputs being performed while the project is running in the background.
+
+    Projects created in Godot 4.8 now disable unfocused gamepad input by default. This can be enabled using the **Input Devices > Joypads > Ignore Joypad on Unfocused Application** project setting if desired.
+
+  read_more: https://github.com/godotengine/godot/pull/120399
+  contributors:
+    - name: Nintorch
+      link: https://github.com/Nintorch
+
+input_get_device_orientation:
+  title: Add `Input.get_device_orientation()` returning hardware-fused quaternion
+  subtitle:
+  writer:
+  text: |
+
+    Godot supports reading the accelerometer and gyroscope on a mobile device, which can be used to implement motion controls in games. However, raw IMU data can drift over time due to sensor imprecision.
+
+    Mobile operating systems are able to perform sensor fusion to better estimate the device’s orientation in the real world, using data from both the accelerometer and gyroscope.
+
+    <span class="note">**Note:** This feature is disabled by default on Android as it impacts battery life. It can be enabled with the **Input Devices > Sensors > Enable Device Orientation** project setting.</span>
+
+  read_more: https://github.com/godotengine/godot/pull/119142
+  contributors:
+    - name: 睡uda觉
+      link: https://github.com/lxdua
+
+gyro_auto_calibration:
+  title: Add support for gamepad gyro auto-calibration
+  subtitle: Twists and turns are for your gameplay, not for your controller setup
+  writer: Calinou
+  text: |
+
+    Godot has supported [controller gyro input](https://docs.godotengine.org/en/stable/tutorials/inputs/controller_features.html#gyroscope) since 4.7. On supported controllers, this can be used to let the player perform actions such as aiming a weapon by tilting their controller. For certain game types, this can be an efficient alternative to traditional stick controls. However, controller gyroscopes require calibration to work correctly. Until now, this had to be performed manually, with the player holding the controller still for a few seconds.
+
+    Now, calibration is now automatically performed by default. This provides a much more seamless player experience out of the box. This can be disabled using the `Input.set_joy_motion_sensors_auto_calibration_enabled()` method if manual calibration is preferred.
+
+  read_more: https://github.com/godotengine/godot/pull/121487
+  contributors:
+    - name: Bmolyneaux
+      link: https://github.com/bmolyneaux
+
+# Internationalization
+
+pseudolocalization:
+  title: Add pseudolocalization preview to the editor
+  subtitle:
+  writer: Calinou, KoBeWi
+  text: |
+    Godot 4.5 added a translation preview to the editor, allowing you to preview scenes in one of your project’s supported languages. In Godot 4.8, this feature goes one step further and now you can also preview the scenes using [*pseudolocalization*](https://docs.godotengine.org/en/stable/tutorials/i18n/pseudolocalization.html). This is a feature that replaces localizable strings with easily noticeable placeholders that take more space by design. Now you can easily spot strings that are not marked for translation, or that cause the UI to break when made longer than the original language’s string. It’s especially useful when you plan to localize your project, but don’t have any translations yet. The pseudolocalization gives a rough idea if the scenes are ready for localization, i.e. the text supports non-Latin characters and there is enough space for longer words.
+  read_more: https://github.com/godotengine/godot/pull/119443
+  contributors:
+    - name: Tomasz Chabora
+      link: https://github.com/KoBeWi
+  media: pseudolocalization_editor_preview.webm
+  poster: pseudolocalization_editor_preview_poster.webp
+  media_author:
+    name: Tomasz Chabora
+    link: https://github.com/KoBeWi
+
+# Physics
+
+physics_non_allocating_methods_performance_comparison:
+  title: "PhysicsDirectSpaceState2D/3D: Add non-allocating query methods"
+  subtitle:
+  writer: Calinou
+  text: |
+
+    Previously, to perform a physics query without creating a node, you used one of the methods in the PhysicsDirectSpaceState2D/3D class such as `intersect_ray()`. These methods return Dictionaries or Arrays, which are relatively slow to create.
+
+    The older methods are still available, but are supplemented by new methods that return instances of dedicated classes. This improves type safety and autocompletion support.
+
+    On top of that, this provides a significant performance boost when frequently performing physics queries such as raycasts; in some scenarios, a speedup of over 10× compared to the previous methods.
+
+  read_more: https://github.com/godotengine/godot/pull/113970
+  contributors:
+    - name: Aterray
+      link: https://github.com/aterray
+  media: physics_non_allocating_methods_performance_comparison.webp
+  media_author:
+    name: Calinou
+    link: https://github.com/Calinou
+
+get_velocity_at_position:
+  title: Add` get_velocity_at_(local)_position()` to RigidBody2D and RigidBody3D
+  subtitle:
+  writer: 
+  text: |
+
+    When implementing advanced rigid body mechanics that need to apply custom forces (e.g., in relation to other rigid bodies), you may need to calculate the velocity of a body at a given point. This could be done manually, but it was non-trivial to figure out, especially when a custom center of mass was used.
+    The new get_velocity_at_position() and get_velocity_at_local_position() methods provide an easy way to compute this value in global and local space respectively. This can make implementing some complex game mechanics significantly easier.
+
+  read_more: https://github.com/godotengine/godot/pull/121142
+  contributors:
+    - name: Edward Chan
+      link: https://github.com/EdwardChanCH
+
+# Rendering
+
+update_atlases:
+  title: Add a function to update Atlases (such as DecalAtlas) with changes to individual textures
+  subtitle: Decals have never been more animated
+  writer: Calinou
+  text: |
+
+    Decals and light projectors rely on a texture atlas to perform their drawing. This atlas needs to be kept up-to-date with texture additions and changes to ensure correct rendering. However, until now, decals and light projectors were not compatible with DrawableTexture resources.
+
+    This is now supported in a transparent manner; there is no manual work required to benefit from this change. This opens the door to more advanced visual effects relying on DrawableTexture, without the full overhead of a custom Viewport.
+
+  read_more: https://github.com/godotengine/godot/pull/115653
+  contributors:
+    - name: Colin O'Rourke
+      link: https://github.com/ColinSORourke
+  media_author:
+    name: Mert Kasar
+    link: https://github.com/mertkasar
+  media: decal_light_projector_atlas_update.webm
+  poster: decal_light_projector_atlas_update_poster.webp
+
+multi_layer_camera:
+  title: Implement multi-layer projection camera
+  subtitle: Opening the portal to new visual possibilities
+  experimental: true
+  writer: Calinou
+  text: |
+
+    For XR projects, there is now *experimental* support for custom camera projections. Not all effects are supported yet.
+
+    This paves the way for supporting custom camera projections, allowing effects such as portals and mirrors to be created, as well as smooth transitions between perspective and orthographic cameras.
+
+  read_more: https://github.com/godotengine/godot/pull/116424
+  contributors:
+    - name: Bastiaan Olij
+      link: https://github.com/BastiaanOlij
+
+directional_specular_light:
+  title: Add directional lightmap specular light
+  subtitle: Oooh, shiny!
+  writer: Calinou
+  text: |
+
+    When baking lightmaps, you could already optionally bake directional information as well. This is used to make normal mapping effective on baked lighting, both for direct and indirect light sources (including emissive materials). However, specular information was lost, which made scenes look flat, especially when using lights with the **Static** global illumination mode. 
+
+    By increasing the **Specular Intensity** property in the LightmapGI node, you can now enable an approximation of specular lighting which is inferred from directional information. This feature is supported in all renderers.
+
+  read_more: https://github.com/godotengine/godot/pull/109737
+  contributors:
+    - name: Juan Manuel
+      link: https://github.com/jcostello
+  compare:
+    before_image: directional_specular_light_before.webp
+    after_image: directional_specular_light_after.webp
+    before_text: Before
+    after_text: After
+  media_author:
+    name: Passivestar
+    link: https://github.com/passivestar
+
+screen_space_contact_shadows:
+  title: Add screen space contact shadows for directional lights
+  subtitle: Make your worlds look more grounded
+  writer: Calinou
+  text: |
+
+    When using shadow mapping, there is a limit as to how small objects can be until they can no longer cast visible shadows. Increasing the shadow map resolution can improve this, but it has a large performance cost.
+
+    The new screen-space contact shadows can be enabled to make small objects look more grounded in scenes with directional lights. This is particularly effective for foliage, debris, and other objects that are traditionally excluded from shadow mapping for performance reasons. This also improves contact hardening for larger objects by ensuring the shadow is drawn all the way to the object casting it.
+
+  read_more: https://github.com/godotengine/godot/pull/118045
+  contributors:
+    - name: Rudolph Bester
+      link: https://github.com/Rudolph-B
+  compare:
+    before_image: screen_space_contact_shadows_before.webp
+    after_image: screen_space_contact_shadows_after.webp
+    before_text: Before
+    after_text: After
+  media_author:
+    name: Rudolph Bester
+    link: https://github.com/Rudolph-B
+
+multibounce_ao:
+  title: Implement multi-bounce ambient occlusion approximation
+  subtitle: Color in every crevice
+  writer: Calinou
+  text: |
+
+    Ambient occlusion aims to simulate how light has a harder time reaching corners and crevices. Most of the time, this is implemented as a uniform effect regardless of material color, which can lead to an overly dark and washed out look.
+
+    In the Forward+ renderer, there is now support for simulating light bouncing during this ambient occlusion process, in a way similar to global illumination. This means that on brighter and more colorful materials, ambient occlusion will take on a more realistic appearance.
+
+    This is enabled by default in newly created projects, as it only has a small performance cost. In existing projects, it can be enabled with the **Rendering > Lights and Shadows > Multi Bounce Occlusion > Enabled** project setting.
+
+  read_more: https://github.com/godotengine/godot/pull/115426
+  contributors:
+    - name: Kenzie
+      link: https://github.com/KenzieMac130
+  compare:
+    before_image: multibounce_ao_before.webp
+    after_image: multibounce_ao_after.webp
+    before_text: Before
+    after_text: After
+  media_author:
+    name: Kenzie
+    link: https://github.com/KenzieMac130
+
+gdshader_bool_implicit_conversion:
+  title: "GDShader: Add implicit conversion of bool constants to float, int, and uint"
+  subtitle:
+  writer: Calinou
+  text: |
+
+    The GLSL shading language standard allows implicitly converting boolean types to numeric types such as `float`, `int`, and `uint`. For example, the expression `vec3(true)` is converted to `vec3(1.0)`, and `ivec2(false, true)` is converted to `ivec2(0, 1)`.
+
+    Godot’s own shader language did not support this and emitted an error instead. This is now supported like in GLSL, which makes converting shaders from GLSL to the Godot shader language easier.
+
+  read_more: https://github.com/godotengine/godot/pull/120715
+  contributors:
+    - name: Jvron
+      link: https://github.com/jvron
+
+ASTC:
+  title: Add support for ASTC 6x6 and high quality compression profiles
+  subtitle:
+  writer: Calinou
+  text: |
+
+    Mobile projects have had access to <abbr title="Adaptive Scalable Texture Compression">ASTC</abbr> texture compression for a long time, but there was only support for high quality (4x4) and low-quality (8x8) formats. For some textures, the quality degradation from using the 8x8 format can be too noticeable, yet the high-quality 4x4 format can be too large in size.
+
+    By providing support for an intermediate quality setting (6x6) as well as a heuristic to automatically choose a quality level depending on the source image’s pixel format, this change provides more efficient texture compression out of the box for mobile projects, resulting in smaller file sizes and lower memory usage.
+
+  read_more: https://github.com/godotengine/godot/pull/115003
+  contributors:
+    - name: Darío
+      link: https://github.com/DarioSamo
+
+shader_float_constant:
+  title: Make shader compiler float constant formatting deterministic
+  subtitle: Math is math!
+  writer: Calinou
+  text: |
+
+    For historical reasons, floating-point numbers are often serialized differently across platforms and compilers, which can cause issues when determinism is expected. For example, when creating a shader cache from a desktop machine for a different platform, the shader hashes will no longer match, which leads to the cache entry not being recognized on the target platform.
+
+    Godot now uses a deterministic approach to handle floating-point numbers in the shader compiler. This ensures caching works as expected when building a shader cache across platforms with the [shader baker](https://docs.godotengine.org/en/4.8/tutorials/performance/pipeline_compilations.html#shader-baker).
+
+  read_more: https://github.com/godotengine/godot/pull/120968
+  contributors:
+    - name: André Ewald
+      link: https://github.com/insanepure
+
+non_volumetric_world_environment:
+  title: Use non-volumetric fog in WorldEnvironment sky reflections
+  subtitle:
+  writer: Calinou
+  text: |
+
+    Until now, non-volumetric fog only affected reflection probes. This could lead to a very different appearance between reflections within probes and reflections outside of probes.
+
+    Non-volumetric fog now affects sky reflections, which ensures objects reflect the sky in a plausible manner.
+
+  read_more: https://github.com/godotengine/godot/pull/107958
+  contributors:
+    - name: Kaleb Reid
+      link: https://github.com/Kaleb-Reid
+
+decal_support_compatibility:
+  title: Add decal support to Compatibility renderer
+  subtitle:
+  writer: Calinou
+  text: |
+
+    The Compatibility renderer now supports Decal node rendering with the same feature set as the Forward+ and Mobile renderers (albeit with [more limited decal counts](https://docs.godotengine.org/en/4.8/tutorials/3d/using_decals.html#limitations)). This finally provides a way to render decals on the Web platform.
+
+  read_more: https://github.com/godotengine/godot/pull/118070
+  contributors:
+    - name: Bastiaan Olij
+      link: https://github.com/BastiaanOlij
+
+# XR
+
+vision_os_xr_module:
+  title: visionOS XR module
+  subtitle: Realize your visions
+  writer: 
+  text: |
+
+    Godot already supported the ability to create flat panel apps for visionOS on Apple Vision Pro.
+    With 4.8, you can now make native visionOS XR apps as well.
+    This includes support for hand-tracking, PSVR2 controllers, pinch interactions with eye gaze, and much more.
+
+  read_more: https://godotengine.org/article/godot-apple-vision-pro/
+  contributors:
+    - name: Ricardo Sanchez-Saez
+      link: https://github.com/rsanchezsaez
+    - name: Stuart Carnie
+      link: https://github.com/stuartcarnie
+    - name: Olivier Pinon
+      link: https://github.com/oPinon
+    - name: Huisedenanhai
+      link: https://github.com/huisedenanhai
+  media_author:
+    name: Bastiaan Olij
+    link: https://github.com/BastiaanOlij
+  media: vision_os_xr_module.webm
+  poster: vision_os_xr_module_poster.webp
+
+xreal_aura_support:
+  title: XREAL Aura support
+  subtitle: Get real
+  writer:
+  text: |
+
+    Godot 4.8 remains one of the leading XR engines in the industry with out-of-the-gate support for the newly-released XREAL Aura device.
+
+    This includes engine support and new APIs to build panel and spatial apps and games for XREAL Aura. 
+    Updates to the Godot XR editor support building, developing, and deploying apps and games directly on the XREAL Aura device.
+
+  read_more: https://godotengine.org/article/godot-xreal-aura-launch/
+  contributors:
+    - name: Bastiaan Olij
+      link: https://github.com/BastiaanOlij
+  media: openxr_spatial_container.webm
+  poster: openxr_spatial_container_poster.webp
+  media_author:
+    name: Blender Studio
+    link: https://studio.blender.org/
+
+webxr_support:
+  title: WebXR is now supported on Android XR, Pico, and Apple Vision Pro
+  subtitle:
+  writer:
+  text: |
+
+    In the transition from Godot 3 to 4, we lost support for WebXR on a number of platforms. This was because Godot 4 required multiview in order to render in stereo for XR devices, and, unfortunately, it isn't supported on all WebXR-capable web browsers. In Godot 4.8, there is now a fallback for when multiview isn't supported, which finally brings back support for all platforms, including Google Cardboard, Android XR, Pico, and Apple Vision Pro!
+
+  read_more: https://github.com/godotengine/godot/pull/123642
+  contributors:
+    - name: David Snopek
+      link: https://github.com/dsnopek
+
+xr_camera_changes:
+  title: XR Camera changes
+  subtitle:
+  writer:
+  text: |
+
+    Foveated inset rendering is a method of foveated rendering where the focal point is rendered separately to the peripheral image, creating a high detail image where the user is looking while saving on rendering costs for objects outside of the user's focus. This will lead to better results than the traditional Fragment Density Map approach when combined with eye tracking.
+
+    Godot 4.8 sees a number of changes for the XR camera and related rendering implementation that enables functionality like foveated inset rendering.
+
+    **Warning:** This change exposes the importance of having the correct camera set as current. If you have both a normal Camera3D node and XRCamera3D node but have the incorrect camera as current, this will result in rendering issues.
+
+  read_more: https://github.com/godotengine/godot/pull/116424
+  contributors:
+    - name: Bastiaan Olij
+      link: https://github.com/BastiaanOlij
+
+# Accessibility
+
+android_accesskit:
+  title: Add AccessKit screen reader support to Android and iOS
+  subtitle: Make your mobile experiences even more accessible
+  writer:
+  text: |
+    Accessibility is a key focus in Godot. In recent releases, we’ve added support for assistive technologies such as screen readers on desktop platforms. In Godot 4.8, screen reader support comes to Android and iOS as well.
+  read_more: https://github.com/godotengine/godot/pull/117785
+  contributors:
+    - name: Ben Humphries
+      link: https://github.com/iMacHumphries
+  media_audio: true
+  media: android_accesskit.webm
+  poster: android_accesskit_poster.webp
+  media_author:
+    name: Ben Humphries
+    link: https://github.com/iMacHumphries
+
+# Platforms
+
+# Android
+
+android_archive:
+  title: Export project as an Android Archive (AAR)
+  subtitle:
+  writer:
+  text: |
+    Godot projects can now be exported as an Android library using the Android Archive (AAR) format, which allows them to be easily embedded and reused within other Android apps.
+  read_more: https://docs.godotengine.org/en/4.8/tutorials/platform/android/embedding_in_android_projects.html
+  contributors:
+    - name: Fredia Huya-Kouadio
+      link: https://github.com/m4gr3d
+
+improve_touch_support:
+  title: Improve touch support
+  subtitle:
+  writer:
+  text: |
+
+    To improve the Android editor user experience, and expand the UI capabilities available to developers targeting touch devices, the Android team took it upon itself to improve touch support across the board.
+    This starts with improved touch support for the TextEdit, CodeEdit, ScrollContainer, TabBar, MenuBar, and PopupMenu nodes.
+
+    This means a more natural and intuitive touch experience, with features like text selection handles in the script editor, touch drag scrolling, and the ability to long-press and drag tabs.
+
+  read_more: https://github.com/godotengine/godot/pull/119706
+  contributors:
+    - name: Anish Kumar
+      link: https://github.com/syntaxerror247
+    - name: Fredia Huya-Kouadio
+      link: https://github.com/m4gr3d
+  media: text_edit_touch_support.webp
+
+better_screen_sizes_support:
+  title: Better support for different screen sizes and orientations
+  subtitle:
+  writer:
+  text: |
+
+    Work on improving the Android editor continues, with a focus on making the interface more adaptable to different screen sizes and orientations.
+
+    Godot 4.8 brings support for portrait orientation to several parts of the Android editor including the Project Manager, and all of the Main Screens when Distraction Free Mode is enabled.
+
+    To improve the text editing experience in portrait mode, the editor now resizes to account for the virtual keyboard, keeping the TouchActionsPanel accessible while typing and the focused node visible. Additionally, a new Tab key has been added to the panel for convenience.
+
+  read_more: https://github.com/godotengine/godot/pull/121387
+  contributors:
+    - name: Anish Kumar
+      link: https://github.com/syntaxerror247
+
+# Apple
+
+spm_support:
+  title: Add SPM support for Apple Embedded plugins (.gdip)
+  subtitle:
+  writer:
+  text: |
+
+    Apple Embedded plugins allow iOS and visionOS to make use of system features not provided by Godot out of the box, or integrate with third-party SDKs. Previously, when these plugins needed to rely on external libraries, they had to modify the generated Xcode project after it was exported.
+
+    It is now possible to declare [Swift Package Manager](https://docs.swift.org/latest/documentation/packagemanagerdocs/) dependencies with exact version pinning directly in a `.gdip` file. This dependency information is directly transferred to the generated Xcode project, and [one-click deploy](https://docs.godotengine.org/en/stable/tutorials/export/one-click_deploy.html) is fully supported. On top of that, libraries used by plugins no longer need to be included in the repository, which reduces version control file sizes and update churn.
+
+  read_more: https://github.com/godotengine/godot/pull/116939
+  contributors:
+    - name: Gustavo Maciel
+      link: https://github.com/gumaciel
+
+core_audio_sleep:
+  title: Allow CoreAudio to sleep and avoid busy work when idling
+  subtitle:
+  writer:
+  text: |
+
+    CoreAudio is the audio interface used by Apple platforms, which Godot uses to handle audio output and input. In the previous implementation, Godot kept processing and sending audio data to CoreAudio even when no audio had been playing for long periods of time.
+
+    Godot now puts CoreAudio to sleep when no audio has played for more than a few seconds. On macOS, iOS, and visionOS, this significantly reduces editor CPU utilization when idle. On top of that, since CoreAudio is no longer constantly kept active, macOS now allows the computer to go to sleep when idle. This development is especially important for [applications](https://docs.godotengine.org/en/4.8/tutorials/ui/creating_applications.html) to improve battery life on mobile devices.
+
+  read_more: https://github.com/godotengine/godot/pull/117162
+  contributors:
+    - name: Miguel de Icaza
+      link: https://github.com/migueldeicaza
+
+# Web
+
+web_editor_debugger:
+  title: Implement Web Editor debugger via MessagePort
+  subtitle: You don't have to be a spider to catch bugs on the web
+  writer:
+  text: |
+
+    Did you know [the Godot editor can run in a web browser](https://editor.godotengine.org)? A web version of the Godot editor has been available for a few years now, but not all functionality is implemented yet. One notable omission until now was the lack of editor debugger protocol support, which the editor uses to communicate with the running project.
+
+    By implementing this protocol, the web editor now supports profiling, live scene editing, the remote scene tree, and performance monitors. This brings the web editor closer to feature parity with the native desktop and Android editors. GDScript debugging is not implemented yet, but is planned in a future release.
+
+  read_more: https://github.com/godotengine/godot/pull/123327
+  contributors:
+    - name: Fabio Alessandrelli
+      link: https://github.com/Faless
+  media: web_editor_debugger.webm
+  poster: web_editor_debugger_poster.webp
+  media_author:
+    name: Calinou
+    link: https://github.com/Calinou
+
+web_audio_driver:
+  title: Various fixes to the Sample audio driver
+  subtitle: Your web games have never sounded better
+  writer:
+  text: |
+
+    Godot’s Web export uses sample-based playback by default, which in turn uses the browser’s [Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API). This bypasses the need to go through Godot’s audio server to achieve lower latency, even when threads are disabled in the Web export options.
+
+    Several fixes have been done to sample-based playback to make it more robust, particularly when looping audio is involved, or when using compressed audio formats (MP3 and Ogg Vorbis).
+
+  read_more: https://github.com/godotengine/godot/pull/123996
+  contributors:
+    - name: Fabio Alessandrelli
+      link: https://github.com/Faless
+  media_author:
+    name: Calinou
+    link: https://github.com/Calinou
+
+# Windows
+
+desktop_toast_notifications:
+  title: Implement support for desktop toast notifications
+  subtitle: A toast to notifying users!
+  writer:
+  text: |
+
+    Desktop notifications can be an important part of some games, especially multiplayer ones. Additionally, [applications made with Godot](https://godotengine.org/showcase/#:~:text=Apps%20%26%20Tools) can make use of notifications to inform the user that a long-running task is complete. Until now, Godot was only able to send notifications on macOS (and on Linux through the `notify-send` command).
+
+    Godot now natively supports sending desktop notifications on Windows, including with custom icons and actions when pressing or dismissing the notification.
+
+  read_more: https://github.com/godotengine/godot/pull/121711
+  contributors:
+    - name: bruvzg
+      link: https://github.com/bruvzg
+  media: desktop_toast_notifications.webp
+  media_author:
+    name: Calinou
+    link: https://github.com/Calinou
+
+mouse_high_polling_rate:
+  title: Fix performance issues when moving the mouse with high polling rate on Windows
+  subtitle: Zip around without slowing down
+  writer:
+  text: |
+
+    Mice with very high polling rates (2,000 Hz or above) are becoming increasingly common among Windows users. The main benefit is on high refresh rate monitors, as it reduces the polling rate jitter relative to the display refresh, leading to more consistent inputs. However, due to legacy behavior present in Windows, severe performance issues could occur when moving the mouse quickly, especially in non-captured mouse modes.
+
+    By improving how mouse input is handled in all mouse modes, this performance issue is now completely resolved, even with mice polling at 8,000 Hz. For certain advanced use cases (such as intercepting OS input events with custom C# code), this new implementation may cause conflicts, so it can be disabled using the **Input Devices > Compatibility > Windows > Disable Raw Event Bulk Processing** project setting. Be sure to read the [detailed writeup](https://godotengine.org/article/fixing-high-polling-rate-mice-on-windows/) on resolving this issue!
+
+  read_more: https://github.com/godotengine/godot/pull/109639
+  contributors:
+    - name: Hugo Locurcio
+      link: https://github.com/Calinou
+
+
+# .NET
+
+net_upgrade:
+  title: "Upgrade packages and minimum TFM required to .NET 10.0"
+  subtitle:
+  writer:
+  text: |
+
+    Godot 4.7 used .NET 8.0 as a baseline, which featured support for C# 12.0. This version went end-of-life in November 2026.
+
+    To ensure C# remains on a .NET version supported by Microsoft, Godot now requires .NET 10. This enables full support for the language features found in [C# 13.0](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-13) as well as [C# 14.0](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-14). If using Visual Studio to edit C# projects, you must upgrade to Visual Studio 2026, as Visual Studio 2022 only supports up to .NET 9.
+
+  read_more: https://github.com/godotengine/godot/pull/123738
+  contributors:
+    - name: Raul Santos
+      link: https://github.com/raulsntos
+
+optimize_interop_c++_c#:
+  title: Optimize interoperability calls between C++ and C#
+  subtitle:
+  writer:
+  text: |
+
+    Crossing the boundary between native C++ engine code and C# managed code is a frequent operation in C# scripts, such as during virtual method callbacks, signals, and property access. Reducing overhead on these transitions or removing interop altogether when possible helps keep hot paths responsive without requiring changes to how you write scripts.
+
+    Memory alignment information for `Array`, `Vector`, and `String` is now passed once at startup and cached in C#, allowing size calculations to run locally without repeated interop calls. And when interop can’t be avoided, Godot now uses `delegate*` function pointers and hash map lookups to speed up C++ to .NET calls. Projects that make frequent calls across the managed/native boundary should see lower call overhead.
+
+  read_more: https://github.com/godotengine/godot/pull/116300
+  contributors:
+    - name: neikeq
+      link: https://github.com/neikeq
+    - name: shana
+      link: https://github.com/shana
+
+optimize_godotsharp:
+  title: Enable `Optimize` for GodotSharp Debug builds
+  subtitle:
+  writer:
+  text: |
+
+    When running a project in the editor, Godot loads Debug builds of its managed assemblies (`GodotSharp`, `GodotSharpEditor`, and `GodotPlugins`). Without compiler optimizations enabled on these assemblies, running from the editor can feel slower and less representative of exported builds.
+
+    Compiler optimizations are now enabled for `GodotSharp`, `GodotSharpEditor`, and `GodotPlugins` in Debug builds, which helps improve performance during editor playtesting.
+
+  read_more: https://github.com/godotengine/godot/pull/124391
+  contributors:
+    - name: Matt Parker
+      link: https://github.com/MattParkerDev
+
+ignore_member_attribute:
+  title: New `[IgnoreMember]` attribute to exclude C# members from Godot
+  subtitle:
+  writer:
+  text: |
+
+    Godot's C# source generators and reflection bindings inspect members on Godot types to expose them to the engine, editor, and marshaling layer. In some cases, you may have properties, methods, or fields on a class that should stay strictly on the C# side and never be exposed to Godot.
+
+    The new `[IgnoreMember]` attribute lets you explicitly exclude members from Godot's generated bindings. This gives you finer control over what Godot sees and serializes on your C# types.
+
+  read_more: https://github.com/godotengine/godot/pull/119746
+  contributors:
+    - name: Kkjinping
+      link: https://github.com/kkjinping
+
+# GDScript
+
+language_shutdown_crash:
+  title: Make language shutdown more crash resilient
+  subtitle:
+  writer:
+  text: |
+
+    Godot aims to exit as cleanly as possible when requested by the user, either by pressing the X button in the window corner, or by calling `get_tree().quit()`. However, for a game engine as fully-fledged as Godot, this can be less trivial than it sounds. During the teardown process, some resources may not be freed and cause leaks, or may be freed too early and cause a crash if another part of the engine tries to access it.
+
+    Refactors in 4.8 change the GDScript shutdown routines to be performed in multiple passes. This leads to a more reliable shutdown process and resolves many instances of projects crashing on exit.
+
+  read_more: https://github.com/godotengine/godot/pull/120976
+  contributors:
+    - name: HolonProduction
+      link: https://github.com/HolonProduction
+
+gdscript_disallow_strings_comments:
+  title: "Disallow strings as comments"
+  subtitle:
+  writer:
+  text: |
+
+    GDScript features support for single-line comments using the `#` character, but there is no dedicated syntax for multi-line comments. Some projects use the triple quote syntax as a way to achieve multi-line comments (`"""..."""`), but this actually creates a multi-line string. These strings are not considered actual comments by GDScript, which means they are not stripped from exported projects by the tokenization process. These strings also have to be evaluated at runtime, which can have a performance cost in tight loops.
+
+    Using a string as a comment will now result in a “standalone expression” warning. This is not an error to avoid breaking compatibility with existing projects. The warning can be disabled with the **Debug > GDScript > Warnings > Standalone Expression** project setting.
+
+  read_more: https://github.com/godotengine/godot/pull/121833
+  contributors:
+    - name: HolonProduction
+      link: https://github.com/HolonProduction
+
+underline_gdscript_warnings:
+  title: Underline GDScript warnings and errors in editor
+  subtitle: Here's your warning, warnings. Warnings and errors won't squiggle out of this one
+  writer:
+  text: |
+
+    A key part of the scripting experience is resolving errors and warnings. Until now, Godot displayed a red or yellow background highlight on lines that contained at least one error or warning. This was functional, but it did not indicate exactly where issues were located, and did not distinguish between one and several issues on a single line.
+
+    Godot now highlights more errors and warnings in the script editor accurately, with wavy underlines below every instance of an issue. This makes it easier to pinpoint the exact location of an issue in a script, including scenarios where there are multiple problems on the same line. Also, hovering the underlined section with the mouse now shows a tooltip with the error/warning message.
+
+  read_more: https://github.com/godotengine/godot/pull/119588
+  contributors:
+    - name: Malcolm Anderson
+      link: https://github.com/Meorge
+  media_author:
+    name: Calinou
+    link: https://github.com/Calinou
+
+# Example
+
+empty_card:
+  title:
+  subtitle:
+  writer:
+  text: |
+    Text Content
+  read_more:
+  contributors:
+    - name: Author Name
+      link: /
+  media: media.webp

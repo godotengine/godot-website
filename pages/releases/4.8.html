@@ -1,0 +1,599 @@
+---
+regenerate: true
+permalink: /releases/4.8/index.html
+title: "Godot&nbsp;4.8 Release"
+tagline: "Putting all the pieces together!"
+meta:
+    title: "Godot&nbsp;4.8, Putting all the pieces together."
+    description: "Like any good jigsaw, the excitement of sharing Godot 4.8 is both in relishing the finished product as well as the joy of assembling the puzzle. With the newest release, the Godot community came together to envision the picture of 4.8, identifying the edge pieces and fitting them together into yet another exciting feature-packed release."
+version: "4.8"
+
+todo_for_authors_list: >
+  1. Go to https://godotengine.github.io/godot-interactive-changelog/#4.5
+  2. Click on _N contributors_
+  3. Execute this script in the console:
+  ```javascript
+  await (async function () {
+    const nextFrame = () => {
+      return new Promise((resolve, _) => {
+        requestAnimationFrame(() => resolve());
+      });
+    };
+    const authors = [];
+    const changesList = document.querySelector("entry-component").shadowRoot.querySelector("gr-changes-list").shadowRoot;
+    for (const author of changesList.querySelectorAll("gr-author-item")) {
+      const shadowRoot = author.shadowRoot;
+      const showMore = shadowRoot.querySelector(".item-changes-more");
+      if (showMore != null) {
+        showMore.click();
+        await nextFrame();
+      }
+
+      const commits = Array.from(shadowRoot.querySelectorAll(".item-changes-list"))[0].querySelectorAll("li");
+      const prs = Array.from(shadowRoot.querySelectorAll(".item-changes-list"))[1].querySelectorAll("li");
+
+       authors.push({
+        handle: shadowRoot.querySelector(".item-title-name").textContent,
+        commits: commits.length,
+        prs: prs.length
+      });
+    }
+
+    return authors
+        .filter((author) => author.handle !== "ghost")
+        .toSorted((a, b) => a.handle.localeCompare(b.handle, "en", { ignorePunctuation: true }))
+        .map((author) => `${author.handle},${author.commits},${author.prs}`)
+        .join("|");
+  })().catch((err) => console.error(err));
+  ```
+authors_list: "014-code,2,2|1641585051,1,1|1mpr00ve,2,2|aaronfranke,47,46|aaronjyoder,1,1|absommer,1,1|adamscott,1,1|AdriaandeJongh,1,1|AdrienUfferte,1,1|AegisTTN,15,15|AeioMuch,2,2|a-johnston,2,2|ajreckof,5,3|Akananas,1,1|akien-mga,38,35|Akosmo,7,7|ALiwoto,2,2|allenwp,4,4|almic,1,1|amenhany,1,1|AndyMakesGames,1,1|andyprice,1,1|Ansraer,3,3|apples,1,1|ArdaE,0,1|Arecher,2,2|Argyraspides,1,1|arkology,3,3|Armynator,2,2|Arnklit,10,10|arthurljones,1,1|ArthurPKFX,1,1|aterray,2,2|AThousandShips,16,16|AtomicAntt,1,1|aurpine,13,13|AxelStrem,1,1|b-28282,3,3|BaconEggsRL,1,1|BastiaanOlij,12,12|Beliar83,1,1|benioriginal,2,2|BenLubar,1,1|BigFriendlyGeek42,3,3|billuo,1,1|bjorn,2,2|Black-dawg,1,1|bluebirdsan,1,1|BlueCube3310,24,24|blueskythlikesclouds,36,36|bmolyneaux,1,1|bodhisilberling,1,1|BoraYalcinn,2,2|boycher,3,3|Brogolem35,2,2|Bromeon,3,3|BrotherShort,11,11|bruvzg,139,139|brycehutchings,2,2|buresu,1,1|calbebop,1,1|Calinou,61,59|CantyCanadian,1,1|CarrotOfPower,4,4|catboomer1105,1,1|Cautami,1,1|Cboyd97,1,1|CCranney,2,2|cengiz-pz,1,1|cesarizu,1,1|Chaganti-Reddy,1,1|Changryy,1,1|Chaosus,6,6|ChibiDenDen,1,1|chocola-mint,2,2|chokomancarr,0,1|Christakou,1,1|Chubercik,13,13|ckrb63,2,2|clayjohn,13,12|CodeForBeauty,1,1|ColinSORourke,2,3|cpl-s-matsuyama,2,2|crioto,1,1|Critsium-xy,1,1|csotog98,1,1|Cykyrios,8,8|D4r3NPo,1,1|dagarsar,2,2|daleblackwood,1,1|dalelightning,0,1|dalexeev,11,11|DanielKinsman,6,6|DarioSamo,1,1|DaveTheEggman,1,1|Daylily-Zeleen,1,1|dcvz,5,5|DeeJayLSP,14,14|DeltachangeOG,2,2|deralmas,5,4|detomon,1,1|DexterFstone,12,12|dhoverb,0,2|di404,1,1|dillona,1,1|diomonogatari,1,1|distmed,2,2|donavank,1,1|DrummerB,1,1|dsnopek,22,22|dualfroz,1,1|dugramen,1,1|dukeman74,0,1|EdwardChanCH,11,11|egiray,1,1|Ehwhat,1,1|ELginas,4,4|EMBYRDEV,1,1|enderprism,1,1|eth0net,1,1|EtiTheSpirit,1,1|exaltedo2,1,1|Faless,23,21|FatalBulletHit,1,1|Finishxx,1,1|FishermanWWK,1,1|Fluxx7,1,1|fryingpanjoe,1,1|gabcont,2,1|GabCoolDude,2,3|GameBeastProductions,1,1|gelvinp,1,1|Geometror,4,4|GeordieTomo,1,1|GerardGascon,1,1|GiacomoPope,2,2|Giganzo,8,8|gikari,1,1|gilzoide,1,1|gnat,1,1|goatchurchprime,1,1|Goldenlion5648,4,4|Grublady,1,1|gumaciel,2,2|GustJc,3,3|h1v9,1,1|hackenshaw,1,1|hayahane,1,1|Hayathorium,1,1|hepta-gon,0,2|Hilderin,1,1|hogoww,2,2|HolonProduction,77,74|huanxiangxingyun,1,1|huisedenanhai,1,1|hukultan,2,2|hypotensor,1,1|iker-sr,1,1|iMacHumphries,1,1|Image-unavailable,4,4|imdongye,1,1|Infiland,3,3|insanepure,1,1|ismailivanov,1,1|ItsJustKoi,1,1|Ivorforce,57,56|jack-klein-5,1,1|jaydensipe,6,6|jcostello,3,3|jdbool,1,1|JekSun97,3,3|JinLeeGG,1,1|jinyangcruise,3,3|jitspoe,1,1|jojjolindquist,2,2|Jordyfel,5,5|Joy-less,2,2|jrouwe,3,3|jspohr,1,1|jvron,1,1|Kaleb-Reid,5,5|Kapparoti,2,2|Kazox61,2,2|Kenneth-Olibrice,1,1|KenzieMac130,1,1|Khalaq04,1,1|kian-g,1,1|kilian-diener,2,2|Kimau,7,7|kisg,1,2|kitbdev,22,22|kkjinping,1,1|kleonc,4,4|Kn1feKillz,1,1|KoBeWi,164,164|Komariarii,4,4|konczg,2,2|korompg,1,1|KosumovicDenis,1,1|KotzaBoss,2,2|KrakenByte,1,1|ky-bean,1,1|lander-vr,1,1|LanzaSchneider,3,3|laomengwa,1,1|lawnjelly,7,7|leandro-benedet-garcia,11,11|LeaoLuciano,1,1|LeavingPython33,2,2|LeeJunC,1,1|Lefrec,1,1|Lielay9,1,1|Linie3,5,5|LinPyae36,1,1|Listwon,1,1|LiveTrower,7,7|lodetrick,1,1|LordDeatHunter,1,1|luiz734,1,1|LukasH77,1,1|luna-y-kim,1,1|lupuchard,1,1|lxdua,1,1|lyuma,1,1|m4gr3d,40,38|m96-chan,1,2|madsbangh,1,1|MajorMcDoom,1,1|MarcinJablonowski,1,1|MarianoGnu,4,4|masonliiu,3,3|mateuseap,1,1|matheusmdx,2,2|MattiaZir,3,3|mattigu,7,7|MattParkerDev,2,2|max-seidel,1,1|mb-bts,2,2|mboultoureau,1,1|Megane-0,0,2|meisekimiu,1,1|Meorge,23,23|mgiuca,1,1|michaelgundlach,1,1|Mickeon,6,6|migueldeicaza,2,2|mihe,14,14|MileyHollenberg,1,1|Minerik007,1,1|Mingxi-Z,1,1|Mister-Ky,1,1|mkh-user,1,1|moonpirates,1,1|mrcdk,4,4|MyleAtaraxia,1,1|Nachi28,1,1|NagyE1,1,1|Naros,2,2|neclor,3,3|neikeq,3,3|Nichgon,1,1|nieboczek,1,1|nikitalita,13,13|nikolay-egorov,2,2|Nintorch,8,8|NoctemCat,11,11|NohbdyAhtall,1,1|NoNormalDev,34,34|norepro,1,1|Nova840,1,1|Oblepikha,2,2|og-mrk,3,3|oPinon,3,4|Orphaeus,1,1|owsu,1,1|oxeron,1,1|partybusiness,1,1|passivestar,2,2|paulloz,2,2|PeacefulPieDev,1,1|penggrin12,1,1|pers-ephone,1,1|pkowal1982,1,1|podulator,1,1|pouleyKetchoupp,1,1|Prawnya,6,6|precup,2,2|prophetl33t,1,1|QbieShay,14,14|quunarc,1,1|radioactivejackal1414,1,1|Rafael-Petry,1,1|RainCmd,1,1|Ratamacue9112,1,1|raulsntos,12,12|rburing,3,3|realkotob,2,2|realybin,1,1|Repiteo,60,55|Rindbee,5,5|rinevard,1,1|Robert-K,1,1|robert-wallis,1,1|robinlacey,1,1|rolandvigh,1,1|romgerman,1,1|RoyBerardo,1,1|rsanchezsaez,9,9|rsubtil,2,2|Rubonnek,1,1|Rudolph-B,3,3|rune-scape,3,3|Ryan-000,3,3|ryevdokimov,2,2|Saguihex,1,1|saierXP,2,2|Samvkes,1,1|SanderVanhove,1,1|ScatteredComet,2,2|scgm0,1,1|schme16,1,1|Schnorg,3,3|senseibobo,1,1|Shaderd00d,2,2|shadow-foss,1,1|shana,3,3|shaobin1991,4,4|SheepYhangCN,1,1|Shepleer,1,1|shiena,1,1|shiva-kar,6,6|Siah-3225,1,1|siliconspecter,3,3|skorpnok,1,1|skyace65,1,1|SleeeepyZhou,1,1|smix8,16,16|snibk,1,1|sockeye-d,2,2|Sparky015,1,1|StarryWorm,16,15|staruwos,1,1|stenja,1,1|stinaaastrom,2,2|stuartcarnie,29,29|suhanemathur,0,1|suhanimathur-star,1,1|sydist,1,1|syntaxerror247,38,36|Synzorasize,11,11|tateorrtot,1,1|tavurth,1,1|tciviero,5,5|tdaven,7,7|The-Cyber-Captain,1,1|TheDying0fLight,20,19|TheKingScott,1,1|theomonnom,0,1|theraot,3,3|theromis,1,1|Thiago-Weiss,1,1|Thought-Weaver,1,1|timothyqiu,1,1|TitanNano,1,1|TokageItLab,14,14|TrueJole,7,7|ttencate,5,5|unit-tick,4,4|uno1982,2,2|Vaibhav-hub123,1,1|vaner-org,12,12|VewDev,3,3|vgc12,1,1|VojtaStruhar,2,2|vorvek,2,2|Voyend,2,2|VSofficial,1,1|WhalesState,1,1|williamdev06,1,1|Withaust,1,1|WoodWood1299,1,1|xczcxczxzcz,3,3|xeemoff,1,1|Xenoparrot,1,1|XenuIsWatching,1,1|xfractalino,1,1|XpolioN2005,1,1|xSStephen,1,1|Yanxiyimengya,1,1|yassienE4,1,1|ydeltastar,1,1|YeldhamDev,122,122|yoyorm,2,2|zacharyhevey-cloud,1,1|zeux,7,7|ziahmad,1,1|zorbathut,1,1|zuedev,1,1|zuranthus,1,1"
+
+draft: false
+---
+{%- assign cache_version = 4 -%}
+{%- assign cache_tag = "cache=v" | append: cache_version -%}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{{page.meta.description}}" />
+
+	<title>{{ page.meta.title }} – Godot Engine</title>
+    <meta name="title" content="{{page.meta.title}}">
+    <meta name="description" content="{{page.meta.description}}">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{page.meta.title}}">
+    <meta property="og:description" content="{{page.meta.description}}">
+    <meta property="og:image" content="{{ site.baseurl }}/storage/releases/{{page.version}}/images/og_image.jpg">
+
+	<meta name="twitter:card" content="summary_large_image">
+	<meta property="twitter:domain" content="godotengine.org">
+
+	<script defer="" data-domain="godotengine.org" src="https://plausible.godot.foundation/js/script.file-downloads.outbound-links.js"></script>
+
+	<link rel="alternate" type="application/rss+xml" title="Godot News" href="/rss.xml">
+	<link rel="alternate" type="application/json" title="Godot News" href="/rss.json">
+	<link rel="alternate" type="application/atom+xml" title="Godot News" href="/atom.xml">
+
+	<link rel="icon" href="/assets/favicon.png" sizes="any">
+	<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+
+	<link rel="me" href="https://mastodon.gamedev.place/@godotengine">
+
+	<link rel="preload" as="font" href="/assets/fonts/Montserrat-Italic-VariableFont_wght.woff2" crossorigin="">
+	<link rel="preload" as="font" href="/assets/fonts/Montserrat-VariableFont_wght.woff2" crossorigin="">
+
+    <link rel="stylesheet" href="/assets/css/header.css" />
+    <link rel="stylesheet" href="/assets/css/transparent-nav.css?3" />
+    <link rel="stylesheet" href="/assets/css/tobii.min.css" />
+
+    <link rel="stylesheet" href="/assets/css/releases/main.css?{{cache_tag}}" />
+</head>
+<body>
+
+    {% assign general = site.data.release_4_8.general %}
+
+    {% if page.draft %}
+        <div id="draft-warning">
+            Important: This is a draft page; its content is not final. Please do not use it in its current form as official documentation for writing texts, creating videos, etc.
+        </div>
+    {% endif %}
+
+    <nav id="toc-nav">
+        <input type="checkbox" name="" id="toc-toggle">
+        <div class="links">
+        </div>
+        <label class="icon" for="toc-toggle">
+            <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2 5L7.99999 11L14 5" stroke-width="2.5"/>
+            </svg>
+        </label>
+    </nav>
+
+    <div id="main-nav">
+        {% include header.html %}
+    </div>
+
+    <section class="hero">
+        <div id="three-container" style="z-index: 0; position: absolute; width: 100%; height: 100%;">
+            <canvas id="three-canvas" style="position: absolute; width: 100%; height: 100%;"></canvas>
+            <div class="loader">
+                <span>loading</span>
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke-width="2" >
+                    <path d="M22 12C22 10.0222 21.4135 8.08879 20.3147 6.4443C19.2159 4.79981 17.6541 3.51808 15.8268 2.7612C13.9996 2.00433 11.9889 1.80629 10.0491 2.19215C8.10929 2.578 6.32746 3.53041 4.92893 4.92893C3.53041 6.32746 2.578 8.10929 2.19215 10.0491C1.80629 11.9889 2.00433 13.9996 2.7612 15.8268C3.51808 17.6541 4.79981 19.2159 6.4443 20.3147C8.08879 21.4135 10.0222 22 12 22" stroke="white" stroke-opacity="0.4"/>
+                    <path d="M12 22C13.3132 22 14.6136 21.7413 15.8268 21.2388C17.0401 20.7362 18.1425 19.9997 19.0711 19.0711C19.9997 18.1425 20.7362 17.0401 21.2388 15.8268C21.7413 14.6136 22 13.3132 22 12" stroke="white"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="header">
+                <h1>{{ page.title }}</h1>
+                <h2>{{ page.tagline }}</h2>
+            </div>
+            <a href="/download/" class="btn blue">Download Godot {{page.version}}</a>
+        </div>
+    </section>
+
+    <div class="preamble">
+        {{general.introduction.text | markdownify}}
+    </div>
+
+    <main class="flex flex-col items-center" style="position: relative;">
+        <div id="migration-card">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" >
+                <path fill-rule="evenodd" d="M15 8A7 7 0 1 1 1 8a7 7 0 0 1 14 0ZM9 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM6.75 8a.75.75 0 0 0 0 1.5h.75v1.75a.75.75 0 0 0 1.5 0v-2.5A.75.75 0 0 0 8.25 8h-1.5Z" clip-rule="evenodd" />
+            </svg>
+            <div>
+                <h3>Migrating to a new version</h3>
+                <p>
+                    Before transitioning your existing projects to Godot {{page.version}}, carefully read through our <a href="https://docs.godotengine.org/en/{{page.version}}/tutorials/migrating/upgrading_to_godot_{{page.version}}.html">migration guide</a> to learn about breaking changes.
+                </p>
+            </div>
+        </div>
+        <div id="donation-card">
+            <div>
+                Godot is made possible by <span class="color">your donations</span>
+            </div>
+            <a href="https://fund.godotengine.org/" class="btn red">Join the Development Fund</a>
+        </div>
+        <section id="section-highlights" class="section-header">
+            <h3 class="title">Highlights</h3>
+        </section>
+        <section class="section-body">
+
+            <!-- Highlights Cards -->
+            {% include_relative _components/card.html name="trail_3d" size="large" %}
+
+            <div class="sub-grid">
+                {% include_relative _components/card.html name="android_sdk_manager" %}
+                {% include_relative _components/card.html name="fuzzy_search" order="reverse" %}
+            </div>
+
+            {% include_relative _components/card.html name="main_screen_docks" size="large" %}
+
+            <div class="sub-grid">
+                {% include_relative _components/card.html name="visual_shader_node_groups" %}
+                {% include_relative _components/card.html name="texture_streaming" order="reverse" %}
+            </div>
+
+            {% include_relative _components/card.html name="openxr_spatial_container" size="medium" order="reverse" %}
+
+            <div class="sub-grid">
+                {% include_relative _components/card.html name="gui_theme_sounds" order="reverse" %}
+                {% include_relative _components/card.html name="symbol_renaming" %}
+            </div>
+
+        </section>
+
+        <section id="section-general" class="section-header">
+            <h3 class="title">General</h3>
+        </section>
+
+        <section class="section-body">
+            <h4 class="sub-section">Core</h4>
+            <!-- Core Cards -->
+
+            {% include_relative _components/card.html name="object_variants_line_break" size="medium" media_align_h="left" %}
+
+            <div class="sub-grid">
+                {% include_relative _components/card.html name="removing_many_child_nodes" %}
+                {% include_relative _components/card.html name="one_main_thread" %}
+            </div>
+
+            <h4 class="sub-section">Documentation</h4>
+
+            <!-- Documentation Cards -->
+
+            {% include_relative _components/card.html name="admonition_syntax" size="large" %}
+            {% include_relative _components/card.html name="quick_settings_tooltips" size="medium" %}
+
+            <h4 class="sub-section">2D</h4>
+
+            <!-- 2D Cards -->
+
+            {% include_relative _components/card.html name="2d_scene_painter" size="medium" order="reverse" %}
+
+            <h4 class="sub-section">3D</h4>
+
+            <!-- 3D Cards -->
+
+            {% include_relative _components/card.html name="bonespace_adjuster_3d" size="large" %}
+
+            <div class="sub-grid">
+                {% include_relative _components/card.html name="freelook_inertia" %}
+                {% include_relative _components/card.html name="gridmap_axis" order="reverse" %}
+            </div>
+
+            {% include_relative _components/card.html name="gridmap_octant" size="large" %}
+
+            <h4 class="sub-section">GUI</h4>
+
+            <!-- GUI Cards -->
+
+            {% include_relative _components/card.html name="sticky_tree_item" size="medium" media_align_h="left" %}
+
+            <div class="sub-grid">
+                {% include_relative _components/card.html name="richtextlabel_resize_font_to_fit" %}
+
+                {% include_relative _components/card.html name="spinbox_format_property" order="reverse" %}
+            </div>
+
+            {% include_relative _components/card.html name="tabbar_tab_sizing_strategy" size="large" %}
+
+            <h4 class="sub-section">Editor</h4>
+
+            <!-- Editor Cards -->
+
+            {% include_relative _components/card.html name="drag_toggle_visibility" size="medium" order="reverse" %}
+
+            <div class="sub-grid">
+                {% include_relative _components/card.html name="script_method_outline" %}
+                {% include_relative _components/card.html name="filesystem_filter_glob" order="reverse" %}
+            </div>
+
+            {% include_relative _components/card.html name="manipulate_canvasitems_game_view" size="medium" %}
+
+            <div class="sub-grid">
+                {% include_relative _components/card.html name="inspector_auto_expand_new_resources" order="reverse" %}
+                {% include_relative _components/card.html name="deprecated_properties" %}
+            </div>
+
+            {% include_relative _components/card.html name="game_embed" size="medium" order="reverse" %}
+
+            <div class="sub-grid">
+                {% include_relative _components/card.html name="clean_inspector" order="reverse" %}
+                {% include_relative _components/card.html name="find_in_files_replace_preview" %}
+            </div>
+
+            <div class="sub-grid">
+                {% include_relative _components/card.html name="filesystem_context_menu_play_scene" %}
+                {% include_relative _components/card.html name="property_clipboard_plugin" %}
+                {% include_relative _components/card.html name="new_toolbar" %}
+            </div>
+
+            <div class="sub-grid">
+                {% include_relative _components/card.html name="fix_metadata" %}
+
+                {% include_relative _components/card.html name="enum_integer_tooltips" %}
+            </div>
+
+            <div class="sub-grid">
+                {% include_relative _components/card.html name="project_upgrade_new_godot_version" %}
+
+                {% include_relative _components/card.html name="vhs_circle" %}
+            </div>
+
+
+            <div class="sub-grid">
+                {% include_relative _components/card.html name="os_taskbar" %}
+
+                {% include_relative _components/card.html name="embed_game_default" %}
+            </div>
+
+            <div class="sub-grid">
+                {% include_relative _components/card.html name="preview_metadata" %}
+
+                {% include_relative _components/card.html name="2d_editor_frame_time" %}
+            </div>
+
+        </section>
+
+        <section id="section-system" class="section-header">
+            <h3 class="title">Systems</h3>
+        </section>
+
+        <section class="section-body">
+
+            <h4 class="sub-section">Animation</h4>
+
+            <!-- Animation Cards -->
+
+            {% include_relative _components/card.html name="makima_interpolation" size="medium" %}
+
+            {% include_relative _components/card.html name="animation_node_observers" size="large" %}
+
+            <h4 class="sub-section">Export</h4>
+
+            <!-- Export Cards -->
+
+            {% include_relative _components/card.html name="project_export_filter" size="medium" order="reverse"%}
+
+            {% include_relative _components/card.html name="export_architecture_selector" %}
+
+            <h4 class="sub-section">Import</h4>
+
+            <!-- Import Cards -->
+
+            {% include_relative _components/card.html name="import_preserve_alpha" size="large" %}
+
+            <h4 class="sub-section">Input</h4>
+
+            <!-- Input Cards -->
+
+            <div class="sub-grid">
+                {% include_relative _components/card.html name="joypad_touchpads" %}
+
+                {% include_relative _components/card.html name="touch_long_press" order="reverse" %}
+            </div>
+
+            {% include_relative _components/card.html name="gyro_auto_calibration" size="large" %}
+
+            <div class="sub-grid">
+                {% include_relative _components/card.html name="input_get_device_orientation" %}
+    
+                {% include_relative _components/card.html name="ignore_joypads_unfocused_window" %}
+            </div>
+
+            <h4 class="sub-section">Internationalization</h4>
+
+            <!-- Internationalization Cards -->
+
+            {% include_relative _components/card.html name="pseudolocalization" size="large" %}
+
+            <h4 class="sub-section">Physics</h4>
+
+            <!-- Physics Cards -->
+
+            {% include_relative _components/card.html name="physics_non_allocating_methods_performance_comparison" size="large" %}
+
+            {% include_relative _components/card.html name="get_velocity_at_position" %}
+
+            <h4 class="sub-section">Rendering</h4>
+
+            <!-- Rendering Cards -->
+
+            {% include_relative _components/card.html name="update_atlases" size="medium" %}
+
+            <div class="sub-grid">
+                {% include_relative _components/card.html name="screen_space_contact_shadows" %}
+
+                {% include_relative _components/card.html name="multibounce_ao" order="reverse" %}
+            </div>
+
+            <div class="sub-grid">
+                {% include_relative _components/card.html name="gdshader_bool_implicit_conversion" %}
+
+                {% include_relative _components/card.html name="ASTC" %}
+            </div>
+
+            {% include_relative _components/card.html name="directional_specular_light" size="medium" %}
+
+            <div class="sub-grid">
+                {% include_relative _components/card.html name="shader_float_constant" %}
+
+                {% include_relative _components/card.html name="non_volumetric_world_environment" %}
+            </div>
+
+            <div class="sub-grid">
+                {% include_relative _components/card.html name="decal_support_compatibility" %}
+
+                {% include_relative _components/card.html name="multi_layer_camera" size="medium" %}
+            </div>
+
+            <h4 class="sub-section">XR</h4>
+
+            <!-- XR Cards -->
+            {% include_relative _components/card.html name="vision_os_xr_module" read_more_hide=true size="medium" order="reverse" %}
+
+			{% include_relative _components/card.html name="xreal_aura_support" size="medium" %}
+
+            <div class="sub-grid">
+                {% include_relative _components/card.html name="xr_camera_changes" %}
+
+                {% include_relative _components/card.html name="webxr_support"%}
+            </div>
+
+            <h4 class="sub-section">Accessibility</h4>
+            <!-- Accessibility Cards -->
+            {% include_relative _components/card.html name="android_accesskit" size="medium" order="reverse" %}
+
+        </section>
+
+        <section id="section-platforms" class="section-header">
+            <h3 class="title">Platforms</h3>
+        </section>
+
+        <section class="section-body">
+
+            <h4 class="sub-section">Android</h4>
+
+            <!-- Android Cards -->
+
+            {% include_relative _components/card.html name="android_archive" %}
+
+            <div class="sub-grid">
+                {% include_relative _components/card.html name="improve_touch_support" %}
+
+                {% include_relative _components/card.html name="better_screen_sizes_support" %}
+            </div>
+
+            <h4 class="sub-section">Apple</h4>
+
+            <!-- Apple Cards -->
+
+            <div class="sub-grid">
+                {% include_relative _components/card.html name="spm_support" %}
+                
+                {% include_relative _components/card.html name="core_audio_sleep" %}
+            </div>
+
+            <h4 class="sub-section">Web</h4>
+
+            <!-- Web Cards -->
+
+            {% include_relative _components/card.html name="web_editor_debugger" size="large" %}
+
+            {% include_relative _components/card.html name="web_audio_driver" %}
+
+            <h4 class="sub-section">Windows</h4>
+
+            <!-- Windows Cards -->
+            
+            
+            <div class="sub-grid">
+                {% include_relative _components/card.html name="desktop_toast_notifications" %}
+    
+                {% include_relative _components/card.html name="mouse_high_polling_rate" %}
+            </div>
+
+
+        </section>
+
+        <section id="section-scripting" class="section-header">
+            <h3 class="title">Scripting</h3>
+        </section>
+
+        <section class="section-body">
+
+            <h4 class="sub-section">.NET</h4>
+
+            <!-- .NET Cards -->
+            <div class="sub-grid">
+                {% include_relative _components/card.html name="optimize_godotsharp" %}
+                {% include_relative _components/card.html name="ignore_member_attribute" %}
+            </div>
+
+            <div class="sub-grid">
+                {% include_relative _components/card.html name="optimize_interop_c++_c#" %}
+                {% include_relative _components/card.html name="net_upgrade" %}
+            </div>
+
+            <h4 class="sub-section">GDScript</h4>
+
+            <!-- GDScript Cards -->
+
+            {% include_relative _components/card.html name="gdscript_disallow_strings_comments" size="large" %}
+
+            <div class="sub-grid">
+                {% include_relative _components/card.html name="language_shutdown_crash" %}
+
+                {% include_relative _components/card.html name="underline_gdscript_warnings" %}
+            </div>
+
+        </section>
+
+        <section id="section-epilogue" class="section-header" data-TOCtitle="Epilogue">
+            <div class="wrap">
+                <picture>
+                    <source srcset="{{ site.baseurl }}/storage/releases/team_work.webp" media="(prefers-color-scheme: dark)">
+                    <img src="{{ site.baseurl }}/storage/releases/team_work_light.webp">
+                </picture>
+                <h3 class="title">{{- general.conclusion.title -}}</h3>
+                {{- general.conclusion.text | markdownify -}}
+            </div>
+        </section>
+
+        <section class="section-body">
+            <div class="contributors-wall">
+                {%- assign contributors = page.authors_list | split: "|" -%}
+				{%- assign max_prs = 0 -%}
+
+				{%- assign scale_s = 0 -%}
+				{%- assign scale_a = 0 -%}
+				{%- assign scale_b = 0 -%}
+				{%- assign scale_c = 0 -%}
+				{%- assign scale_d = 0 -%}
+
+                {%- for contributor in contributors -%}
+                    {%- assign contributor_data = contributor | split: "," -%}
+                    {%- assign prs = contributor_data[2] | plus: 0 -%}
+					{%- if prs > max_prs -%}
+						{%- assign max_prs = prs -%}
+					{% endif %}
+				{%- endfor -%}
+
+				{%- assign scale_s = max_prs | divided_by: 2 | floor -%}
+				{%- assign scale_a = scale_s | divided_by: 2 | floor -%}
+				{%- assign scale_b = scale_a | divided_by: 2 | floor -%}
+				{%- assign scale_c = scale_b | divided_by: 2 | floor -%}
+				{%- assign scale_d = scale_c | divided_by: 2 | floor -%}
+
+                {%- for contributor in contributors %}
+                    {%- assign contributor_data = contributor | split: "," -%}
+                    {%- assign handle = contributor_data[0] -%}
+					{%- assign commits = contributor_data[1] | plus: 0 -%}
+                    {%- assign prs = contributor_data[2] | plus: 0 -%}
+                    {%- assign scale = "1" -%}
+
+					{%- if prs > scale_s -%}
+						{%- assign scale = "5" -%}
+					{%- elsif prs > scale_a -%}
+						{%- assign scale = "4" -%}
+					{%- elsif prs > scale_b -%}
+						{%- assign scale = "3" -%}
+					{%- elsif prs > scale_c -%}
+						{%- assign scale = "2" -%}
+					{%- else -%}
+						{%- assign scale = "1" -%}
+					{%- endif -%}
+
+                    <a class="scale-{{scale}}"
+                    href="https://github.com/godotengine/godot/pulls?q=author%3A{{handle}}+is%3Apr+milestone%3A{{page.version}}+is%3Aclosed+is%3Amerged">
+                        {{- handle -}}
+                    </a>
+                {% endfor %}
+            </div>
+
+            {% assign end_message = general.end_message %}
+            <div class="quote">
+                <div class="text">
+                    {{- end_message.text | markdownify -}}
+                </div>
+                <div class="author">
+                    <a href="{{ end_message.author.link }}"">
+                        {{- end_message.author.name -}}
+                    </a>
+                    <span class="role">
+                        {{- end_message.author.role -}}
+                    </span>
+                </div>
+            </div>
+        <section>
+
+        {% assign credits = general.credits %}
+        <section id="credits">
+            <h4 class="title">{{credits.title}}</h4>
+            <div class="content">
+                {% for item in credits.list %}
+                        <h5 class="item-title">{{- item.text -}}</h5>
+                    {% if item.by %}
+                        <div class="by">{{- item.by | markdownify -}}</div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </section>
+
+    </main>
+
+    {% include footer.html %}
+
+    <script src="{{ site.baseurl }}/assets/js/releases/toc_nav.js" defer></script>
+    <script src="{{ site.baseurl }}/assets/js/releases/video_player.js" defer></script>
+    <script src="{{ site.baseurl }}/assets/js/releases/media_compare.js" defer></script>
+    <script src="{{ site.baseurl }}/assets/release_banner/three_banner_4.8.js" type="module"></script>
+</body>
+</html>

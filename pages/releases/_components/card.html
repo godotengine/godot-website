@@ -22,8 +22,25 @@
         {% include_relative _components/media.html item=item media_align_h=media_align_h media_align_v=media_align_v %}
     {% endif %}
     <div class="content">
-        <h3 class="title">{{item.title | markdownify}}</h3>
-        <h4 class="subtitle">{{item.subtitle | markdownify}}</h4>
+        <h3 class="title">
+            <a href="#feature_{{include.name}}">
+                {{item.title | markdownify | remove: '<p>' | remove: '</p>'}}<span class="tail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M8.914 6.025a.75.75 0 0 1 1.06 0 3.5 3.5 0 0 1 0 4.95l-2 2a3.5 3.5 0 0 1-5.396-4.402.75.75 0 0 1 1.251.827 2 2 0 0 0 3.085 2.514l2-2a2 2 0 0 0 0-2.828.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" /><path fill-rule="evenodd" d="M7.086 9.975a.75.75 0 0 1-1.06 0 3.5 3.5 0 0 1 0-4.95l2-2a3.5 3.5 0 0 1 5.396 4.402.75.75 0 0 1-1.251-.827 2 2 0 0 0-3.085-2.514l-2 2a2 2 0 0 0 0 2.828.75.75 0 0 1 0 1.06Z" clip-rule="evenodd" /></svg></span>
+            </a>
+        </h3>
+        {% if item.subtitle != nil and item.subtitle != empty %}
+            <h4 class="subtitle">{{item.subtitle | markdownify}}</h4>
+        {% endif %}
+        {%if item.experimental %}
+        <div>
+            <div class="experimental-pill">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+                        <path d="M5 5.782V2.5h-.25a.75.75 0 0 1 0-1.5h6.5a.75.75 0 0 1 0 1.5H11v3.282l3.666 5.76C15.619 13.04 14.543 15 12.767 15H3.233c-1.776 0-2.852-1.96-1.899-3.458Zm-2.4 6.565a.75.75 0 0 0 .633 1.153h9.534a.75.75 0 0 0 .633-1.153L12.225 10.5h-8.45ZM9.5 2.5h-3V6c0 .143-.04.283-.117.403L4.73 9h6.54L9.617 6.403A.746.746 0 0 1 9.5 6Z">                            
+                        </path>
+                    </svg>
+                    &nbsp;Experimental
+            </div>
+        </div>
+        {% endif %}
         <div class="body">{{item.text | markdownify}}</div>
 
         <div class="links flex flex-wrap gap-m">

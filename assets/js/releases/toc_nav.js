@@ -1,6 +1,33 @@
 (()=>{
     let tocNav = document.querySelector("#toc-nav");
+    let tocNavLinks = document.querySelector("#toc-nav > .links");
+
+    let generateTocNav = function() {
+        const elements = document.querySelectorAll('.section-header, .sub-section');
+        
+        elements.forEach((element)=>{            
+            let title = element.dataset.toctitle ? element.dataset.toctitle : element.textContent.trim();
+            let elementLink = document.createElement("a");
+            elementLink.textContent = title;
+
+            // Append Section in Toc
+            if (element.classList.contains("section-header")) {                
+                elementLink.classList.add("section");
+            }
+            if (element.classList.contains("sub-section")) {         
+                element.id = `subsection-${title.toLowerCase()}`;       
+                elementLink.classList.add("sub-section");
+            }
+
+            elementLink.setAttribute('href', `#${element.id}`);
+            tocNavLinks.appendChild(elementLink);
+        });
+    }
+
+    generateTocNav();
+
     let sectionElements = document.querySelectorAll("section.section-header");
+    
     let navElement = tocNav.querySelector(`a[href='#${sectionElements[0].id}']`);
     navElement.classList.add("current");
     
