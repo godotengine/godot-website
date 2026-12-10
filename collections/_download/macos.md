@@ -4,13 +4,18 @@ description: Download the latest stable version of the Godot Engine for macOS
 platform: macOS
 
 downloads:
-  - platform: "macos.universal"
+  - platform: "macos.arm64"
     featured: true
 
-  - platform: "macos.universal"
+  - platform: "macos.x86_64"
+
+  - platform: "macos.arm64"
     mono: true
     featured: true
     featured_flavor: .NET
+
+  - platform: "macos.x86_64"
+    mono: true
 
 redirect_from:
   - /download/4.x/macos/
