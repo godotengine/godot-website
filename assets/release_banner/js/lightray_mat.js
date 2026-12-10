@@ -1,4 +1,4 @@
-import*as THREE from"../modules/three.module.min.js";export let MakeLightrayMat=function(e){return new THREE.ShaderMaterial({transparent:!0,uniforms:{color:{value:new THREE.Color(e)},uTime:{value:0}},vertexShader:`
+import*as THREE from"./three/three.module.min.js";export let MakeLightrayMat=function(e){return new THREE.ShaderMaterial({transparent:!0,uniforms:{color:{value:new THREE.Color(e)},uTime:{value:0}},vertexShader:`
             varying vec2 vUv;
     
             void main() {

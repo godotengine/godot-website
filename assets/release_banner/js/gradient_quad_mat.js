@@ -1,4 +1,4 @@
-import*as THREE from"../modules/three.module.min.js";export let MakeGradientMat=function(e){return new THREE.ShaderMaterial({transparent:!0,uniforms:{color:{value:new THREE.Color(e)}},vertexShader:`
+import*as THREE from"./three/three.module.min.js";export let MakeGradientMat=function(e){return new THREE.ShaderMaterial({transparent:!0,uniforms:{color:{value:new THREE.Color(e)}},vertexShader:`
             varying vec2 vUv;
     
             void main() {
