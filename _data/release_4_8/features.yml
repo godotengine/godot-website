@@ -216,7 +216,7 @@ one_main_thread:
 # Documentation
 
 admonition_syntax:
-  title: Add admonition/callout support to editor help and make_rst.py
+  title: Add admonition/callout support to the class reference
   subtitle: Hey, listen!
   writer: Calinou
   text: |
@@ -276,7 +276,7 @@ quick_settings_tooltips:
 # 3D
 
 bonespace_adjuster_3d:
-  title: Add BoneSpaceAdjuster3D & skin_scale property to Bone in Skeleton3D
+  title: Add BoneSpaceAdjuster3D & `skin_scale` property to Bone in Skeleton3D
   subtitle:
   writer: Calinou
   text: |
@@ -809,7 +809,7 @@ project_export_filter:
   poster: project_export_filter_poster.webp
 
 export_architecture_selector:
-  title: "[macOS] Add architecture selector to the export options"
+  title: "Add macOS architecture selector to the export options"
   subtitle:
   writer:
   text: |
@@ -868,7 +868,7 @@ joypad_touchpads:
   poster: joypad_touchpads_poster.webp
 
 touch_long_press:
-  title: Add long_press property to InputEventScreenTouch
+  title: Add `long_press` property to InputEventScreenTouch
   subtitle: Hold it!
   writer:
   text: |
@@ -903,7 +903,7 @@ ignore_joypads_unfocused_window:
       link: https://github.com/Nintorch
 
 input_get_device_orientation:
-  title: Add Input.get_device_orientation() returning hardware-fused quaternion
+  title: Add `Input.get_device_orientation()` returning hardware-fused quaternion
   subtitle:
   writer:
   text: |
@@ -976,7 +976,7 @@ physics_non_allocating_methods_performance_comparison:
     link: https://github.com/Calinou
 
 get_velocity_at_position:
-  title: Add get_velocity_at_(local)_position() to RigidBody2D and RigidBody3D
+  title: Add` get_velocity_at_(local)_position()` to RigidBody2D and RigidBody3D
   subtitle:
   writer: 
   text: |
@@ -1432,7 +1432,7 @@ mouse_high_polling_rate:
 # .NET
 
 net_upgrade:
-  title: ".NET: Upgrade packages and minimum TFM required to net10.0"
+  title: "Upgrade packages and minimum TFM required to .NET 10.0"
   subtitle:
   writer:
   text: |
@@ -1447,7 +1447,7 @@ net_upgrade:
       link: https://github.com/raulsntos
 
 optimize_interop_c++_c#:
-  title: Optimize interop calls between C++ and C#
+  title: Optimize interoperability calls between C++ and C#
   subtitle:
   writer:
   text: |
@@ -1464,7 +1464,7 @@ optimize_interop_c++_c#:
       link: https://github.com/shana
 
 optimize_godotsharp:
-  title: C# - Enable Optimize for GodotSharp Debug builds
+  title: Enable `Optimize` for GodotSharp Debug builds
   subtitle:
   writer:
   text: |
@@ -1479,7 +1479,7 @@ optimize_godotsharp:
       link: https://github.com/MattParkerDev
 
 ignore_member_attribute:
-  title: New [IgnoreMember] attribute to exclude C# members from Godot
+  title: New `[IgnoreMember]` attribute to exclude C# members from Godot
   subtitle:
   writer:
   text: |
@@ -1511,7 +1511,7 @@ language_shutdown_crash:
       link: https://github.com/HolonProduction
 
 gdscript_disallow_strings_comments:
-  title: "GDScript: Disallow strings as comments"
+  title: "Disallow strings as comments"
   subtitle:
   writer:
   text: |
