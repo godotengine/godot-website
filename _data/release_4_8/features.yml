@@ -161,8 +161,8 @@ main_screen_docks:
 # Core
 
 object_variants_line_break:
-  title: "Core: Write Object variants with `\\n` between properties"
-  subtitle:
+  title: "Write Object variants with `\\n` between properties"
+  subtitle: Get in line, properties! Single-file, properties!
   writer: Calinou
   text: |
 
@@ -217,7 +217,7 @@ one_main_thread:
 
 admonition_syntax:
   title: Add admonition/callout support to editor help and make_rst.py
-  subtitle:
+  subtitle: Hey, listen!
   writer: Calinou
   text: |
 
@@ -348,7 +348,7 @@ gridmap_octant:
 
 sticky_tree_item:
   title: Add sticky tree item support
-  subtitle:
+  subtitle: Oh, so that's where I am! You'll want to stick around for this
   writer: Calinou
   text: |
 
@@ -368,7 +368,7 @@ sticky_tree_item:
 
 richtextlabel_resize_font_to_fit:
   title: Add resize font to fit option to Label and RichTextLabel
-  subtitle:
+  subtitle: Fit it all in!
   writer: Calinou
   text: |
 
@@ -388,7 +388,7 @@ richtextlabel_resize_font_to_fit:
 
 spinbox_format_property:
   title: Add format property to SpinBox and deprecate prefix/suffix
-  subtitle:
+  subtitle: Spinning up more readable GUIs
   writer:
   text: |
 
@@ -478,7 +478,7 @@ game_embed:
 
 drag_toggle_visibility:
   title: Add ability to drag-toggle visibility in scene tree editor
-  subtitle:
+  subtitle: Green light… red light! Peek-a-boo!
   writer:
   text: |
 
@@ -849,7 +849,7 @@ import_preserve_alpha:
 
 joypad_touchpads:
   title: Add support for joypad touchpads
-  subtitle:
+  subtitle: Touching new possibilities for input
   writer: Calinou
   text: |
 
@@ -869,7 +869,7 @@ joypad_touchpads:
 
 touch_long_press:
   title: Add long_press property to InputEventScreenTouch
-  subtitle:
+  subtitle: Hold it!
   writer:
   text: |
 
@@ -993,7 +993,7 @@ get_velocity_at_position:
 
 update_atlases:
   title: Add a function to update Atlases (such as DecalAtlas) with changes to individual textures
-  subtitle:
+  subtitle: Decals have never been more animated
   writer: Calinou
   text: |
 
@@ -1029,7 +1029,7 @@ multi_layer_camera:
 
 directional_specular_light:
   title: Add directional lightmap specular light
-  subtitle:
+  subtitle: Oooh, shiny!
   writer: Calinou
   text: |
 
@@ -1052,7 +1052,7 @@ directional_specular_light:
 
 screen_space_contact_shadows:
   title: Add screen space contact shadows for directional lights
-  subtitle:
+  subtitle: Make your worlds look more grounded
   writer: Calinou
   text: |
 
@@ -1075,7 +1075,7 @@ screen_space_contact_shadows:
 
 multibounce_ao:
   title: Implement multi-bounce ambient occlusion approximation
-  subtitle:
+  subtitle: Color in every crevice
   writer: Calinou
   text: |
 
@@ -1175,8 +1175,8 @@ decal_support_compatibility:
 
 vision_os_xr_module:
   title: visionOS XR module
-  subtitle:
-  writer:
+  subtitle: Realize your visions
+  writer: 
   text: |
 
     Godot already supported the ability to create flat panel apps for visionOS on Apple Vision Pro.
@@ -1201,7 +1201,7 @@ vision_os_xr_module:
 
 xreal_aura_support:
   title: XREAL Aura support
-  subtitle:
+  subtitle: Get real
   writer:
   text: |
 
