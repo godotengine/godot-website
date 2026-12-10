@@ -1,6 +1,6 @@
 ---
 category: rendering
-rank: 8
+rank: 6
 state: "active"
 anchor: "overhaul-lightmapgi"
 title: "Overhaul `LightmapGI` to improve baking workflow, performance, and features"
