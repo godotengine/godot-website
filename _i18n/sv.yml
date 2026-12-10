@@ -1,0 +1,102 @@
+meta:
+  description: Utveckla 2D- och 3D-spel, plattformsoberoende projekt eller XR-upplevelser.
+header:
+  features: Funktioner
+  showcase: Spelgalleri
+  blog: Blogg
+  community: Gemenskap
+  assets: Spelresurser
+  download: Hämta
+  docs: Dokumentation
+  contribute: Bidra
+  donate: Donera
+  language: Språk
+  events: Evenemang
+  console_support: Konsolstöd
+  priorities: Prioriteringar
+  forum: Forum
+footer:
+  godot_engine: Godot Engine
+  download: Hämta
+  documentation: Dokumentation
+  features: Funktioner
+  web_editor: Webbredigerare
+  release_archive: Versionsarkiv
+  source_code: Källkod
+  project: Projektet
+  blog: Blogg
+  code_of_conduct: Uppförandekod
+  governance: Styrning
+  teams: Team
+  priorities: Prioriteringar
+  communities: Gemenskaper
+  resources: Resurser
+  asset_store: Asset Store
+  asset_library: Resursbibliotek
+  press_kit: Pressmaterial
+  showcase: Spelgalleri
+  education: Utbildning
+  console_support: Konsolstöd
+  foundation: Stiftelsen
+  about: Om Godot
+  donate: Donera
+  license: Licens
+  privacy_policy: Integritetspolicy
+  contact_us: Kontakta oss
+  text: "Juan Linietsky, Ariel Manzur och <a href='https://github.com/godotengine/godot/blob/master/AUTHORS.md' target='_blank' rel='noopener'>alla som bidrar</a>. Webbplatsen drivs av <a href='https://godot.foundation/' target='_blank' rel='noopener'>Godot Foundation</a>. <a href='https://github.com/godotengine/godot-website' target='_blank' rel='noopener'>Webbplatsens källkod på GitHub</a>."
+sponsors:
+  title: "Godot sponsras av:"
+  text: "Vill du sponsra Godot som företag? Skriv till <a href='mailto:contact@godot.foundation'>contact@godot.foundation</a>.<br>Som privatperson kan du bidra till <a href='https://fund.godotengine.org/'>Godot Engines utvecklingsfond</a>."
+  cta: Donera
+home:
+  h1: Din fria spelmotor med öppen källkod<br>för 2D och 3D.
+  subtitle: Utveckla 2D- och 3D-spel, plattformsoberoende projekt eller XR-upplevelser.
+  whats_new: Nyheter
+  download_latest: Hämta senaste versionen
+  looking_for: 'Letar du efter <a href="/download/windows/" class="set-os-download-url" data-version="3" title="Hämta långtidsstödsversionen av Godot 3">Godot 3</a>, våra <a href="/download/archive">experimentella versioner</a> eller en <a href="/download/archive">äldre version</a>?'
+  latest_news: Senaste nytt
+  latest_releases: Senaste versionerna
+  view_all: Visa alla
+  more_news: Fler nyheter
+  cards:
+    h2: Ett nytt sätt att skapa spel
+    design:
+      title: Nyskapande design
+      text: Godots nod- och scensystem ger dig både kraften och flexibiliteten att skapa vad du vill.
+    script:
+      title: Välj rätt språk för jobbet
+      text: Håll koden modulär med ett objektorienterat API. Använd Godots eget GDScript, C# eller C++, eller koppla in ett eget språk med GDExtension.
+      extra: C# stöds för närvarande bara på datorer och mobila enheter i Godot 4.2.<br>Använd Godot 3 för att köra C# på webben.
+    2d:
+      title: En spelmotor byggd för 2D
+      text: Skapa skarpa och snabba 2D-spel med Godots särskilda 2D-renderare, verkliga 2D-pixelkoordinater och 2D-noder.
+    3d:
+      title: Enkel och kraftfull 3D
+      text: Med Godots 3D-noder kan du bygga, animera och rendera 3D-världar och karaktärer.
+    xr:
+      title: Omfattande XR-stöd
+      text: Godot har inbyggt stöd för OpenXR och WebXR och stöder flera andra XR-SDK:er genom insticksmoduler.
+    deploy:
+      title: Ge ut spel på alla plattformar
+      text: Publicera spelet för datorer, mobiler och webben på några sekunder. Godot stöder även konsoler genom externa utgivare.
+    open:
+      title: Öppen källkod
+      text: "Utvecklingen är öppen på riktigt: alla som bidrar till Godot får lika stor nytta av andras bidrag."
+    cta: Läs mer om Godot
+  get_involved:
+    title: Var med och bidra
+    text: Gå med i gemenskapen och hjälp till att skapa en spelmotor som tillhör alla.
+    cards:
+      cta: Läs mer
+      code:
+        title: Programmera
+        text: Kan du programmera? Hjälp till att rätta fel och samarbeta med Godots utvecklare för att ta fram nya funktioner.
+      document:
+        title: Skriv dokumentation
+        text: Dokumentation av hög kvalitet är viktig för en spelmotor. Hjälp till genom att uppdatera API-referensen, skriva guider eller skicka in rättelser.
+      report:
+        title: Rapportera
+        text: Har du hittat ett problem med motorn? Rapportera det så att utvecklarna kan undersöka saken.
+  foundation:
+    text: "Du behöver inte utveckla själva motorn för att hjälpa Godot. Gå med i <a href='https://fund.godotengine.org/'>utvecklingsfonden</a> och hjälp oss att göra Godot&nbsp;Engine ännu bättre!"
+    donate: Donera
