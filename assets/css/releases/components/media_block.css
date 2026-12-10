@@ -115,6 +115,7 @@
       height: 100%;
     }
     .slider{
+      box-shadow: 0 0 4px black;
       user-select: none;
       pointer-events: none;
       position: absolute;
@@ -134,7 +135,8 @@
         background-color: var(--main-text-color);
         transform: translate(-50%, -50%);
         top:50%;
-        left:50%
+        left:50%;
+        box-shadow: 0 0 4px black;
       }
     }
     .compare-text {
@@ -143,18 +145,19 @@
       position: absolute;
       font-size: 1.4em;
       font-weight: 600;
-      padding-top: 0.6em;
       color: var(--main-text-color);
       text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+      background-color: rgba(0, 0, 0, 0.4);
+      border-radius: 9999px;
+      padding: 0.4em 0.8em;
+      margin: 0.6em;
       &.before-text{
         top: 0;
         left: 0;
-        padding-left: 0.8em;
       }
       &.after-text{
         top: 0;
         right: 0;
-        padding-right: 0.8em;
       }
     }
     &.transition{
@@ -170,6 +173,7 @@
         transition-duration: 0.2s;
         opacity: 0%;
       }
+
     }
   }
 }
