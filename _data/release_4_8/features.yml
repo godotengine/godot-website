@@ -43,7 +43,7 @@ symbol_renaming:
     
     Until now, the users had to use Find and Replace to rename variables or classes in their scripts, which is often difficult. The new Symbol Rename feature uses the Find in Files dock, but aside from finding all occurrences of a name, it also checks whether the found identifier is the one you are renaming. The matched symbols are automatically marked in the found results, making big renames easier to perform.
 
-    **Warning:** As the feature is still experimental, it has a few shortcomings listed in this tracker issue. Be sure to double-check the results.
+    <span class="note">**Warning:** As the feature is still experimental, it has a few shortcomings [listed in this tracker issue](https://github.com/godotengine/godot/issues/123958). Be sure to double-check the results.</span>
 
   read_more: "https://github.com/godotengine/godot/pull/117949"
   contributors:
@@ -227,7 +227,7 @@ admonition_syntax:
   read_more: https://github.com/godotengine/godot/pull/111375
   contributors:
     - name: Cyril Bissey
-      link: https://github.com/godotengine/godot/pull/111375
+      link: https://github.com/Cykyrios
   media: admonition_syntax_2.webp
   media_author:
     name: Calinou
@@ -499,7 +499,7 @@ filesystem_context_menu_play_scene:
   writer:
   text: |
     The FileSystem dock’s context menu for scenes has a new option: Play Scene - a convenient way to play any scene in the project without having to open it in the editor.
-  read_more:
+  read_more: https://github.com/godotengine/godot/pull/111941
   contributors:
     - name: Dexter
       link: https://github.com/DexterFstone
@@ -513,7 +513,7 @@ manipulate_canvasitems_game_view:
   subtitle:
   writer:
   text: |
-    Godot 4.4 added the ability to select and inspect nodes from a running game. Now, this feature is further built upon by letting you also directly manipulate CanvasItem-derived nodes, such as by editing their position, size, scale. This was made possible by separating the code for node manipulation from the 2D editor into its own component, and allowing the running game to also make use of it. 
+    Godot 4.4 added the ability to select and inspect nodes from a running game. Now, this feature is further built upon by letting you also directly manipulate CanvasItem-derived nodes, such as by editing their position, size and scale. This was made possible by separating the code for node manipulation from the 2D editor into its own component, and allowing the running game to also make use of it. 
   read_more: https://github.com/godotengine/godot/pull/122510
   contributors:
     - name: Michael Alexsander
@@ -568,12 +568,12 @@ property_clipboard_plugin:
   read_more: https://github.com/godotengine/godot/pull/87087
   contributors:
     - name: Jamis Gelvin
-      link: http://gelvinp
+      link: http://github.com/gelvinp
   media: property_clipboard_plugin.webm
   poster: property_clipboard_plugin_poster.webp
   media_author:
     name: Jamis Gelvin
-    link: http://gelvinp
+    link: http://github.com/gelvinp
 
 inspector_auto_expand_new_resources:
   title: Improve resource creation workflow
@@ -588,7 +588,7 @@ inspector_auto_expand_new_resources:
   read_more: https://github.com/godotengine/godot/pull/88647
   contributors:
     - name: Hugo Locurcio
-      link: https://github.com/Calinou/
+      link: https://github.com/Calinou
   media: inspector_auto_expand_new_resources.webm
   poster: inspector_auto_expand_new_resources_poster.webp
   media_author:
@@ -730,23 +730,6 @@ fix_metadata:
     - name: Changry
       link: https://github.com/Changryy
 
-support_metadata_text_scenes:
-  title: Add support for metadata in text scenes
-  subtitle:
-  writer:
-  text: |
-
-    Previously, assigning metadata to a PackedScene *resource* saved in `.tscn` format was not supported. Only binary PackedScenes (those saved in the less version-control friendly `.scn` format) supported metadata.
-
-    With this PR and https://github.com/godotengine/godot/pull/123163, PackedScenes now behave more like regular resources. Custom PackedScene classes with unique properties and metadata are now properly saved.
-
-    <span class="note">**Note:** Scenes with saved metadata can’t be opened in older engine versions.</span>
-
-  read_more: https://github.com/godotengine/godot/pull/121920
-  contributors:
-    - name: Leandro Benedet Garcia
-      link: https://github.com/leandro-benedet-garcia
-
 2d_editor_frame_time:
   title: Add Information and Frame Time panels to the 2D editor
   subtitle:
@@ -768,11 +751,14 @@ support_metadata_text_scenes:
 
 makima_interpolation:
   title: Add Makima interpolation and refactor animation key retrieving partially
-  subtitle:
+  subtitle: Hitting the mark with your animations
   writer:
   text: |
 
-    To be fixed on the doc.
+    Animations in Godot have traditionally supported nearest-neighbor, linear, and cubic interpolation. Linear interpolation is simple but rigid, while cubic interpolation is smoother but can overshoot its target.
+
+    Godot now features [modified Akima (Makima)](https://blogs.mathworks.com/cleve/2019/04/29/makima-piecewise-cubic-interpolation/) interpolation, which is a high-quality interpolation algorithm designed for animations. It aims to be smooth while minimizing overshoot.
+
 
   read_more: https://github.com/godotengine/godot/pull/123835
   contributors:
@@ -910,7 +896,7 @@ ignore_joypads_unfocused_window:
 
     Projects created in Godot 4.8 now disable unfocused gamepad input by default. This can be enabled using the **Input Devices > Joypads > Ignore Joypad on Unfocused Application** project setting if desired.
 
-  read_more:
+  read_more: https://github.com/godotengine/godot/pull/120399
   contributors:
     - name: Nintorch
       link: https://github.com/Nintorch
@@ -954,8 +940,8 @@ pseudolocalization:
   subtitle:
   writer: Calinou, KoBeWi
   text: |
-    Godot 4.5 added a translation preview to the editor, allowing you to preview scenes in one of your project’s supported languages. In Godot 4.8, this feature goes one step further and now you can also preview the scenes using [*pseudolocalization*](https://docs.godotengine.org/en/stable/tutorials/i18n/pseudolocalization.html). This is a feature that replaces localizable strings with easily noticeable placeholders that take more space by design. Now you can easily spot strings that are not marked for translation, or that cause the UI to break when made longer than the original language’s string.It’s especially useful when you plan to localize your project, but don’t have any translations yet. The pseudolocalization gives a rough idea if the scenes are ready for localization, i.e. the text supports non-Latin characters and there is enough space for longer words.
-  read_more:
+    Godot 4.5 added a translation preview to the editor, allowing you to preview scenes in one of your project’s supported languages. In Godot 4.8, this feature goes one step further and now you can also preview the scenes using [*pseudolocalization*](https://docs.godotengine.org/en/stable/tutorials/i18n/pseudolocalization.html). This is a feature that replaces localizable strings with easily noticeable placeholders that take more space by design. Now you can easily spot strings that are not marked for translation, or that cause the UI to break when made longer than the original language’s string. It’s especially useful when you plan to localize your project, but don’t have any translations yet. The pseudolocalization gives a rough idea if the scenes are ready for localization, i.e. the text supports non-Latin characters and there is enough space for longer words.
+  read_more: https://github.com/godotengine/godot/pull/119443
   contributors:
     - name: Tomasz Chabora
       link: https://github.com/KoBeWi
@@ -979,7 +965,7 @@ physics_non_allocating_methods_performance_comparison:
 
     On top of that, this provides a significant performance boost when frequently performing physics queries such as raycasts; in some scenarios, a speedup of over 10× compared to the previous methods.
 
-  read_more:
+  read_more: https://github.com/godotengine/godot/pull/113970
   contributors:
     - name: Aterray
       link: https://github.com/aterray
@@ -1211,7 +1197,7 @@ vision_os_xr_module:
   media: vision_os_xr_module.webm
   poster: vision_os_xr_module_poster.webp
 
-xreal_auro_support:
+xreal_aura_support:
   title: XREAL Aura support
   subtitle:
   writer:
@@ -1293,8 +1279,8 @@ android_archive:
     Godot projects can now be exported as an Android library using the Android Archive (AAR) format, which allows them to be easily embedded and reused within other Android apps.
   read_more: https://docs.godotengine.org/en/latest/tutorials/platform/android/embedding_in_android_projects.html
   contributors:
-    - name: https://github.com/m4gr3d
-      link: Fredia Huya-Kouadio
+    - name: Fredia Huya-Kouadio
+      link: https://github.com/m4gr3d
 
 improve_touch_support:
   title: Improve touch support
@@ -1451,7 +1437,7 @@ net_upgrade:
 
     Godot 4.7 used .NET 8.0 as a baseline, which featured support for C# 12.0. This version went end-of-life in November 2026.
 
-    To ensure C# remains on a .NET version supported by Microsoft, Godot now requires .NET 10. This enables full support for the language features found in [C# 13.0](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-13) as well as [C# 14.0.](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-14) If using Visual Studio to edit C# projects, you must upgrade to Visual Studio 2026, as Visual Studio 2022 only supports up to .NET 9.
+    To ensure C# remains on a .NET version supported by Microsoft, Godot now requires .NET 10. This enables full support for the language features found in [C# 13.0](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-13) as well as [C# 14.0].(https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-14) If using Visual Studio to edit C# projects, you must upgrade to Visual Studio 2026, as Visual Studio 2022 only supports up to .NET 9.
 
   read_more: https://github.com/godotengine/godot/pull/123738
   contributors:
@@ -1464,7 +1450,7 @@ optimize_interop_c++_c#:
   writer:
   text: |
 
-    Crossing the boundary between native C++ engine code and C# managed code is a frequent operation in C# scripts, such as during virtual method callbacks, signals, and property access. Reducing overhead on these transitions or removing interop altogether when possible helps keeping hot paths responsive without requiring changes to how you write scripts.
+    Crossing the boundary between native C++ engine code and C# managed code is a frequent operation in C# scripts, such as during virtual method callbacks, signals, and property access. Reducing overhead on these transitions or removing interop altogether when possible helps keep hot paths responsive without requiring changes to how you write scripts.
 
     Memory alignment information for `Array`, `Vector`, and `String` is now passed once at startup and cached in C#, allowing size calculations to run locally without repeated interop calls. And when interop can’t be avoided, Godot now uses `delegate*` function pointers and hash map lookups to speed up C++ to .NET calls. Projects that make frequent calls across the managed/native boundary should see lower call overhead.
 
@@ -1528,7 +1514,7 @@ gdscript_disallow_strings_comments:
   writer:
   text: |
 
-    GDScript features support for single-line comments using the `#` character, but there is no dedicated syntax for multi-line comments. Some projects use the triple quote syntax as a way to achieve multi-line comments (`”””...”””`), but this actually creates a multi-line string. These strings are not considered actual comments by GDScript, which means they are not stripped from exported projects by the tokenization process. These strings also have to be evaluated at runtime, which can have a performance cost in tight loops.
+    GDScript features support for single-line comments using the `#` character, but there is no dedicated syntax for multi-line comments. Some projects use the triple quote syntax as a way to achieve multi-line comments (`"""..."""`), but this actually creates a multi-line string. These strings are not considered actual comments by GDScript, which means they are not stripped from exported projects by the tokenization process. These strings also have to be evaluated at runtime, which can have a performance cost in tight loops.
 
     Using a string as a comment will now result in a “standalone expression” warning. This is not an error to avoid breaking compatibility with existing projects. The warning can be disabled with the **Debug > GDScript > Warnings > Standalone Expression** project setting.
 
