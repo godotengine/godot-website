@@ -9,7 +9,7 @@ dates_short: "28 November 09:00"
 # The first date of the event in ISO format, used for sorting.
 date: 2026-11-28 09:00:00 +0800
 # Set to true to mark it as a past event
-date_passed: false
+date_passed: true
 
 location: "Research Institute of Tsinghua University in Shenzhen, Shenzhen, Guangdong, China"
 location_short: "Shenzhen, Guangdong, China"
