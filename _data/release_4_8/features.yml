@@ -694,8 +694,8 @@ project_upgrade_new_godot_version:
     - name: Tomasz Chabora
       link: https://github.com/KoBeWi
 
-vhs_circle:
-  title: Use VHS Circle as the default editor color picker shape
+hsv_circle:
+  title: Use HSV Circle as the default editor color picker shape
   subtitle:
   writer: Calinou
   text: |
@@ -1214,6 +1214,11 @@ xreal_aura_support:
   contributors:
     - name: Bastiaan Olij
       link: https://github.com/BastiaanOlij
+    - name: David Snopek
+      link: https://github.com/dsnopek
+    - name: Fredia Huya-Kouadio
+      link: https://github.com/m4gr3d
+
   media: openxr_spatial_container.webm
   poster: openxr_spatial_container_poster.webp
   media_author:
