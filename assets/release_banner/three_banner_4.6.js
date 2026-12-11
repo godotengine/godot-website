@@ -122,16 +122,16 @@ stencilMat.stencilZPass = THREE.ReplaceStencilOp;
 
 // Light Setup
 
-const ambientLight = new THREE.AmbientLight(0xFFFFFF, 1.6);
+const ambientLight = new THREE.AmbientLight(0xFFFFFF, 0.8);
 banner.scene.add(ambientLight);
 
-const directionalLight = new THREE.DirectionalLight(0xFFFFFF, 8.5);
+const directionalLight = new THREE.DirectionalLight(0xFFFFFF, 1.5);
 directionalLight.position.set(-0.5, 1, 1);
 directionalLight.target.position.set(0.0, 0, 0);
 banner.scene.add(directionalLight);
 banner.scene.add(directionalLight.target);
 
-const backLight = new THREE.DirectionalLight(0xb5e3ff, 4.0);
+const backLight = new THREE.DirectionalLight(0xb5e3ff, 1.0);
 backLight.position.set(0.5, -0.5, -1);
 backLight.target.position.set(0.0, 0, 0);
 banner.scene.add(backLight);
