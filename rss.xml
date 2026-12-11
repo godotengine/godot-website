@@ -33,7 +33,7 @@ Download Godot 4.8 rc3
 &lt;img width="24" height="24" src="/assets/images/platforms/linux.svg" title="Linux" alt="Linux" class="lightbox-ignore" /&gt;
 Linux
 &lt;/div&gt;
-&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=rc3&amp;amp;slug=linux.x86_64.zip&amp;amp;platform=linux.64" class="btn btn-download btn-download-primary platform-linux"&gt;
+&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=rc3&amp;amp;slug=linux.x86_64.zip&amp;amp;platform=linux.64" class="btn btn-download btn-download-primary platform-linux" data-auto-architecture=""&gt;
 &lt;div class="download-title"&gt;
 Standard
 &lt;/div&gt;
@@ -47,7 +47,7 @@ Standard
 &lt;img width="24" height="24" src="/assets/images/platforms/macos.svg" title="macOS" alt="macOS" class="lightbox-ignore" /&gt;
 macOS
 &lt;/div&gt;
-&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=rc3&amp;amp;slug=macos.arm64.zip&amp;amp;platform=macos.arm64" class="btn btn-download btn-download-primary platform-macos"&gt;
+&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=rc3&amp;amp;slug=macos.arm64.zip&amp;amp;platform=macos.arm64" class="btn btn-download btn-download-primary platform-macos" data-auto-architecture=""&gt;
 &lt;div class="download-title"&gt;
 Standard
 &lt;/div&gt;
@@ -61,7 +61,7 @@ Standard
 &lt;img width="24" height="24" src="/assets/images/platforms/windows.svg" title="Windows" alt="Windows" class="lightbox-ignore" /&gt;
 Windows
 &lt;/div&gt;
-&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=rc3&amp;amp;slug=win64.exe.zip&amp;amp;platform=windows.64" class="btn btn-download btn-download-primary platform-windows"&gt;
+&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=rc3&amp;amp;slug=win64.exe.zip&amp;amp;platform=windows.64" class="btn btn-download btn-download-primary platform-windows" data-auto-architecture=""&gt;
 &lt;div class="download-title"&gt;
 Standard
 &lt;/div&gt;
@@ -308,7 +308,7 @@ Download Godot 4.8 rc2
 &lt;img width="24" height="24" src="/assets/images/platforms/linux.svg" title="Linux" alt="Linux" class="lightbox-ignore" /&gt;
 Linux
 &lt;/div&gt;
-&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=rc2&amp;amp;slug=linux.x86_64.zip&amp;amp;platform=linux.64" class="btn btn-download btn-download-primary platform-linux"&gt;
+&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=rc2&amp;amp;slug=linux.x86_64.zip&amp;amp;platform=linux.64" class="btn btn-download btn-download-primary platform-linux" data-auto-architecture=""&gt;
 &lt;div class="download-title"&gt;
 Standard
 &lt;/div&gt;
@@ -322,7 +322,7 @@ Standard
 &lt;img width="24" height="24" src="/assets/images/platforms/macos.svg" title="macOS" alt="macOS" class="lightbox-ignore" /&gt;
 macOS
 &lt;/div&gt;
-&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=rc2&amp;amp;slug=macos.arm64.zip&amp;amp;platform=macos.arm64" class="btn btn-download btn-download-primary platform-macos"&gt;
+&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=rc2&amp;amp;slug=macos.arm64.zip&amp;amp;platform=macos.arm64" class="btn btn-download btn-download-primary platform-macos" data-auto-architecture=""&gt;
 &lt;div class="download-title"&gt;
 Standard
 &lt;/div&gt;
@@ -336,7 +336,7 @@ Standard
 &lt;img width="24" height="24" src="/assets/images/platforms/windows.svg" title="Windows" alt="Windows" class="lightbox-ignore" /&gt;
 Windows
 &lt;/div&gt;
-&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=rc2&amp;amp;slug=win64.exe.zip&amp;amp;platform=windows.64" class="btn btn-download btn-download-primary platform-windows"&gt;
+&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=rc2&amp;amp;slug=win64.exe.zip&amp;amp;platform=windows.64" class="btn btn-download btn-download-primary platform-windows" data-auto-architecture=""&gt;
 &lt;div class="download-title"&gt;
 Standard
 &lt;/div&gt;
@@ -646,7 +646,7 @@ Download Godot 4.8 rc1
 &lt;img width="24" height="24" src="/assets/images/platforms/linux.svg" title="Linux" alt="Linux" class="lightbox-ignore" /&gt;
 Linux
 &lt;/div&gt;
-&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=rc1&amp;amp;slug=linux.x86_64.zip&amp;amp;platform=linux.64" class="btn btn-download btn-download-primary platform-linux"&gt;
+&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=rc1&amp;amp;slug=linux.x86_64.zip&amp;amp;platform=linux.64" class="btn btn-download btn-download-primary platform-linux" data-auto-architecture=""&gt;
 &lt;div class="download-title"&gt;
 Standard
 &lt;/div&gt;
@@ -660,7 +660,7 @@ Standard
 &lt;img width="24" height="24" src="/assets/images/platforms/macos.svg" title="macOS" alt="macOS" class="lightbox-ignore" /&gt;
 macOS
 &lt;/div&gt;
-&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=rc1&amp;amp;slug=macos.arm64.zip&amp;amp;platform=macos.arm64" class="btn btn-download btn-download-primary platform-macos"&gt;
+&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=rc1&amp;amp;slug=macos.arm64.zip&amp;amp;platform=macos.arm64" class="btn btn-download btn-download-primary platform-macos" data-auto-architecture=""&gt;
 &lt;div class="download-title"&gt;
 Standard
 &lt;/div&gt;
@@ -674,7 +674,7 @@ Standard
 &lt;img width="24" height="24" src="/assets/images/platforms/windows.svg" title="Windows" alt="Windows" class="lightbox-ignore" /&gt;
 Windows
 &lt;/div&gt;
-&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=rc1&amp;amp;slug=win64.exe.zip&amp;amp;platform=windows.64" class="btn btn-download btn-download-primary platform-windows"&gt;
+&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=rc1&amp;amp;slug=win64.exe.zip&amp;amp;platform=windows.64" class="btn btn-download btn-download-primary platform-windows" data-auto-architecture=""&gt;
 &lt;div class="download-title"&gt;
 Standard
 &lt;/div&gt;
@@ -901,7 +901,7 @@ Download Godot 4.8 beta5
 &lt;img width="24" height="24" src="/assets/images/platforms/linux.svg" title="Linux" alt="Linux" class="lightbox-ignore" /&gt;
 Linux
 &lt;/div&gt;
-&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=beta5&amp;amp;slug=linux.x86_64.zip&amp;amp;platform=linux.64" class="btn btn-download btn-download-primary platform-linux"&gt;
+&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=beta5&amp;amp;slug=linux.x86_64.zip&amp;amp;platform=linux.64" class="btn btn-download btn-download-primary platform-linux" data-auto-architecture=""&gt;
 &lt;div class="download-title"&gt;
 Standard
 &lt;/div&gt;
@@ -915,7 +915,7 @@ Standard
 &lt;img width="24" height="24" src="/assets/images/platforms/macos.svg" title="macOS" alt="macOS" class="lightbox-ignore" /&gt;
 macOS
 &lt;/div&gt;
-&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=beta5&amp;amp;slug=macos.arm64.zip&amp;amp;platform=macos.arm64" class="btn btn-download btn-download-primary platform-macos"&gt;
+&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=beta5&amp;amp;slug=macos.arm64.zip&amp;amp;platform=macos.arm64" class="btn btn-download btn-download-primary platform-macos" data-auto-architecture=""&gt;
 &lt;div class="download-title"&gt;
 Standard
 &lt;/div&gt;
@@ -929,7 +929,7 @@ Standard
 &lt;img width="24" height="24" src="/assets/images/platforms/windows.svg" title="Windows" alt="Windows" class="lightbox-ignore" /&gt;
 Windows
 &lt;/div&gt;
-&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=beta5&amp;amp;slug=win64.exe.zip&amp;amp;platform=windows.64" class="btn btn-download btn-download-primary platform-windows"&gt;
+&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=beta5&amp;amp;slug=win64.exe.zip&amp;amp;platform=windows.64" class="btn btn-download btn-download-primary platform-windows" data-auto-architecture=""&gt;
 &lt;div class="download-title"&gt;
 Standard
 &lt;/div&gt;
@@ -1198,7 +1198,7 @@ Download Godot 4.8 beta4
 &lt;img width="24" height="24" src="/assets/images/platforms/linux.svg" title="Linux" alt="Linux" class="lightbox-ignore" /&gt;
 Linux
 &lt;/div&gt;
-&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=beta4&amp;amp;slug=linux.x86_64.zip&amp;amp;platform=linux.64" class="btn btn-download btn-download-primary platform-linux"&gt;
+&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=beta4&amp;amp;slug=linux.x86_64.zip&amp;amp;platform=linux.64" class="btn btn-download btn-download-primary platform-linux" data-auto-architecture=""&gt;
 &lt;div class="download-title"&gt;
 Standard
 &lt;/div&gt;
@@ -1212,7 +1212,7 @@ Standard
 &lt;img width="24" height="24" src="/assets/images/platforms/macos.svg" title="macOS" alt="macOS" class="lightbox-ignore" /&gt;
 macOS
 &lt;/div&gt;
-&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=beta4&amp;amp;slug=macos.arm64.zip&amp;amp;platform=macos.arm64" class="btn btn-download btn-download-primary platform-macos"&gt;
+&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=beta4&amp;amp;slug=macos.arm64.zip&amp;amp;platform=macos.arm64" class="btn btn-download btn-download-primary platform-macos" data-auto-architecture=""&gt;
 &lt;div class="download-title"&gt;
 Standard
 &lt;/div&gt;
@@ -1226,7 +1226,7 @@ Standard
 &lt;img width="24" height="24" src="/assets/images/platforms/windows.svg" title="Windows" alt="Windows" class="lightbox-ignore" /&gt;
 Windows
 &lt;/div&gt;
-&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=beta4&amp;amp;slug=win64.exe.zip&amp;amp;platform=windows.64" class="btn btn-download btn-download-primary platform-windows"&gt;
+&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=beta4&amp;amp;slug=win64.exe.zip&amp;amp;platform=windows.64" class="btn btn-download btn-download-primary platform-windows" data-auto-architecture=""&gt;
 &lt;div class="download-title"&gt;
 Standard
 &lt;/div&gt;
@@ -1474,7 +1474,7 @@ Download Godot 4.8 beta3
 &lt;img width="24" height="24" src="/assets/images/platforms/linux.svg" title="Linux" alt="Linux" class="lightbox-ignore" /&gt;
 Linux
 &lt;/div&gt;
-&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=beta3&amp;amp;slug=linux.x86_64.zip&amp;amp;platform=linux.64" class="btn btn-download btn-download-primary platform-linux"&gt;
+&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=beta3&amp;amp;slug=linux.x86_64.zip&amp;amp;platform=linux.64" class="btn btn-download btn-download-primary platform-linux" data-auto-architecture=""&gt;
 &lt;div class="download-title"&gt;
 Standard
 &lt;/div&gt;
@@ -1488,7 +1488,7 @@ Standard
 &lt;img width="24" height="24" src="/assets/images/platforms/macos.svg" title="macOS" alt="macOS" class="lightbox-ignore" /&gt;
 macOS
 &lt;/div&gt;
-&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=beta3&amp;amp;slug=macos.arm64.zip&amp;amp;platform=macos.arm64" class="btn btn-download btn-download-primary platform-macos"&gt;
+&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=beta3&amp;amp;slug=macos.arm64.zip&amp;amp;platform=macos.arm64" class="btn btn-download btn-download-primary platform-macos" data-auto-architecture=""&gt;
 &lt;div class="download-title"&gt;
 Standard
 &lt;/div&gt;
@@ -1502,7 +1502,7 @@ Standard
 &lt;img width="24" height="24" src="/assets/images/platforms/windows.svg" title="Windows" alt="Windows" class="lightbox-ignore" /&gt;
 Windows
 &lt;/div&gt;
-&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=beta3&amp;amp;slug=win64.exe.zip&amp;amp;platform=windows.64" class="btn btn-download btn-download-primary platform-windows"&gt;
+&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=beta3&amp;amp;slug=win64.exe.zip&amp;amp;platform=windows.64" class="btn btn-download btn-download-primary platform-windows" data-auto-architecture=""&gt;
 &lt;div class="download-title"&gt;
 Standard
 &lt;/div&gt;
@@ -1787,7 +1787,7 @@ Download Godot 4.8 beta2
 &lt;img width="24" height="24" src="/assets/images/platforms/linux.svg" title="Linux" alt="Linux" class="lightbox-ignore" /&gt;
 Linux
 &lt;/div&gt;
-&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=beta2&amp;amp;slug=linux.x86_64.zip&amp;amp;platform=linux.64" class="btn btn-download btn-download-primary platform-linux"&gt;
+&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=beta2&amp;amp;slug=linux.x86_64.zip&amp;amp;platform=linux.64" class="btn btn-download btn-download-primary platform-linux" data-auto-architecture=""&gt;
 &lt;div class="download-title"&gt;
 Standard
 &lt;/div&gt;
@@ -1801,7 +1801,7 @@ Standard
 &lt;img width="24" height="24" src="/assets/images/platforms/macos.svg" title="macOS" alt="macOS" class="lightbox-ignore" /&gt;
 macOS
 &lt;/div&gt;
-&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=beta2&amp;amp;slug=macos.arm64.zip&amp;amp;platform=macos.arm64" class="btn btn-download btn-download-primary platform-macos"&gt;
+&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=beta2&amp;amp;slug=macos.arm64.zip&amp;amp;platform=macos.arm64" class="btn btn-download btn-download-primary platform-macos" data-auto-architecture=""&gt;
 &lt;div class="download-title"&gt;
 Standard
 &lt;/div&gt;
@@ -1815,7 +1815,7 @@ Standard
 &lt;img width="24" height="24" src="/assets/images/platforms/windows.svg" title="Windows" alt="Windows" class="lightbox-ignore" /&gt;
 Windows
 &lt;/div&gt;
-&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=beta2&amp;amp;slug=win64.exe.zip&amp;amp;platform=windows.64" class="btn btn-download btn-download-primary platform-windows"&gt;
+&lt;a href="https://downloads.godotengine.org/?version=4.8&amp;amp;flavor=beta2&amp;amp;slug=win64.exe.zip&amp;amp;platform=windows.64" class="btn btn-download btn-download-primary platform-windows" data-auto-architecture=""&gt;
 &lt;div class="download-title"&gt;
 Standard
 &lt;/div&gt;
