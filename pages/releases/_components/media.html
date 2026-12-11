@@ -17,7 +17,7 @@
     {% assign has_audio = item.media_audio | default: false %}
         <video
         poster="{{media_path}}/{{item.poster}}"
-        src="{{media_path}}/{{item.media}}" 
+        src="{{media_path}}/{{item.media}}"
         {% unless has_audio %} muted {% endunless %}
         loop playsinline preload="none"></video>
         <div class="video-tag">
@@ -56,7 +56,7 @@
             </div>
 
             <div style="left:50%;" class="slider">
-                <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="slider-grabber">
                     <path d="M11.5 9L5.41421 15.0858C4.63317 15.8668 4.63317 17.1332 5.41421 17.9142L11.5 24" stroke-width="3" stroke-linecap="round"/>
                     <path d="M19.5 9L25.5858 15.0858C26.3668 15.8668 26.3668 17.1332 25.5858 17.9142L19.5 24" stroke-width="3" stroke-linecap="round"/>
                 </svg>
