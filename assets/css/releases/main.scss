@@ -291,6 +291,14 @@ a {
   }
 }
 
+@media (max-width: 620px) {
+  .card{
+    .title code, .subtitle code, .body code{
+      word-break: break-all;
+    }
+  }
+}
+
 @media (min-width: 620px) {
   #toc-nav{
     left: 2em;
