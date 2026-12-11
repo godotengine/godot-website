@@ -28,26 +28,21 @@ let mouseLerped = banner.mouse.clone();
 
 // Light setup
 
-const ambientLight = new THREE.AmbientLight(0xFFFFFF, 2.0);
+const ambientLight = new THREE.AmbientLight(0xFFFFFF, 1.0);
 banner.scene.add(ambientLight);
 
-const directionalLight = new THREE.DirectionalLight(0xFFFFFF, 8.5);
+const directionalLight = new THREE.DirectionalLight(0xFFFFFF, 1.5);
 directionalLight.position.set(0.5, 1.0, 1.0);
 directionalLight.target.position.set(0.0, 0.0, 0.0);
 
 banner.scene.add(directionalLight);
 banner.scene.add(directionalLight.target);
 
-const backLight = new THREE.DirectionalLight(0xb5e3ff, 4.0);
+const backLight = new THREE.DirectionalLight(0xb5e3ff, 2.0);
 backLight.position.set(-1.0, -1.0, -1.0);
 backLight.target.position.set(0.0, 0, 0);
 banner.scene.add(backLight);
 banner.scene.add(backLight.target);
-
-function setBgColor() {
-    if (!bgMesh) return;
-    bgMesh.material.color = new THREE.Color("hsl(200, 2.0%, 2.0%)");
-}
 
 function updateComposition() {
     if (banner.viewSize.x == 0.0 && banner.viewSize.y == 0.0) return;
@@ -83,7 +78,10 @@ banner.events.addEventListener( "ready", () => {
     banner.scene.traverse((child)=>{
         if (child instanceof THREE.Mesh) {
             if (child.name.toLowerCase().includes("lightray")) child.material = blueLightRay;
-            if (child.name == "WorldSphereMesh") bgMesh = child;
+            if (child.name == "WorldSphereMesh") { 
+                bgMesh = child;
+                bgMesh.material.color = new THREE.Color("hsl(200, 2.0%, 2.0%)");
+            };
             if (child.name.toLowerCase().includes("backgroundgradient")) child.material = quadGradientMat;
             if (child.name.includes("PuzzlePiece")) child.material = glassMat;
             if (child.name == "BackgroundGradientMesh1") gradient1 = child;
@@ -96,12 +94,9 @@ banner.events.addEventListener( "ready", () => {
         }
         if (child.name == "SceneHolder") sceneRoot = child;
     });
-    // Set bg color
-    setBgColor();
     updateComposition();
 });
 
-banner.events.addEventListener( "colorSchemeChanged", setBgColor);
 banner.events.addEventListener("resized", updateComposition);
 banner.events.addEventListener("visibilityChanged", (event) => {
     if (event.visible) {
