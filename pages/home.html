@@ -66,6 +66,8 @@ localize: ["de", "en", "es", "fr", "ja", "ko", "pl", "pt-br", "uk", "zh-cn", "zh
 			| where_exp: "post", "post.categories contains 'news' or post.categories contains 'progress-report' or post.categories contains 'events' or post.categories contains 'showcase' or post.categories contains 'release'"
 			| sort: "date"
 			| reverse
+			| slice: 0, 4
+			| sort: "pinned", "last"
 		%}
 
 		{% for post in latest_posts limit:1 %}
