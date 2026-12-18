@@ -30,7 +30,7 @@ Given my background, selecting the UI framework was easy. The Android UI framewo
 
 
 
-And for the game engine, Godot’s **flexibility** ([can be used as a library](https://github.com/godotengine/godot/pull/31919) and [embedded within an application](https://github.com/godotengine/godot-proposals/issues/1064)), **size** (less than 50 MB for the full Android library and the [ability to shrink further](https://docs.godotengine.org/en/stable/development/compiling/optimizing_for_size.html)) and [**feature set**](https://docs.godotengine.org/en/stable/about/list_of_features.html) (with [more features on the way for Godot 4.x](https://docs.godotengine.org/en/latest/about/list_of_features.html)) made that an easy choice.
+And for the game engine, Godot’s **flexibility** ([can be used as a library](https://github.com/godotengine/godot/pull/31919) and [embedded within an application](https://github.com/godotengine/godot-proposals/issues/1064)), **size** (less than 50 MB for the full Android library and the [ability to shrink further](https://docs.godotengine.org/en/stable/engine_details/development/compiling/optimizing_for_size.html)) and [**feature set**](https://docs.godotengine.org/en/stable/about/list_of_features.html) (with [more features on the way for Godot 4.x](https://docs.godotengine.org/en/latest/about/list_of_features.html)) made that an easy choice.
 
 By combining these two components, the [Godot XRApp framework](https://github.com/m4gr3d/GAST/tree/master/core/src/xrapp) is able to position, and render an Android app and its UI layout in a Godot defined environment. Thus providing developers with the ability to easily and quickly develop, build and test Godot Quest VR applications from new or existing Android code and libraries.
 
