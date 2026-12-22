@@ -177,8 +177,8 @@ Some information is also stored in YAML files, acting as a file-based database f
 The following folders contain entry points for almost every website page, as well as shared templates and assets. The
 templating language used in Jekyll is [liquid](https://jekyllrb.com/docs/liquid/).
 
-- `_i18n` contains translations for the website. The default language is English. Only static information is
-translated, with the blog and the showcase being displayed in English. **Currently disabled and a work in progress.**
+- `_i18n` contains translations for the website. The default language is English. The homepage can be translated;
+the blog and showcase are displayed in English. Other static pages are not yet connected to localization.
 
 - `_includes` contains navigation and footer elements used by most pages. If you want to create an element to reuse
 in multiple pages, you can create a new include file here.
@@ -252,7 +252,7 @@ some pages.
 
 To localize the website, the `_i18n` folder contains translation files for each language. The default and fallback language is English `/_i18n/en.yml`.
 
-If you want to add a new language, create a new file in the `_i18n` folder with the language code as the filename and add the label for that language at `/assets/js/localize.js`. For example, for French, create `/_i18n/fr.yml` and add `'fr': 'Français'` in the `languageMap` const.
+To add a language to the homepage, create a file in `_i18n` named with its language code, add its display name to `languageMap` in `/assets/js/localize.js`, and add the code to the homepage's `localize` list in `/pages/home.html`. For example, French uses `_i18n/fr.yml`, `'fr': 'Français'`, and `"fr"` in that list.
 
 The translations are handled by a jekyll plugin that contains a few tags you can use inside the templates. You can read more at `/_plugins/localize.rb`. But the tl'dr is:
 - Use the '{% t useyourkeyhere %}' tag to translate text
