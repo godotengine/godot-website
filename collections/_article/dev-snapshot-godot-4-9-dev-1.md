@@ -60,7 +60,7 @@ The process of converting these tabs to docks has uncovered several hardcoded pi
 
 ### Animation: Implement resizable scrollbar for `AnimationPlayer`
 
-We're rounding off our highlights with new functionality for our animation player: a resizable scrollbar. [Malcolm Anderson](https://github.com/Meorge) brings us the `ResizableScrollBar` class in [GH-114289](https://github.com/godotengine/godot/pull/114289), which allows tools like `AnimationPlayer` to adjust the scrollbar *itself* to dynamically resize its paired container.
+We're rounding off our highlights with new functionality for our animation player: a resizable scrollbar. [Miguel Jin](https://github.com/migboy1), [Chenyang Ying](https://github.com/Chenyang341), and [Malcolm Anderson](https://github.com/Meorge) bring us the `ResizableScrollBar` class in [GH-114289](https://github.com/godotengine/godot/pull/114289), which allows tools like `AnimationPlayer` to adjust the scrollbar *itself* to dynamically resize its paired container.
 
 <video autoplay loop muted playsinline title="A showcase of a resizable scrollbar in `AnimationPlayer`"><source src="/storage/blog/dev-snapshot-godot-4-9-dev-1/resizable-scrollbar.webm" type="video/webm"></video>
 
