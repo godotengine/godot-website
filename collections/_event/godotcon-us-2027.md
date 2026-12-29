@@ -17,7 +17,7 @@ location_map: "https://www.openstreetmap.org/?mlat=42.361570&mlon=-71.081100#map
 
 website: https://talks.godotengine.org/godotcon-us-2027/cfp
 
-cover_image: /storage/blog/covers/godotcon-boston-2027.jpg
+cover_image: /storage/blog/covers/godotcon-boston-2027.gif
 
 ---
 
