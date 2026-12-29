@@ -15,7 +15,8 @@ location: " [Microsoft NERD](https://www.microsoftnewengland.com), 1 Memorial Dr
 location_short: "Boston, Massachusetts"
 location_map: "https://www.openstreetmap.org/?mlat=42.361570&mlon=-71.081100#map=17/42.360776/-71.082224"
 
-website: https://talks.godotengine.org/godotcon-us-2027/cfp
+registration: "Coming soon!"
+# website: TODO
 
 cover_image: /storage/blog/covers/godotcon-boston-2027.gif
 
