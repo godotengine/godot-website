@@ -25,4 +25,4 @@ cover_image: /storage/blog/covers/godotcon-boston-2027.gif
 
 Your favorite band, GodotCon Boston, is back on tour with a new album. Catch a show with us at our main conference on June 22nd & 23rd, 2027 at the Microsoft NERD (New England Research and Development). We'll have a killer lineup of speakers, project showcases, and after-hours events. Get a "backstage pass" for a day full of hands-on workshops on Monday, June 21st. Tickets drop January 21st.
 
-GodotCon US is hosted in partnership with <a href="http://scenetree.org">SceneTree</a>, a local organization dedicated to growing and educating folks about open-source game development.
+GodotCon US is hosted in partnership with <a href="https://scenetree.org/">SceneTree</a>, a local organization dedicated to growing and educating folks about open-source game development.
