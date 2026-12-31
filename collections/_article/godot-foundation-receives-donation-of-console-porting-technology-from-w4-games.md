@@ -1,5 +1,5 @@
 ---
-title: "Godot Foundation Receives donation of console porting technology from W4 Games"
+title: "Godot Foundation receives donation of console porting technology from W4 Games"
 excerpt: "This major contribution will allow the Godot Foundation to make console porting tools available free of charge to authorized developers."
 categories: ["news"]
 author: Godot Foundation

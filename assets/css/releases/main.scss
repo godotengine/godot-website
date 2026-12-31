@@ -3,14 +3,14 @@
 
 @use "footer";
 @import url("./reset.css");
-@import url("./components/hero.css?cache=v2");
-@import url("./components/toc.css?cache=v2");
-@import url("./components/section.css?cache=v2");
-@import url("./components/card.css?cache=v2");
-@import url("./components/media_block.css?cache=v2");
-@import url("./components/gdquest.css?cache=v2");
-@import url("./components/donation_card.css?cache=v2");
-@import url("./components/migration_card.css?cache=v2");
+@import url("./components/hero.css?cache=v3");
+@import url("./components/toc.css?cache=v3");
+@import url("./components/section.css?cache=v3");
+@import url("./components/card.css?cache=v3");
+@import url("./components/media_block.css?cache=v3");
+@import url("./components/gdquest.css?cache=v3");
+@import url("./components/donation_card.css?cache=v3");
+@import url("./components/migration_card.css?cache=v3");
 
 /* TODO: Improve color names */
 
@@ -291,6 +291,14 @@ a {
   }
 }
 
+@media (max-width: 620px) {
+  .card{
+    .title code, .subtitle code, .body code{
+      word-break: break-all;
+    }
+  }
+}
+
 @media (min-width: 620px) {
   #toc-nav{
     left: 2em;
@@ -315,24 +323,31 @@ a {
       text-align: left;
     }
   }
-
 }
 
-@media (max-width: 1920px) {
+
+@media (min-width: 940px) {
+
+  body{
+    font-size: 0.8em;
+  }
+
   .section-body{
-    padding: 0 1em;
-    max-width: min(100%, 1200px);
+    .sub-grid{
+      flex-direction: row;
+    }
+  }
+
+  .section-body{
+    max-width: min(100%, 940px);
   }
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 1280px) {
   .hero{
     .content{
       font-size: 1.4em;
     }
-  }
-  body{
-    font-size: 0.9em;
   }
   .preamble{
     font-size: 1.4em;
@@ -341,9 +356,6 @@ a {
     font-size: 1.6em;
   }
   .section-body{
-    .sub-grid{
-      flex-direction: row;
-    }
     .sub-section{
       font-size: 2.0em;
     }
@@ -370,10 +382,10 @@ a {
         }
     }
     .title{
-      font-size: 2.4rem;
+      font-size: 2.4em;
     }
     .subtitle{
-      font-size: 1.6rem;
+      font-size: 1.6em;
     }
     .link-icon{
       a, span, svg{
@@ -381,9 +393,18 @@ a {
       }
     }
   }
+
+  .section-body{
+    max-width: min(100%, 1000px);
+  }
+
 }
 
-@media (min-width: 1400px) {
+
+@media (min-width: 1600px) {
+  body{
+    font-size: 1.0em;
+  }
   .hero{
     .content{
       font-size: 1.6em;
@@ -391,6 +412,12 @@ a {
   }
   .section-body{
     max-width: min(100%, 1400px);
+  }
+}
+
+@media (max-width: 1280px) {
+  .section-body{
+    padding: 0 1em;
   }
 }
 
@@ -410,6 +437,20 @@ a {
 dfn {
 	font-style: italic;
 	text-decoration: underline dashed;
+}
+
+.experimental-pill {
+  color: white;
+  fill: white;
+  background-color: #1684D4;
+  padding: 0.5rem 1rem;
+  border-radius: 2rem;
+  display: inline-flex;
+  margin-bottom: 1rem;
+  svg {
+    width: 1.2em;
+    height: 1.2em;
+  }
 }
 
 /*

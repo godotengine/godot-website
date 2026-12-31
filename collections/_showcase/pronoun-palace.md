@@ -15,7 +15,7 @@ gallery: [
   "/assets/showcase/pronoun-palace/pronoun-palace-4.jpg",
   "/assets/showcase/pronoun-palace/pronoun-palace-5.jpg",
 ]
-youtube_id: "do0Xif1sjv0"
+youtube_id: "Zfn-_mZ7JSQ"
 
 platforms: ["windows", "macos", "linux"]
 

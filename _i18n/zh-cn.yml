@@ -11,11 +11,12 @@ header:
   contribute: 贡献
   donate: 捐助
   language: 语言
+  events: 活动
   console_support: 主机支持
   priorities: 优先事项
-  events: 活动
   forum: 论坛
 footer:
+  godot_engine: Godot 引擎
   download: 下载
   documentation: 文档
   features: 特性
@@ -30,6 +31,7 @@ footer:
   priorities: 优先事项
   communities: 社区
   resources: 资源
+  asset_store: 资产商店
   asset_library: 资产库
   press_kit: 宣传材料
   showcase: 案例展示
@@ -71,6 +73,9 @@ home:
     3d:
       title: 简单且强大的 3D
       text: 使用 Godot 的 3D 节点即可对 3D 世界和角色进行构建、动画、渲染。
+    xr:
+      title: 卓越的 XR 支持
+      text: Godot 内置支持 OpenXR 和 WebXR，并通过插件支持各种其他 XR SDK。
     deploy:
       title: 全平台发布
       text: 只需几秒，即可将游戏部署到桌面端、移动端、网页端。通过第三方发行商，Godot 甚至支持主机平台。
@@ -85,7 +90,7 @@ home:
       cta: 了解更多
       code:
         title: 代码
-        text: 如果您会写代码，您可以协助修复 bug, 和引擎贡献者们合作，实现新功能。
+        text: 如果您会写代码，您可以协助修复 bug，和引擎贡献者们合作，实现新功能。
       document:
         title: 文档
         text: 文档质量对游戏引擎至关重要；您可以通过更新 API 参考、编写新指南或提交修正来帮助改进它。

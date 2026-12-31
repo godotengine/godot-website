@@ -65,7 +65,7 @@
 						{{ platform_info.title }}
 					</div>
 
-					<a href="{{ release_version | make_download: primary[1], false, "github_builds" }}" class="btn btn-download btn-download-primary">
+					<a href="{{ release_version | make_download: primary[1], false, "github_builds" }}" class="btn btn-download btn-download-primary" data-auto-architecture>
 						<div class="download-title">
 							Standard
 						</div>
@@ -76,7 +76,7 @@
 						<div></div>
 					{% else %}
 						{% assign has_mono = true %}
-						<a href="{{ mono_download }}" class="btn btn-download btn-download-primary btn-download-primary--mono">
+						<a href="{{ mono_download }}" class="btn btn-download btn-download-primary btn-download-primary--mono" data-auto-architecture>
 							<div class="download-title">
 								.NET
 							</div>

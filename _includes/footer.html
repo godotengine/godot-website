@@ -120,6 +120,63 @@
 
 			link.href = `/${link_slug}/${link_platform}/`;
 		}
+
+			// Detect CPU architecture and replace recommended download links accordingly.
+			// NOTE: As of December 2026, this API is not available in Firefox, so the code below
+			// will have no effect there.
+			navigator.userAgentData?.getHighEntropyValues(["architecture", "bitness"])
+				.then((userAgent) => {
+					const architecture = userAgent.architecture;
+					const bitness = userAgent.bitness;
+					if (architecture !== "x86" && architecture !== "arm") {
+						// Godot only has official binaries for x86 and ARM.
+						return;
+					}
+
+					// Do not replace download URLs for combinations that don't exist
+					// (x86_32 macOS and arm32 Windows).
+					// Also do not replace download text on the Android editor page,
+					// as it would cause the Meta Horizon download to be incorrectly marked as x86.
+					const isX86_32 = architecture === "x86" && bitness === "32";
+					const isARM32 = architecture === "arm" && bitness === "32";
+					const skipURLmacOS = (isX86_32 || isARM32) && window.location.pathname.includes("macos");
+					const skipURLWindows = isARM32 && window.location.pathname.includes("windows");
+					const skipURLAndroid = window.location.pathname.includes("android");
+
+					// Convert architecture to string suitable for download links. `x86` has a separator
+					// between the architecture and bitness, but `arm` doesn't.
+					const architectureString = architecture === "x86" ? "x86_" : architecture;
+
+					document.querySelectorAll("[data-auto-architecture]").forEach((element) => {
+						const skipThisURLmacOS = (isX86_32 || isARM32) && element.href?.toString().includes("macos");
+						const skipThisURLWindows = isARM32 && element.href?.toString().includes("windows");
+						// Windows ARM builds are available since 4.3.rc1, but we'll check against 4.4 for simplicity.
+						const versionMatch = element.href?.toString().match(/(\d+)\.(\d+)(?:\.(\d+))?/);
+						const sufficientVersion = versionMatch && (Number(versionMatch[1]) > 4 || (Number(versionMatch[1]) === 4 && Number(versionMatch[2]) >= 4));
+						
+						if (sufficientVersion && !skipURLmacOS && !skipURLWindows && !skipURLAndroid && !skipThisURLmacOS && !skipThisURLWindows) {
+							// Adjust display text below the download button.
+							// Default download links are x86_64 for Windows and Linux, and arm64 for macOS,
+							// so we need to check for both in the string to replace.
+							element.innerHTML = element.innerHTML.replace(/(x86_64|arm64)/, `${architectureString}${bitness}`);
+
+							if (element.href) {
+								// Adjust download link.
+								element.href = element.href.replace(/(x86_64|arm64)/, `${architectureString}${bitness}`);
+								// Windows download URLs use "win64" instead of "x86_64".
+								if (architecture === "x86") {
+									element.href = element.href.replace("win64", `win${bitness}`);
+								} else {
+									element.href = element.href.replace("win64", `windows_${architectureString}${bitness}`);
+								}
+
+								// Adjust the part of the download link used for analytics purposes.
+								const analyticsString = architecture === "x86" ? `.${bitness}` : `.${architecture}${bitness}`;
+								element.href = element.href.replace(".64", analyticsString);
+							}
+						}
+					});
+				});
 	});
 </script>
 

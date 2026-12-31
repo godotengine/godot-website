@@ -41,7 +41,7 @@ localize: ["de", "en", "es", "fr", "ja", "ko", "pl", "pt-br", "sv", "uk", "zh-cn
 							<div class="download-title">{% t home.download_latest %}</div>
 							<div class="download-hint">{{ stable_version_4.name }}</div>
 						</a>
-						<a href="/releases/?cache=4.7" class="btn btn-whats-new"
+						<a href="/releases/?cache=4.8" class="btn btn-whats-new"
 							title="{% t home.accessibility.whats_new %}">
 							<div class="download-title">{% t home.whats_new %}</div>
 						</a>
@@ -65,6 +65,8 @@ localize: ["de", "en", "es", "fr", "ja", "ko", "pl", "pt-br", "sv", "uk", "zh-cn
 			| where_exp: "post", "post.categories contains 'news' or post.categories contains 'progress-report' or post.categories contains 'events' or post.categories contains 'showcase' or post.categories contains 'release'"
 			| sort: "date"
 			| reverse
+			| slice: 0, 4
+			| sort: "pinned", "last"
 		%}
 
 		{% for post in latest_posts limit:1 %}

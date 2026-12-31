@@ -1,23 +1,16 @@
-import * as THREE from "../modules/three.module.min.js";
-import { GLTFLoader } from "../modules/GLTFLoader.js";
+import * as THREE from "./three/three.module.min.js";
+import { GLTFLoader } from "./three/GLTFLoader.js";
 
 export class ReleaseBanner{
-    constructor(container_id, canvas_id){
+    constructor(container_id, canvas_id, options = {}){
         this.container = document.querySelector(container_id);
         this.canvas = document.querySelector(canvas_id);
         this.scene = new THREE.Scene();
-        // this.scene.background = new THREE.Color( 0x151515 );
 
-        this.renderer = new THREE.WebGLRenderer({antialias: true, canvas: this.canvas});
-        this.renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
-        this.renderer.toneMapping = THREE.ReinhardToneMapping;
-        this.renderer.toneMappingExposure = 1.8;
-
-        this.renderer.shadowMap.enabled = true
-        this.renderer.shadowMap.type = THREE.PCFShadowMap
-        this.renderer.shadowMap.alias = true
-        this.renderer.shadowMap.width=1024
-        this.renderer.shadowMap.height=1024
+        this.renderer = new THREE.WebGLRenderer({antialias: true, canvas: this.canvas, ...options});
+        this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+        this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        this.renderer.toneMappingExposure = 1.2;
 
         this.timer = new THREE.Timer();
         this.timer.connect( document );
@@ -37,20 +30,18 @@ export class ReleaseBanner{
 
         this.events = new THREE.EventDispatcher();
 
-        window.addEventListener("resize", (_e) => { this.checkForResize() });
-        window.addEventListener("pointermove", this.onPointerMove.bind(this));
+        this.onResize = this.checkForResize.bind(this);
+        this.onPointerMove = this._onPointerMove.bind(this);
 
-        let themeMatch = window.matchMedia("(prefers-color-scheme: dark)");
-        this.useDarkTheme = themeMatch.matches;
-    
-        themeMatch.addEventListener("change", (event) => {
-            this.useDarkTheme = event.matches;
-            this.events.dispatchEvent({ type: "colorSchemeChanged" });
-        });
+        window.addEventListener("resize", this.onResize);
+        window.addEventListener("pointermove", this.onPointerMove);
 
-        this.loadingManager = THREE.DefaultLoadingManager;
+        this.loadingManager = new THREE.LoadingManager()
         this.loadingManager.onLoad = () => {
             this.checkForResize();
+            if (this.viewSize.x > 0 && this.viewSize.y > 0) {
+                this.resizeRenderer(this.viewSize.x, this.viewSize.y)
+            }
             this.container.classList.add("loaded");
             this.events.dispatchEvent({ type: "ready" });
         };
@@ -87,10 +78,10 @@ export class ReleaseBanner{
         this.events.dispatchEvent({ type: "resized" });
     }
 
-    onPointerMove(event) {
+    _onPointerMove(event) {
         if (event.buttons != 0) return;
-        this.mouse.x = event.clientX / this.viewSize.x;
-        this.mouse.y = event.clientY / this.viewSize.y;
+        this.mouse.x = event.clientX / window.innerWidth;
+        this.mouse.y = event.clientY / window.innerHeight;        
     }
 
     IntersectionObserverCallback(entries, observer){
@@ -106,19 +97,19 @@ export class ReleaseBanner{
     }
 
     play(){
-        this.renderer.setAnimationLoop(this.animate.bind(this));
+        this.renderer.setAnimationLoop(this.animate);
     }
 
     stop(){
         this.renderer.setAnimationLoop(null);
     }
 
-    animate(timestamp){
+    animate = (timestamp) => {
+        this.timer.update(timestamp);
         const delta = this.timer.getDelta();
         if ( this.sceneCamera ) this.renderer.render( this.scene, this.sceneCamera );
         if ( this.mixer ) this.mixer.update( delta );
         this.process(delta);
-        this.timer.update(timestamp);
     }
 
     process(delta){
@@ -126,7 +117,7 @@ export class ReleaseBanner{
     }
 
     loadScene(GLBScenePath){
-        const loader = new GLTFLoader();
+        const loader = new GLTFLoader(this.loadingManager);
         loader.load(import.meta.resolve(GLBScenePath), glb => {
             this.scene.add(glb.scene);
 
@@ -142,5 +133,14 @@ export class ReleaseBanner{
             action.play();
 
         });
+    }
+
+    dispose() {
+        this.stop();
+        this.timer.disconnect();
+        this.observer.disconnect();
+        window.removeEventListener("resize", this.onResize);
+        window.removeEventListener("pointermove", this.onPointerMove);
+        this.renderer.dispose();
     }
 }
