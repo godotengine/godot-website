@@ -978,11 +978,11 @@ physics_non_allocating_methods_performance_comparison:
 get_velocity_at_position:
   title: Add `get_velocity_at_(local)_position()` to RigidBody2D and RigidBody3D
   subtitle:
-  writer: 
+  writer:
   text: |
 
     When implementing advanced rigid body mechanics that need to apply custom forces (e.g., in relation to other rigid bodies), you may need to calculate the velocity of a body at a given point. This could be done manually, but it was non-trivial to figure out, especially when a custom center of mass was used.
-    The new get_velocity_at_position() and get_velocity_at_local_position() methods provide an easy way to compute this value in global and local space respectively. This can make implementing some complex game mechanics significantly easier.
+    The new get_velocity_at_position() and get_velocity_at_local_position() methods provide an easy way to compute this value in global space. This can make implementing some complex game mechanics significantly easier.
 
   read_more: https://github.com/godotengine/godot/pull/121142
   contributors:
